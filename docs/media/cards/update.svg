@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="276" viewBox="0 0 620 276" role="img" aria-labelledby="title desc">
+<title id="title">Обновление одной командой</title><desc id="desc">Поверх обычного CyberERROR ShopBot. Копия базы и кода, проверка SHA-256 и тестов. Перезапуск бота и откат при ошибке запуска.</desc>
+<defs><linearGradient id="surface" x2="0" y2="1"><stop stop-color="#25252d"/><stop offset="1" stop-color="#15151a"/></linearGradient>
+<radialGradient id="wash" cx="0" cy="0" r="1"><stop stop-color="#a9b3c4" stop-opacity=".14"/><stop offset="1" stop-color="#a9b3c4" stop-opacity="0"/></radialGradient></defs>
+<rect x="1" y="1" width="618" height="274" rx="24" fill="url(#surface)" stroke="#44444e"/>
+<rect x="2" y="2" width="616" height="272" rx="23" fill="url(#wash)"/>
+<rect x="34" y="30" width="52" height="52" rx="16" fill="#a9b3c4" fill-opacity=".12" stroke="#a9b3c4" stroke-opacity=".25"/>
+<g transform="translate(48 44)" fill="none" stroke="#a9b3c4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7a8 8 0 1 0 0 10M20 3v5h-5M7 12l3 3 5-6"/></g>
+<g font-family="Inter,Arial,sans-serif"><text x="34" y="126" font-size="26" font-weight="700" fill="#f0f0f6">Обновление одной командой</text><text x="34" y="169" font-size="20" fill="#a9a9b5">Поверх обычного CyberERROR ShopBot.</text><text x="34" y="196" font-size="20" fill="#a9a9b5">Копия базы и кода, проверка SHA-256 и тестов.</text><text x="34" y="223" font-size="20" fill="#a9a9b5">Перезапуск бота и откат при ошибке запуска.</text></g>
+</svg>
