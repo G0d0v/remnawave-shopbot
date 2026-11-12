@@ -11,66 +11,21 @@
     <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='img/favicon-32x32.png') }}" />
     <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='img/favicon-16x16.png') }}" />
     <link rel="shortcut icon" href="{{ url_for('static', filename='img/favicon-32x32.png') }}" />
-    <meta name="theme-color" content="#13ec80" />
+    <meta name="theme-color" content="#101012" />
     <meta name="csrf-token" content="{{ csrf_token() }}" />
 
 
-    <script>
-        // Блокировка предупреждения Tailwind CSS о продакшене
-        (function () {
-            const originalWarn = console.warn;
-            console.warn = function (...args) {
-                if (args[0] && typeof args[0] === 'string' && args[0].includes('cdn.tailwindcss.com should not be used in production')) return;
-                originalWarn.apply(console, args);
-            };
-        })();
-    </script>
-
-    <script src="https://unpkg.com/tailwindcss-cdn@3.4.10/tailwindcss.js"></script>
-
-    <link href="https://fonts.googleapis.com" rel="preconnect" />
-    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-        rel="stylesheet" />
-    <script src="https://cdn.jsdelivr.net/npm/twemoji@14.0.2/dist/twemoji.min.js"></script>
-
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <link rel="stylesheet" href="/design-static/admin-utilities.css?v={{ design_asset_version }}">
+    <link rel="stylesheet" href="/design-static/fonts/material-symbols.css?v={{ design_asset_version }}">
+    <script src="/design-static/vendor/twemoji.min.js?v={{ design_asset_version }}"></script>
+    {% if request.endpoint in ['dashboard_page','monitor_page'] %}<script src="/design-static/vendor/chart.min.js?v={{ design_asset_version }}"></script>{% endif %}
+    <script src="/design-static/vendor/lucide.min.js?v={{ design_asset_version }}"></script>
     <script src="{{ url_for('static', filename='js/icons.js') }}"></script>
-
-
-
     <script>
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    colors: {
-                        "primary": "#13ec80",
-                        "background-light": "#f6f8f7",
-                        "background-dark": "#000000",
-                    },
-                    fontFamily: {
-                        "display": ["Inter", "ui-sans-serif", "system-ui", "Apple Color Emoji", "Segoe UI Emoji", "sans-serif"]
-                    },
-                    borderRadius: {
-                        "DEFAULT": "0.25rem",
-                        "lg": "0.5rem",
-                        "xl": "0.75rem",
-                        "full": "9999px"
-                    },
-                },
-            },
-        };
-        // Инициализация темы перед рендерингом
-        (function () {
-            const theme = localStorage.getItem('theme') || 'light';
-            if (theme === 'dark') document.documentElement.classList.add('dark');
-            else document.documentElement.classList.remove('dark');
-        })();
+    (()=>{let mode='dark';try{mode=localStorage.getItem('sb_admin_theme')||'dark';}catch{}
+      const resolved=mode==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):mode;
+      document.documentElement.dataset.adminMode=resolved;document.documentElement.classList.toggle('dark',resolved==='dark');})();
     </script>
-
     <style>
         /* ========================================== */
         /* ИЗМЕНЕНИЕ ЗУМА ВСЕГО САЙТА */
@@ -153,10 +108,10 @@
         }
 
         .modal-content {
-            background: rgba(16, 34, 25, 0.95);
-            /* #102219 with opacity */
+            background: rgba(32, 32, 35, 0.95);
+            /* var(--admin-surface) with opacity */
             backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--admin-border);
             border-radius: 1rem;
             max-width: 600px;
             width: 100%;
@@ -171,7 +126,7 @@
             background: rgba(0, 0, 0, 0.95);
             /* #000000 with opacity */
             backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--admin-border);
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
             color: #e0e0e0;
         }
@@ -225,9 +180,9 @@
         }
 
         .toast-success {
-            background: rgba(19, 236, 128, 0.15);
-            border-color: rgba(19, 236, 128, 0.2);
-            color: #4ade80;
+            background: rgba(156, 163, 175, 0.15);
+            border-color: rgba(156, 163, 175, 0.2);
+            color: var(--admin-text);
         }
 
         .toast-danger {
@@ -263,7 +218,7 @@
             text-align: left;
             padding: 0.5rem 0.75rem;
             background: rgba(0, 0, 0, 0.3);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--admin-border);
             border-radius: 0.75rem;
             color: white;
             cursor: pointer;
@@ -271,12 +226,12 @@
         }
 
         .soft-select-toggle:hover {
-            border-color: rgba(255, 255, 255, 0.2);
+            border-color: var(--admin-border);
         }
 
         .soft-select-toggle:focus-visible {
             outline: none;
-            border-color: rgba(255, 255, 255, 0.2);
+            border-color: var(--admin-border);
             box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.12);
         }
 
@@ -287,8 +242,8 @@
             left: 0;
             right: 0;
             margin-top: 0.25rem;
-            background: rgba(11, 15, 14, 0.98) !important;
-            border: 1px solid rgba(255, 255, 255, 0.08) !important;
+            background: var(--admin-surface) !important;
+            border: 1px solid var(--admin-border) !important;
             border-radius: 0.75rem !important;
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5) !important;
             backdrop-filter: blur(20px) !important;
@@ -316,7 +271,7 @@
             padding: 0.5rem 0.75rem;
             border-radius: 0.5rem;
             cursor: pointer;
-            color: rgba(255, 255, 255, 0.7);
+            color: var(--admin-muted);
             transition: background-color 0.15s ease, color 0.15s ease;
         }
 
@@ -326,8 +281,8 @@
         }
 
         .soft-select-item.is-active {
-            background: rgba(52, 211, 153, 0.1);
-            color: #6ee7b7;
+            background: var(--admin-selection);
+            color: var(--admin-text);
         }
 
         .soft-select select {
@@ -341,7 +296,7 @@
         }
 
         select option {
-            background-color: #0b0f0e;
+            background-color: var(--admin-surface);
             color: #e5e5e5;
         }
 
@@ -442,12 +397,12 @@
             0%,
             100% {
                 opacity: 1;
-                filter: drop-shadow(0 0 5px rgba(19, 236, 128, 0.8));
+                filter: drop-shadow(0 0 5px rgba(156, 163, 175, 0.8));
             }
 
             50% {
                 opacity: 0.6;
-                filter: drop-shadow(0 0 15px rgba(19, 236, 128, 0.4));
+                filter: drop-shadow(0 0 15px rgba(156, 163, 175, 0.4));
             }
         }
 
@@ -473,7 +428,7 @@
 
             0%,
             0% {
-                background-color: #13ec80;
+                background-color: #e5e7eb;
                 color: #000;
             }
 
@@ -488,7 +443,7 @@
             }
 
             100% {
-                background-color: #13ec80;
+                background-color: #e5e7eb;
                 color: #000;
             }
         }
@@ -507,567 +462,58 @@
         }
 
         ::-webkit-scrollbar-thumb {
-            background: rgba(19, 236, 128, 0.2) !important;
+            background: rgba(156, 163, 175, 0.2) !important;
             border-radius: 10px !important;
             transition: background 0.3s ease !important;
         }
 
         ::-webkit-scrollbar-thumb:hover {
-            background: rgba(19, 236, 128, 0.4) !important;
+            background: rgba(156, 163, 175, 0.4) !important;
         }
 
         /* Firefox */
         * {
             scrollbar-width: thin !important;
-            scrollbar-color: rgba(19, 236, 128, 0.2) rgba(255, 255, 255, 0.02) !important;
+            scrollbar-color: rgba(156, 163, 175, 0.2) rgba(255, 255, 255, 0.02) !important;
         }
     </style>
+    <script src="/design-static/icons.js?v={{ design_asset_version }}" defer></script>
     {% block head %}{% endblock %}
+
+<link rel="stylesheet" href="/design-static/fonts/inter.css?v={{ design_asset_version }}">
+<link rel="stylesheet" href="/design-static/admin.css?v={{ design_asset_version }}">
+<link rel="stylesheet" href="/design-static/admin-refinements.css?v={{ design_asset_version }}">
 </head>
-
-<body
-    class="bg-[#102219] dark:bg-black font-display text-[#e0e0e0] transition-colors duration-300 {% if settings.dashboard_layout == 'sidebar' %}overflow-hidden{% endif %}">
-    {% macro nav_link(endpoint, label, icon, group=[]) %}
-    {% set is_active = request.endpoint == endpoint or request.endpoint in group %}
-    <a href="{{ url_for(endpoint) }}" title="{{ label }}"
-        class="relative flex min-h-9 items-center gap-3 overflow-hidden rounded-xl border px-3 py-2 transition-all duration-150 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 {{ 'border-white/[0.12] bg-white/[0.08] font-semibold text-white' if is_active else 'border-transparent text-white/60 hover:border-white/[0.06] hover:bg-white/[0.04] hover:text-white' }}">
-        {% if is_active %}
-            <div class="absolute inset-y-2 left-0 w-0.5 rounded-r-full bg-primary">
-        </div>
-        {% endif %}
-        <i data-lucide="{{ icon }}" class="h-4 w-4 flex-shrink-0 transition-colors {{ 'text-primary' if is_active else 'text-white/50 group-hover:text-white/80' }}" aria-hidden="true"></i>
-        <span
-            class="text-xs sm:text-sm font-medium whitespace-nowrap sidebar-text {{ 'text-white' if is_active else '' }}">{{
-            label }}</span>
-        {% if endpoint == 'support_list_page' %}
-        <span id="sidebar-support-badge"
-            class="hidden absolute right-3 min-w-5 h-5 rounded-full bg-white/[0.08] px-1.5 text-white text-[10px] font-medium tabular-nums items-center justify-center sidebar-badge"></span>
-        {% endif %}
-    </a>
-    {% endmacro %}
-
-    {% macro nav_link_header(endpoint, label, icon, group=[]) %}
-    {% set is_active = request.endpoint == endpoint or request.endpoint in group %}
-    <a href="{{ url_for(endpoint) }}"
-        class="flex min-h-8 flex-shrink-0 items-center gap-2 whitespace-nowrap rounded-xl border px-2.5 py-1.5 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 {{ 'border-white/[0.12] bg-white/[0.08] font-semibold text-white' if is_active else 'border-transparent text-white/60 hover:border-white/[0.06] hover:bg-white/[0.04] hover:text-white' }}">
-        <i data-lucide="{{ icon }}" class="h-4 w-4 transition-colors {{ 'text-primary' if is_active else 'text-white/50' }}" aria-hidden="true"></i>
-        <span class="text-xs font-medium">{{ label }}</span>
-        {% if endpoint == 'support_list_page' %}
-        <span id="sidebar-support-badge"
-            class="hidden ml-1 min-w-5 h-5 rounded-full bg-white/[0.08] px-1.5 text-white text-[10px] font-medium tabular-nums items-center justify-center"></span>
-        {% endif %}
-    </a>
-    {% endmacro %}
-
-    {% macro status_indicator(color, label, pulse=false) %}
-    <div class="flex items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-1.5">
-        <span class="relative flex h-2 w-2">
-            {% if pulse %}<span class="absolute inline-flex h-full w-full animate-ping rounded-full opacity-75 {% if color == 'primary' %}bg-primary{% elif color == 'yellow-400' %}bg-amber-400{% else %}bg-red-400{% endif %}"></span>{% endif %}
-            <span class="relative inline-flex h-2 w-2 rounded-full {% if color == 'primary' %}bg-primary{% elif color == 'yellow-400' %}bg-amber-400{% else %}bg-red-400{% endif %}"></span>
-        </span>
-        <span class="font-mono text-xs tabular-nums uppercase tracking-wider {% if color == 'primary' %}text-primary{% elif color == 'yellow-400' %}text-amber-300{% else %}text-red-300{% endif %}">{{ label }}</span>
-    </div>
-    {% endmacro %}
-
-    {% if settings.dashboard_layout == 'sidebar' %}
-    <div class="flex h-screen w-full">
-        {% else %}
-        <div class="relative flex min-h-screen w-full flex-col">
-            {% endif %}
-
-            {% if settings.dashboard_layout == 'sidebar' %}
-            <div id="sidebar-overlay"
-                class="fixed inset-0 z-40 hidden bg-black/60 backdrop-blur-sm transition-opacity xl:hidden"
-                onclick="toggleSidebar()"></div>
-
-            <aside id="main-sidebar"
-                 class="fixed inset-y-0 left-0 z-50 flex w-72 -translate-x-full flex-col overflow-y-auto border-r border-white/[0.08] bg-[#0b0f0e]/95 pt-4 shadow-2xl backdrop-blur-2xl transition-transform duration-300 no-scrollbar xl:static xl:translate-x-0 xl:pt-0 xl:shadow-none">
-                <script>
-                    if (localStorage.getItem('sidebar-collapsed') === 'true' && window.innerWidth >= 1280) {
-                        const sb = document.getElementById('main-sidebar');
-                        if (sb) {
-                            sb.classList.remove('w-72', 'transition-transform', 'duration-300');
-                            sb.classList.add('w-[80px]');
-                            setTimeout(() => sb.classList.add('transition-transform', 'duration-300'), 50);
-                        }
-                    }
-                </script>
-                <div class="px-4 py-4 flex items-center justify-between border-b border-white/[0.08] relative min-h-[64px]">
-                    <a href="{{ url_for('dashboard_page') }}"
-                        class="flex items-center gap-3 hover:opacity-90 transition-opacity sidebar-brand-link">
-                        <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo"
-                            class="h-8 w-auto object-contain drop-shadow-md flex-shrink-0"
-                            onerror="this.style.display='none'" />
-                        <h1 id="brand-title"
-                            class="text-sm font-semibold text-white tracking-tight whitespace-nowrap overflow-hidden text-ellipsis sidebar-text"
-                            data-refresh-part="brand">{{ brand_title or 'Admin Panel' }}</h1>
-                    </a>
-                    <div class="flex items-center gap-1">
-                        <div class="sidebar-header-actions transition-opacity duration-300 flex items-center gap-1">
-                            <button type="button" id="brand-edit"
-                                class="flex h-8 w-8 items-center justify-center rounded-xl border border-transparent text-white/50 transition duration-150 hover:border-white/[0.08] hover:bg-white/[0.03] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
-                                title="Сменить название">
-                                <i data-lucide="pencil" class="h-4 w-4" aria-hidden="true"></i>
-                            </button>
-                            <button type="button" onclick="toggleSidebar()"
-                                class="xl:hidden flex h-8 w-8 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.03] text-white/60 transition-all hover:bg-white/[0.06] hover:text-white">
-                                <i data-lucide="x" class="h-4 w-4" aria-hidden="true"></i>
-                            </button>
-                        </div>
-                        <button type="button" onclick="toggleDesktopSidebar()"
-                                class="hidden h-8 w-8 items-center justify-center rounded-xl border border-transparent text-white/50 transition duration-150 hover:border-white/[0.08] hover:bg-white/[0.03] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 xl:flex">
-                            <i data-lucide="panel-left-close" class="h-4 w-4 transition-transform duration-300" id="desktop-sidebar-icon" aria-hidden="true"></i>
-                            <script>
-                                if (localStorage.getItem('sidebar-collapsed') === 'true' && window.innerWidth >= 1280) {
-                                    document.getElementById('desktop-sidebar-icon').setAttribute('data-lucide', 'panel-left-open');
-                                }
-                            </script>
-                        </button>
-                    </div>
-                </div>
-
-                <nav class="flex-1 px-3 py-5 space-y-5">
-                    <div>
-                        <div class="flex items-center gap-2 px-3 mb-2 sidebar-section-title">
-                            <div class="w-0.5 h-3 rounded-full bg-primary flex-shrink-0"></div>
-                            <span
-                                class="text-[11px] font-semibold text-white/50 uppercase tracking-[0.14em] whitespace-nowrap overflow-hidden opacity-100 transition-opacity duration-300">Обзор</span>
-                        </div>
-                        <div class="space-y-1">
-                            {{ nav_link('dashboard_page', 'Главная', 'layout-dashboard') }}
-                        </div>
-                    </div>
-
-                    <div class="border-b border-white/[0.06] mx-3"></div>
-
-                    <div>
-                        <div class="flex items-center gap-2 px-3 mb-2 sidebar-section-title">
-                            <div class="w-0.5 h-3 rounded-full bg-sky-400 flex-shrink-0"></div>
-                            <span
-                                class="text-[11px] font-semibold text-white/50 uppercase tracking-[0.14em] whitespace-nowrap overflow-hidden opacity-100 transition-opacity duration-300">Управление</span>
-                        </div>
-                        <div class="space-y-1">
-                            {{ nav_link('users_page', 'Пользователи', 'users-round') }}
-                            {{ nav_link('tariff_page', 'Тарифы', 'credit-card') }}
-                            {{ nav_link('admin_keys_page', 'Ключи', 'key-round') }}
-                            {{ nav_link('support_list_page', 'Поддержка', 'messages-square', ['support_ticket_page']) }}
-                            {{ nav_link('button_constructor_page', 'Конструктор кнопок', 'blocks') }}
-                        </div>
-                    </div>
-
-                    <div class="border-b border-white/[0.06] mx-3"></div>
-
-                    <div>
-                        <div class="flex items-center gap-2 px-3 mb-2 sidebar-section-title">
-                            <div class="w-0.5 h-3 rounded-full bg-violet-400 flex-shrink-0"></div>
-                            <span
-                                class="text-[11px] font-semibold text-white/50 uppercase tracking-[0.14em] whitespace-nowrap overflow-hidden opacity-100 transition-opacity duration-300">Система</span>
-                        </div>
-                        <div class="space-y-1">
-                            {{ nav_link('settings_page', 'Настройки', 'settings') }}
-                            {{ nav_link('notification_page', 'Уведомления', 'bell-ring') }}
-                            {{ nav_link('monitor_page', 'Мониторинг', 'activity') }}
-                            {{ nav_link('node_page', 'Ноды', 'server') }}
-                            {{ nav_link('premna_page', 'Remnawave', 'waves') }}
-
-
-
-                            {% set is_other_active = request.endpoint == 'other_page' %}
-                            <div class="sidebar-accordion">
-                                <button type="button" onclick="toggleAccordion(this)" title="Прочее"
-                                    class="flex min-h-10 w-full items-center justify-between rounded-xl border border-transparent px-3 py-2 transition-all duration-200 relative group overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 {{ 'bg-white/[0.06] text-white border-white/[0.08]' if is_other_active else 'text-white/60 hover:border-white/[0.06] hover:bg-white/[0.03] hover:text-white' }}">
-                                    <div class="flex items-center gap-3">
-                                        <i data-lucide="ellipsis" class="h-4 w-4 flex-shrink-0 {{ 'text-primary' if is_other_active else 'text-white/50 group-hover:text-white/80' }}" aria-hidden="true"></i>
-                                        <span
-                                        class="text-xs sm:text-sm font-medium whitespace-nowrap sidebar-text text-left">Прочее</span>
-                                    </div>
-                                    <span
-                                        class="accordion-icon rotate-180 transition-transform duration-300 sidebar-text"><i data-lucide="chevron-down" class="h-4 w-4 text-white/40" aria-hidden="true"></i></span>
-                                </button>
-
-                                <div
-                                    class="accordion-content overflow-hidden transition-all duration-300 ease-in-out max-h-[800px] opacity-100 mt-1">
-                                    <div class="py-1 space-y-0.5">
-                                        {% macro accordion_link(url, label, icon, current_tab='') %}
-                                        {% set is_sub_active = false %}
-                                        {% if request.endpoint == 'monitor_page' and label == 'Мониторинг' %}
-                                        {% set is_sub_active = true %}
-                                        {% elif request.endpoint == 'button_constructor_page' and label == 'Конструктор
-                                        кнопок' %}
-                                        {% set is_sub_active = true %}
-                                        {% elif request.endpoint == 'other_page' and request.args.get('tab',
-                                        'broadcast') ==
-                                        current_tab %}
-                                        {% set is_sub_active = true %}
-                                        {% endif %}
-
-                                        <a href="{{ url }}" title="{{ label }}"
-                                            data-base-url="{{ url_for('other_page') }}" {% if current_tab
-                                            %}onclick="handleOtherPageNav(event, '{{ current_tab }}')" {% endif %}
-                                            class="flex min-h-9 items-center gap-3 rounded-lg border border-transparent border-l border-l-white/[0.08] py-2 pl-9 pr-3 transition-all duration-150 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 {{ 'bg-white/[0.04] text-white border-white/[0.06]' if is_sub_active else 'text-white/50 hover:border-white/[0.05] hover:bg-white/[0.03] hover:text-white' }}">
-                                            <i data-lucide="{{ icon }}" class="h-4 w-4 flex-shrink-0 {{ 'text-primary' if is_sub_active else 'text-white/50 group-hover:text-white/80' }}" aria-hidden="true"></i>
-                                            <span
-                                                class="text-xs font-medium tracking-wide whitespace-nowrap sidebar-text">{{
-                                                label }}</span>
-                                        </a>
-                                        {% endmacro %}
-
-
-                                        {{ accordion_link(url_for('other_page') ~ '?tab=broadcast', 'Рассылка', 'send',
-                                        'broadcast') }}
-                                        {{ accordion_link(url_for('other_page') ~ '?tab=promo', 'Промо коды',
-                                        'ticket-percent', 'promo') }}
-                                        {{ accordion_link(url_for('other_page') ~ '?tab=logs', 'Логи Бота', 'file-text',
-                                        'logs') }}
-                                        {% if webapp_exists %}
-                                        {{ accordion_link(url_for('other_page') ~ '?tab=webapp', 'WebApp', 'globe',
-                                        'webapp') }}
-                                        {% endif %}
-                                    </div>
-                                </div>
-                                <script>
-                                    if (localStorage.getItem('accordion-more-expanded') === 'false') {
-                                        const otherBtn = document.currentScript.previousElementSibling.previousElementSibling;
-                                        const content = document.currentScript.previousElementSibling;
-                                        if (otherBtn && content) {
-                                            const icon = otherBtn.querySelector('.accordion-icon');
-                                            if (icon) {
-                                                content.classList.remove('max-h-[800px]', 'opacity-100', 'mt-1', 'transition-all', 'duration-300');
-                                                content.classList.add('max-h-0', 'opacity-0');
-                                                icon.classList.remove('rotate-180', 'transition-transform', 'duration-300');
-
-                                                // Возвращаем анимации после применения начального состояния
-                                                setTimeout(() => {
-                                                    content.classList.add('transition-all', 'duration-300');
-                                                    icon.classList.add('transition-transform', 'duration-300');
-                                                }, 50);
-                                            }
-                                        }
-                                    }
-                                </script>
-                            </div>
-
-                        </div>
-                    </div>
-                </nav>
-
-                <div class="mt-auto space-y-3 border-t border-white/[0.08] p-3">
-                    <div class="sidebar-today-stats flex h-9 items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.03] px-3" title="Статистика за сегодня">
-                        <span class="text-[10px] font-medium text-white/50 whitespace-nowrap">Сегодня:</span>
-                        <span class="flex items-center gap-1 text-[10px] font-mono tabular-nums text-white/70" title="Новые пользователи">
-                            +{{ sidebar_today_stats.get('today_new_users', 0) }}<i data-lucide="user-round" class="h-3 w-3 text-sky-300" aria-hidden="true"></i>
-                        </span>
-                        <span class="flex items-center gap-1 text-[10px] font-mono tabular-nums text-white/70" title="Купленные ключи">
-                            +{{ sidebar_today_stats.get('today_bought_keys', 0) }}<i data-lucide="key-round" class="h-3 w-3 text-primary" aria-hidden="true"></i>
-                        </span>
-                        <span class="flex items-center gap-1 text-[10px] font-mono tabular-nums text-white/70" title="Выданные пробные тарифы">
-                            +{{ sidebar_today_stats.get('today_trials', 0) }}<i data-lucide="gift" class="h-3 w-3 text-violet-300" aria-hidden="true"></i>
-                        </span>
-                        <span class="flex items-center gap-1 text-[10px] font-mono tabular-nums text-white/70" title="Заработано сегодня со всех платёжных систем">
-                            +{{ sidebar_today_stats.get('today_income', 0)|round(0)|int }}<span class="text-amber-300 font-sans" aria-hidden="true">₽</span>
-                        </span>
-                    </div>
-                    <div class="flex items-center justify-center gap-1.5 py-1 sidebar-actions-grid">
-                        {% if main_running or support_running %}
-                        <form action="{{ url_for('stop_both_bots_route') }}" method="post" class="inline"
-                            data-confirm="Остановить работу всех модулей?">
-                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
-                            <button type="submit" title="Остановить систему"
-                                class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.03] transition duration-150 group hover:border-white/20 hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60">
-                                <i data-lucide="circle-stop" class="h-4 w-4 text-red-300 transition-transform group-hover:scale-110" aria-hidden="true"></i>
-                            </button>
-                        </form>
-                        {% elif all_settings_ok and support_settings_ok %}
-                        <form action="{{ url_for('start_both_bots_route') }}" method="post" class="inline">
-                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
-                            <button type="submit" title="Запустить систему"
-                                class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.03] transition duration-150 group hover:border-white/20 hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60">
-                                <i data-lucide="circle-play" class="h-4 w-4 text-primary transition-transform group-hover:scale-110" aria-hidden="true"></i>
-                            </button>
-                        </form>
-                        {% endif %}
-                        <button type="button" id="btn-restart-bot" title="Полная перезагрузка"
-                                class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.03] transition duration-150 group hover:border-white/20 hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60">
-                            <i data-lucide="rotate-cw" class="h-4 w-4 text-sky-300 transition-transform group-hover:scale-110" aria-hidden="true"></i>
-                        </button>
-                        <button type="button" id="theme-toggle-btn" title="Переключить тему"
-                            class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.03] transition duration-150 group hover:border-white/20 hover:bg-white/[0.06]">
-                            <i data-lucide="moon" class="hidden h-4 w-4 text-white/50 dark:block" aria-hidden="true"></i>
-                            <i data-lucide="sun" class="h-4 w-4 text-white/50 dark:hidden" aria-hidden="true"></i>
-                        </button>
-                        <form action="{{ url_for('logout_page') }}" method="post" class="inline">
-                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
-                            <button type="submit" title="Выйти"
-                                class="flex h-9 w-9 items-center justify-center rounded-xl border border-red-400/15 bg-red-400/[0.08] transition duration-150 group hover:border-red-400/25 hover:bg-red-400/[0.12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-300/60">
-                                <i data-lucide="log-out" class="h-4 w-4 text-white/50 transition-transform group-hover:scale-110 group-hover:text-red-300" aria-hidden="true"></i>
-                            </button>
-                        </form>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-2 sidebar-bottom-grid">
-                        <div
-                            class="flex h-9 items-center justify-between rounded-xl border border-white/[0.08] bg-white/[0.03] px-2.5 sidebar-bottom-status">
-                            <div class="flex items-center gap-1.5">
-                                {% if main_running and support_running %}
-                                <span class="relative flex h-2 w-2">
-                                    <span
-                                        class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-                                    <span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
-                                </span>
-                                <span
-                                        class="text-[10px] font-medium text-primary uppercase tracking-wider sidebar-text">Live</span>
-                                {% elif main_running or support_running %}
-                                <span class="relative flex h-2 w-2">
-                                    <span
-                                        class="animate-ping absolute inline-flex h-full w-full rounded-full bg-yellow-400 opacity-75"></span>
-                                    <span class="relative inline-flex rounded-full h-2 w-2 bg-yellow-400"></span>
-                                </span>
-                                <span
-                                        class="text-[10px] font-medium text-amber-300 uppercase tracking-wider sidebar-text">Limited</span>
-                                {% else %}
-                                <span class="relative flex h-2 w-2">
-                                    <span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
-                                </span>
-                                <span
-                                        class="text-[10px] font-medium text-red-300 uppercase tracking-wider sidebar-text">Stop</span>
-                                {% endif %}
-                            </div>
-                            <span
-                                class="text-[7px] font-bold text-white/10 uppercase tracking-widest sidebar-text">Status</span>
-                        </div>
-
-                        <button type="button" id="about-info-btn-mobile" onclick="openModal('aboutModal')"
-                            title="О проекте"
-                            class="flex h-9 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.03] px-2.5 text-white/50 transition duration-150 group hover:border-white/20 hover:bg-white/[0.06] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 relative overflow-hidden">
-                            <span id="about-info-icon-mobile"
-                                class="material-symbols-outlined text-xl group-hover:rotate-12 transition-transform">info</span>
-                            <span id="about-new-badge-mobile" class="hidden relative flex items-center justify-center">
-                                <span
-                                    class="animate-ping absolute inline-flex text-[10px] font-black text-red-500 blur-[2px] opacity-70 tracking-wider">NEW</span>
-                                <span
-                                    class="relative inline-flex text-[10px] font-black text-red-500 drop-shadow-[0_0_6px_rgba(239,68,68,0.8)] tracking-wider">NEW</span>
-                            </span>
-                        </button>
-                    </div>
-                </div>
-            </aside>
-            <script>
-                window.refreshUiIcons(document.getElementById('main-sidebar'));
-            </script>
-            {% endif %}
-
-            <div
-                class="flex-1 flex flex-col {% if settings.dashboard_layout == 'sidebar' %}h-screen overflow-hidden{% endif %} bg-[#102219] dark:bg-black transition-colors duration-300">
-
-                {% if settings.dashboard_layout == 'sidebar' %}
-                <header
-                    class="sticky top-0 z-40 h-14 w-full border-b border-white/[0.08] bg-[#0b0f0e]/80 px-3 backdrop-blur-2xl xl:hidden">
-                    <div class="flex items-center justify-between">
-                        <div class="flex items-center gap-3">
-                            <button type="button" onclick="toggleSidebar()"
-                                class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.03] text-white/60 transition duration-150 hover:border-white/20 hover:bg-white/[0.06] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60">
-                                <i data-lucide="menu" class="h-4 w-4" aria-hidden="true"></i>
-                            </button>
-                        <div class="flex min-w-0 items-center gap-2">
-                                <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo"
-                                    class="h-7 w-auto object-contain" onerror="this.style.display='none'" />
-                            </div>
-                        </div>
-                    </div>
-                </header>
-                {% else %}
-                <header
-                    class="sticky top-0 z-40 w-full border-b border-white/[0.08] bg-[#0b0f0e]/80 px-3 backdrop-blur-2xl lg:px-6">
-                    <div class="max-w-7xl mx-auto py-3">
-                        <div class="flex h-14 items-center justify-between">
-                            <div class="flex items-center gap-4">
-                                <a href="{{ url_for('dashboard_page') }}"
-                                    class="flex items-center gap-3 hover:opacity-90 transition-opacity">
-                                    <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo"
-                                        class="h-7 w-auto object-contain"
-                                        onerror="this.style.display='none'" />
-                                    <h1 id="brand-title" class="text-sm font-semibold text-white tracking-tight"
-                                        data-refresh-part="brand">{{ brand_title or 'Admin Panel' }}</h1>
-                                </a>
-
-                                <div class="h-5 w-px bg-white/10 mx-1 hidden sm:block"></div>
-
-                                <div class="flex items-center gap-1">
-                                    <button type="button" id="brand-edit"
-                                    class="flex h-8 w-8 items-center justify-center rounded-xl border border-transparent text-white/50 transition duration-150 hover:border-white/[0.08] hover:bg-white/[0.03] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
-                                        title="Сменить название">
-                                        <i data-lucide="pencil" class="h-4 w-4" aria-hidden="true"></i>
-                                    </button>
-                                    <button type="button" id="about-info-btn"
-                                        class="flex h-8 w-8 items-center justify-center rounded-xl border border-transparent text-white/50 transition duration-150 hover:border-white/[0.08] hover:bg-white/[0.03] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
-                                        title="О проекте">
-                                        <i id="about-info-icon" data-lucide="info" class="h-4 w-4" aria-hidden="true"></i>
-                                        <span id="about-new-badge"
-                                            class="hidden relative flex items-center justify-center">
-                                            <span
-                                                class="animate-ping absolute inline-flex text-[10px] font-black text-red-500 blur-[2px] opacity-70 tracking-wider">NEW</span>
-                                            <span
-                                                class="relative inline-flex text-[10px] font-black text-red-500 drop-shadow-[0_0_6px_rgba(239,68,68,0.8)] tracking-wider">NEW</span>
-                                        </span>
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                {% macro header_icon_btn(url, icon, title, text_class='text-white/70',
-                                hover_class='hover:text-white', is_form=true, confirm=none, action_color='bg-white/5')
-                                %}
-                                {% if is_form %}
-                                <form action="{{ url }}" method="post" class="inline" {% if confirm
-                                    %}data-confirm="{{ confirm }}" {% endif %}>
-                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
-                                    <button type="submit" title="{{ title }}"
-                                        class="flex h-8 w-8 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.03] transition duration-150 group hover:border-white/20 hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 {{ action_color }}">
-                                        <i data-lucide="{{ icon }}" class="h-4 w-4 {{ text_class }} {{ hover_class }} transition-transform group-hover:scale-110" aria-hidden="true"></i>
-                                    </button>
-                                </form>
-                                {% else %}
-                                <button type="button" id="{{ url }}" title="{{ title }}"
-                                    class="flex h-8 w-8 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.03] transition duration-150 group hover:border-white/20 hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 {{ action_color }}">
-                                    <i data-lucide="{{ icon }}" class="h-4 w-4 {{ text_class }} {{ hover_class }} transition-transform group-hover:scale-110" aria-hidden="true"></i>
-                                </button>
-                                {% endif %}
-                                {% endmacro %}
-
-                                {% if main_running or support_running %}
-                                {{ header_icon_btn(url_for('stop_both_bots_route'), 'circle-stop', 'Остановить систему',
-                                'text-red-400', 'group-hover:text-red-300', confirm='Остановить работу всех модулей?')
-                                }}
-                                {% elif all_settings_ok and support_settings_ok %}
-                                {{ header_icon_btn(url_for('start_both_bots_route'), 'circle-play', 'Запустить систему',
-                                'text-primary', 'group-hover:text-primary') }}
-                                {% endif %}
-
-                                {{ header_icon_btn('btn-restart-bot', 'rotate-cw', 'Полная перезагрузка',
-                                'text-blue-400',
-                                'group-hover:text-blue-300', is_form=false) }}
-                                {{ header_icon_btn(url_for('logout_page'), 'log-out', 'Выйти', 'text-white/40',
-                                'group-hover:text-white') }}
-
-                                <button type="button" id="theme-toggle-btn" title="Переключить тему"
-                                    class="flex h-8 w-8 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.03] transition duration-150 group hover:border-white/20 hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 ml-1">
-                                    <i data-lucide="moon" class="hidden h-4 w-4 text-white/50 dark:block" aria-hidden="true"></i>
-                                    <i data-lucide="sun" class="h-4 w-4 text-white/50 dark:hidden" aria-hidden="true"></i>
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="flex min-w-0 items-center justify-between gap-3 border-t border-white/[0.08] pt-3">
-                            <nav class="flex items-center w-full gap-2 relative">
-                                <div
-                                    class="flex items-center gap-1.5 overflow-x-auto flex-1 md:flex-none no-scrollbar mask-gradient-right">
-                                    {{ nav_link_header('dashboard_page', 'Главная', 'layout-dashboard') }}
-                                    {{ nav_link_header('users_page', 'Пользователи', 'users-round') }}
-                                    {{ nav_link_header('tariff_page', 'Тарифы', 'credit-card') }}
-                                    {{ nav_link_header('admin_keys_page', 'Ключи', 'key-round') }}
-                                    {{ nav_link_header('support_list_page', 'Поддержка', 'messages-square',
-                                    ['support_ticket_page']) }}
-                                     {{ nav_link_header('settings_page', 'Настройки', 'settings') }}
-                                     {{ nav_link_header('notification_page', 'Уведомления', 'bell-ring') }}
-                                     {{ nav_link_header('node_page', 'Ноды', 'server') }}
-                                     {{ nav_link_header('premna_page', 'Remnawave', 'waves') }}
-                                </div>
-
-                                <div
-                                    class="relative group shrink-0 ml-2 pl-2 border-l border-white/[0.08] md:border-0 md:ml-0 md:pl-0">
-                                    {% set is_other_active = request.endpoint in ['other_page', 'monitor_page',
-                                    'button_constructor_page'] %}
-                                    <div
-                                        class="flex min-h-8 cursor-pointer items-center gap-2 whitespace-nowrap rounded-xl border px-2.5 py-1.5 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 {{ 'border-white/[0.12] bg-white/[0.08] font-semibold text-white' if is_other_active else 'border-transparent text-white/60 hover:border-white/[0.06] hover:bg-white/[0.04] hover:text-white' }}">
-                                        <i data-lucide="ellipsis" class="h-4 w-4 {{ 'text-primary' if is_other_active else 'text-white/50' }}" aria-hidden="true"></i>
-                                        <span class="text-xs font-medium hidden sm:inline">Прочее</span>
-                                        <i data-lucide="chevron-down" class="h-3.5 w-3.5 text-white/40 transition-transform group-hover:rotate-180" aria-hidden="true"></i>
-                                    </div>
-
-                                    <div
-                                        class="absolute right-0 top-full pt-1 opacity-0 invisible group-hover:opacity-100 group-hover:visible z-[9999]">
-                                        <div
-                                            class="flex w-56 flex-col gap-0.5 rounded-2xl border border-white/10 bg-[#0b0f0e]/95 p-1.5 shadow-2xl backdrop-blur-2xl">
-                                            <a href="{{ url_for('monitor_page') }}"
-                                                class="flex min-h-8 items-center gap-2.5 rounded-xl border border-transparent px-2.5 py-1.5 text-xs font-medium text-white/70 transition duration-150 hover:border-white/[0.06] hover:bg-white/[0.04] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 group/item">
-                                                <i data-lucide="activity" class="h-4 w-4 text-white/50" aria-hidden="true"></i>
-                                                <span>Мониторинг</span>
-                                            </a>
-                                            <a href="{{ url_for('button_constructor_page') }}"
-                                                class="flex min-h-8 items-center gap-2.5 rounded-xl border border-transparent px-2.5 py-1.5 text-xs font-medium text-white/70 transition duration-150 hover:border-white/[0.06] hover:bg-white/[0.04] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60">
-                                                <i data-lucide="blocks" class="h-4 w-4 text-white/50" aria-hidden="true"></i>
-                                                <span>Конструктор кнопок</span>
-                                            </a>
-                                            <div class="h-px bg-white/5 my-1 mx-2"></div>
-                                            <a href="{{ url_for('other_page') }}?tab=broadcast"
-                                                data-base-url="{{ url_for('other_page') }}"
-                                                onclick="handleOtherPageNav(event, 'broadcast')"
-                                                class="flex min-h-8 items-center gap-2.5 rounded-lg border border-transparent px-2.5 py-1.5 text-xs font-medium text-white/50 transition duration-150 hover:border-white/[0.06] hover:bg-white/[0.03] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60">
-                                                <i data-lucide="send" class="h-4 w-4 text-white/50" aria-hidden="true"></i>
-                                                <span>Рассылка</span>
-                                            </a>
-                                            <a href="{{ url_for('other_page') }}?tab=promo"
-                                                data-base-url="{{ url_for('other_page') }}"
-                                                onclick="handleOtherPageNav(event, 'promo')"
-                                                class="flex min-h-8 items-center gap-2.5 rounded-lg border border-transparent px-2.5 py-1.5 text-xs font-medium text-white/50 transition duration-150 hover:border-white/[0.06] hover:bg-white/[0.03] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60">
-                                                <i data-lucide="ticket-percent" class="h-4 w-4 text-white/50" aria-hidden="true"></i>
-                                                <span>Промо коды</span>
-                                            </a>
-                                            <a href="{{ url_for('other_page') }}?tab=servers"
-                                                data-base-url="{{ url_for('other_page') }}"
-                                                onclick="handleOtherPageNav(event, 'servers')"
-                                                class="flex min-h-8 items-center gap-2.5 rounded-lg border border-transparent px-2.5 py-1.5 text-xs font-medium text-white/50 transition duration-150 hover:border-white/[0.06] hover:bg-white/[0.03] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60">
-                                                <i data-lucide="server" class="h-4 w-4 text-white/50" aria-hidden="true"></i>
-                                                <span>Сервера</span>
-                                            </a>
-                                            <a href="{{ url_for('other_page') }}?tab=logs"
-                                                data-base-url="{{ url_for('other_page') }}"
-                                                onclick="handleOtherPageNav(event, 'logs')"
-                                                class="flex min-h-8 items-center gap-2.5 rounded-lg border border-transparent px-2.5 py-1.5 text-xs font-medium text-white/50 transition duration-150 hover:border-white/[0.06] hover:bg-white/[0.03] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60">
-                                                <i data-lucide="file-text" class="h-4 w-4 text-white/50" aria-hidden="true"></i>
-                                                <span>Логи Бота</span>
-                                            </a>
-                                            {% if webapp_exists %}
-                                            <a href="{{ url_for('other_page') }}?tab=webapp"
-                                                data-base-url="{{ url_for('other_page') }}"
-                                                onclick="handleOtherPageNav(event, 'webapp')"
-                                                class="flex min-h-8 items-center gap-2.5 rounded-lg border border-transparent px-2.5 py-1.5 text-xs font-medium text-white/50 transition duration-150 hover:border-white/[0.06] hover:bg-white/[0.03] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60">
-                                                <i data-lucide="globe" class="h-4 w-4 text-white/50" aria-hidden="true"></i>
-                                                <span>WebApp</span>
-                                            </a>
-                                            {% endif %}
-                                        </div>
-                                    </div>
-                                </div>
-                            </nav>
-
-                            <div class="items-center gap-3 hidden lg:flex pl-3 border-l border-white/[0.08]">
-                                <span
-                                    class="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/30">Status</span>
-                                {% if main_running and support_running %}
-                                {{ status_indicator('primary', 'Live', true) }}
-                                {% elif main_running or support_running %}
-                                {{ status_indicator('yellow-400', 'Limited', true) }}
-                                {% else %}
-                                {{ status_indicator('red-500', 'Stopped') }}
-                                {% endif %}
-                            </div>
-                        </div>
-                    </div>
-                </header>
-                <script>
-                    window.refreshUiIcons(document.currentScript.previousElementSibling);
-                </script>
-                {% endif %}
-
-                <main
-                    class="flex-1 p-{% if settings.dashboard_layout == 'sidebar' %}4{% else %}6{% endif %} lg:p-8 {% if settings.dashboard_layout == 'sidebar' %}overflow-y-auto no-scrollbar{% endif %} relative">
-                    <div class="max-w-7xl mx-auto {% if settings.dashboard_layout == 'sidebar' %}pb-10{% endif %}">
-                        {% block content %}{% endblock %}
-                    </div>
-                </main>
-            </div>
-
-        </div>
+<body class="sb-admin font-display" data-admin-mode="dark">
+<script id="design-icon-library" type="application/json">{{ design_icon_library|tojson }}</script>
+<script src="/design-static/admin.js?v={{ design_asset_version }}" defer></script>
+<div class="sb-admin-background" aria-hidden="true"></div>
+<button class="sb-admin-overlay" data-admin-action="nav" aria-label="Закрыть навигацию"></button>
+<aside id="main-sidebar" class="sb-admin-sidebar" aria-label="Навигация панели">
+  <a class="sb-admin-brand" href="{{ url_for('dashboard_page') }}"><div class="sb-admin-logo"><i></i><i></i><span>REMNA<br>SHOP</span></div><strong id="brand-title" data-refresh-part="brand">{{ brand_title or 'Remnawave SHOP' }}</strong><small>CONTROL PANEL</small></a>
+  <div class="sb-admin-nav-caption">НАВИГАЦИЯ</div>
+  <nav class="sb-admin-nav">
+    {% for endpoint,label,icon in [('dashboard_page','Обзор','grid'),('users_page','Пользователи','profile'),('node_page','Ноды','server'),('design_editor','WebApp','devices'),('tariff_page','Магазин','card'),('admin_keys_page','Ключи','key'),('support_list_page','Поддержка','chat'),('settings_page','Настройки','settings')] %}
+    <a href="{{ url_for(endpoint) }}" {% if request.endpoint == endpoint %}aria-current="page"{% endif %}>{{ design_svg(icon) }}<span>{{ label }}</span></a>
+    {% endfor %}
+    <details class="sb-admin-more" {% if request.endpoint in ['monitor_page','notification_page','other_page','button_constructor_page'] %}open{% endif %}>
+      <summary>{{ design_svg('grid') }}Инструменты{{ design_svg('arrow') }}</summary>
+      {% for endpoint,label,icon,tab in [('monitor_page','Мониторинг','server',''),('notification_page','Уведомления','send',''),('button_constructor_page','Кнопки бота','grid',''),('other_page','Рассылка','send','broadcast'),('other_page','Промокоды','gift','promo'),('other_page','Логи','text','logs')] %}
+      <a href="{{ url_for(endpoint) }}{{ '?tab=' ~ tab if tab else '' }}" {% if request.endpoint==endpoint and (not tab or request.args.get('tab','broadcast')==tab) %}aria-current="page"{% endif %}>{{ design_svg(icon) }}{{ label }}</a>
+      {% endfor %}
+    </details>
+  </nav>
+  <div class="sb-admin-sidebar-bottom">
+    <section class="sb-admin-bot-panel"><div class="sb-admin-bot-name">{{ design_svg('server') }}<div><b>@{{ settings.telegram_bot_username or 'Telegram-бот' }}</b><small class="{{ 'running' if main_running else '' }}">{{ 'работает' if main_running else 'остановлен' }}</small></div><span class="sb-admin-state {{ 'running' if main_running else '' }}"></span></div>
+      <form method="post" action="{{ url_for('stop_bot_route' if main_running else 'start_bot_route') }}" class="sb-admin-toggle-row"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><span><b>Бот</b><small>отвечает клиентам</small></span><button type="submit" class="sb-admin-switch {{ 'on' if main_running else '' }}" aria-label="{{ 'Остановить' if main_running else 'Запустить' }} бота"></button></form>
+      <form method="post" action="{{ url_for('stop_support_bot_route' if support_running else 'start_support_bot_route') }}" class="sb-admin-toggle-row"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><span><b>Поддержка</b><small>{{ 'работает' if support_running else 'выключена' }}</small></span><button type="submit" class="sb-admin-switch {{ 'on' if support_running else '' }}" aria-label="{{ 'Остановить' if support_running else 'Запустить' }} бота поддержки"></button></form>
+    </section>
+    <div class="sb-admin-theme"><button type="button" data-admin-theme="light" aria-label="Светлая тема">{{ design_svg('sun') }}</button><button type="button" data-admin-theme="system" aria-label="Системная тема">{{ design_svg('devices') }}</button><button type="button" data-admin-theme="dark" class="active" aria-label="Тёмная тема">{{ design_svg('moon') }}</button></div>
+    <div class="sb-admin-user"><span class="sb-admin-user-avatar">{{ design_svg('profile') }}</span><span><b>{{ settings.panel_login or 'admin' }}</b><small>администратор</small></span><form action="{{ url_for('logout_page') }}" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button aria-label="Выйти">{{ design_svg('logout') }}</button></form></div>
+  </div>
+</aside>
+<script>try{document.getElementById('main-sidebar').scrollTop=Number(sessionStorage.getItem('sb_sidebar_scroll')||0);}catch{}</script>
+<div class="sb-admin-workspace"><header class="sb-admin-mobile-header"><button data-admin-action="nav" aria-label="Открыть навигацию">{{ design_svg('grid') }}</button><strong>{{ brand_title or 'Remnawave SHOP' }}</strong><a href="{{ url_for('design_editor') }}">WebApp</a></header><main class="sb-admin-main"><div class="sb-admin-content">{% block content %}{% endblock %}</div></main></div>
 
         <div id="toast-container" class="toast-container"></div>
 
@@ -1114,7 +560,7 @@
                         <i data-lucide="info" class="h-5 w-5 text-primary" aria-hidden="true"></i>
                         О проекте <span
                             class="px-2 py-0.5 rounded-md bg-white/5 text-white/40 text-xs font-mono ml-2">v{{
-                            project_info.version }}</span>
+                            project_info.version }}{% if project_info.edition %} ({{ project_info.edition }}){% endif %}</span>
                     </h3>
                     <button onclick="closeModal('aboutModal')"
                         class="flex h-8 w-8 items-center justify-center rounded-xl border border-transparent text-white/30 transition duration-150 hover:border-white/[0.08] hover:bg-white/[0.03] hover:text-white">
@@ -1124,7 +570,7 @@
 
                 <div class="p-6 space-y-6">
                     <div id="update-notification"
-                        class="hidden relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary/20 via-primary/10 to-transparent border border-primary/30 p-5 shadow-[0_0_30px_-10px_rgba(19,236,128,0.3)] group transition-all duration-500 hover:shadow-[0_0_40px_-5px_rgba(19,236,128,0.4)] backdrop-blur-xl">
+                        class="hidden relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary/20 via-primary/10 to-transparent border border-primary/30 p-5 shadow-[0_0_30px_-10px_rgba(156, 163, 175,0.3)] group transition-all duration-500 hover:shadow-[0_0_40px_-5px_rgba(156, 163, 175,0.4)] backdrop-blur-xl">
                         <div
                             class="absolute -right-10 -top-10 w-32 h-32 bg-primary/20 rounded-full blur-3xl group-hover:bg-primary/30 transition-all duration-700">
                         </div>
@@ -1226,7 +672,7 @@
 
         <!-- Global Custom Confirmation Modal -->
         <div id="custom-confirm-modal" class="modal-overlay fixed inset-0 items-center justify-center bg-black/70 p-3 backdrop-blur-md sm:p-5">
-            <div class="modal-content relative w-full max-w-md overflow-hidden rounded-2xl border border-white/10 bg-[#0b0f0e]/95 shadow-2xl shadow-black/50 backdrop-blur-2xl">
+            <div class="modal-content relative w-full max-w-md overflow-hidden rounded-2xl border border-white/10 bg-[#19191c]/95 shadow-2xl shadow-black/50 backdrop-blur-2xl">
                 <div class="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-rose-400/[0.08] blur-3xl"></div>
                 <div class="pointer-events-none absolute -bottom-12 -left-12 h-32 w-32 rounded-full bg-amber-400/[0.06] blur-3xl"></div>
                 <div class="relative z-10 flex items-start gap-3 border-b border-white/10 p-4 sm:p-5">

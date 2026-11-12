@@ -11,7 +11,7 @@
         <p class="mt-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/40">Управление VPN-доступом и пользователями</p>
     </div>
     <div class="flex items-center gap-2">
-        <button type="button" onclick="document.getElementById('create-key-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' })" class="inline-flex items-center gap-2 rounded-xl border border-emerald-400/20 bg-emerald-400/[0.08] px-3 py-2 text-xs font-medium text-emerald-300 transition duration-150 hover:border-white/20 hover:bg-emerald-400/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/60">
+        <button type="button" onclick="document.getElementById('create-key-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' })" class="inline-flex items-center gap-2 rounded-xl border border-zinc-400/20 bg-zinc-400/[0.08] px-3 py-2 text-xs font-medium text-zinc-300 transition duration-150 hover:border-white/20 hover:bg-zinc-400/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-300/60">
             <i data-lucide="plus" class="h-4 w-4" aria-hidden="true"></i>
             Выпустить ключ
         </button>
@@ -23,17 +23,17 @@
 </header>
 
 <section class="keys-create-shell relative mb-5 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-3 sm:p-4">
-    <div class="pointer-events-none absolute right-0 top-0 h-36 w-36 rounded-full bg-emerald-500/[0.07] blur-3xl"></div>
+    <div class="pointer-events-none absolute right-0 top-0 h-36 w-36 rounded-full bg-zinc-500/[0.07] blur-3xl"></div>
     <form action="{{ url_for('create_key_ajax_route') }}" method="post" id="create-key-form" autocomplete="off" class="relative ajax-form" data-success-msg="Ключ создан">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
         <input type="hidden" name="mode" id="create_mode" value="personal" />
         <div class="mb-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div class="flex min-w-0 items-center gap-2.5">
-                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-300"><i data-lucide="key-round" class="h-4 w-4" aria-hidden="true"></i></span>
+                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-500/10 text-zinc-300"><i data-lucide="key-round" class="h-4 w-4" aria-hidden="true"></i></span>
                 <div class="min-w-0"><h2 class="text-sm font-bold text-white">Новый VPN-ключ</h2><p class="text-xs text-white/40">Настройте доступ и параметры подключения</p></div>
             </div>
             <div class="create-key-mode-switch relative flex w-full rounded-xl border border-white/[0.06] bg-black/30 p-1 sm:w-auto" id="mode_switch">
-                <div class="absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-lg border border-emerald-500/20 bg-emerald-500/[0.1] transition-transform duration-200" id="mode_indicator"></div>
+                <div class="absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-lg border border-zinc-500/20 bg-zinc-500/[0.1] transition-transform duration-200" id="mode_indicator"></div>
                 <button type="button" data-mode="personal" class="relative z-10 flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-white transition-colors sm:flex-none sm:min-w-[120px]"><i data-lucide="user-round" class="h-4 w-4" aria-hidden="true"></i>Персональный</button>
                 <button type="button" data-mode="gift" class="relative z-10 flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-white/50 transition-colors hover:text-white sm:flex-none sm:min-w-[120px]"><i data-lucide="gift" class="h-4 w-4" aria-hidden="true"></i>Подарочный</button>
             </div>
@@ -42,28 +42,28 @@
             <div class="min-w-0 px-1"><span class="block text-[9px] font-semibold uppercase tracking-[0.12em] text-white/40">Режим</span><strong id="create-preview-mode" class="mt-0.5 block truncate text-xs font-medium text-white/80">Персональный доступ</strong></div>
             <div class="min-w-0 px-1"><span class="block text-[9px] font-semibold uppercase tracking-[0.12em] text-white/40">Сервер</span><strong id="create-preview-host" class="mt-0.5 block truncate text-xs font-medium text-white/80">Выберите хост</strong></div>
             <div class="min-w-0 px-1"><span class="block text-[9px] font-semibold uppercase tracking-[0.12em] text-white/40">Тариф</span><strong id="create-preview-plan" class="mt-0.5 block truncate text-xs font-medium text-white/80">Тариф не выбран</strong></div>
-            <div class="min-w-0 px-1"><span class="block text-[9px] font-semibold uppercase tracking-[0.12em] text-white/40">Срок · стоимость</span><strong class="mt-0.5 flex items-center gap-1 truncate text-xs font-medium text-white/80"><span id="create-preview-days">30 дней</span><span class="text-white/20">·</span><span id="create-preview-price" class="text-emerald-300"></span></strong></div>
+            <div class="min-w-0 px-1"><span class="block text-[9px] font-semibold uppercase tracking-[0.12em] text-white/40">Срок · стоимость</span><strong class="mt-0.5 flex items-center gap-1 truncate text-xs font-medium text-white/80"><span id="create-preview-days">30 дней</span><span class="text-white/20">·</span><span id="create-preview-price" class="text-zinc-300"></span></strong></div>
         </div>
         <div class="create-key-fields grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-12">
             <div class="create-key-field mode-section mode-personal mode-gift relative sm:col-span-1 lg:col-span-3" id="user_id_container">
                 <label class="mb-1 block text-[10px] font-semibold uppercase tracking-[0.12em] text-white/50">Пользователь</label>
-                <div class="relative"><i data-lucide="user-round" class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/30" aria-hidden="true"></i><input id="user_id" name="user_id" placeholder="ID или @username" class="w-full rounded-xl border border-white/[0.08] bg-black/30 py-2 pl-9 pr-3 text-xs text-white placeholder:text-white/30 outline-none transition focus:border-emerald-500/40 focus:ring-1 focus:ring-emerald-500/20" /></div>
+                <div class="relative"><i data-lucide="user-round" class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/30" aria-hidden="true"></i><input id="user_id" name="user_id" placeholder="ID или @username" class="w-full rounded-xl border border-white/[0.08] bg-black/30 py-2 pl-9 pr-3 text-xs text-white placeholder:text-white/30 outline-none transition focus:border-zinc-500/40 focus:ring-1 focus:ring-zinc-500/20" /></div>
             </div>
             <div class="create-key-field relative min-w-0 sm:col-span-1 lg:col-span-3" id="host_container">
                 <label class="mb-1 block text-[10px] font-semibold uppercase tracking-[0.12em] text-white/50">Сервер</label>
                 <div class="soft-select min-w-0" data-target="host_name">
-                    <button type="button" class="soft-select-toggle relative w-full rounded-xl border border-white/[0.08] bg-black/30 py-2 pl-9 pr-3 text-left text-xs text-white outline-none transition hover:border-white/20 focus:ring-1 focus:ring-emerald-500/20" id="host_name_toggle"><i data-lucide="server" class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/30" aria-hidden="true"></i><span class="ml-1 text-white/70">Выберите хост...</span></button>
+                    <button type="button" class="soft-select-toggle relative w-full rounded-xl border border-white/[0.08] bg-black/30 py-2 pl-9 pr-3 text-left text-xs text-white outline-none transition hover:border-white/20 focus:ring-1 focus:ring-zinc-500/20" id="host_name_toggle"><i data-lucide="server" class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/30" aria-hidden="true"></i><span class="ml-1 text-white/70">Выберите хост...</span></button>
                     <div class="soft-select-menu" id="host_name_menu"></div>
                     <select id="host_name" name="host_name" required style="width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;position:absolute;left:0;bottom:0;"><option value="" disabled selected>Выберите хост...</option>{% for h in hosts %}<option value="{{ h.host_name }}" data-inbound="{{ h.host_inbound_id }}" data-traffic-strategy="{{ h.default_traffic_strategy or 'NO_RESET' }}" data-traffic-limit-gb="{% if h.default_traffic_limit_bytes is not none %}{{ (h.default_traffic_limit_bytes / 1024 / 1024 / 1024)|round(2) }}{% else %}0{% endif %}">{{ h.host_name }}</option>{% endfor %}</select>
                 </div>
             </div>
             <div class="create-key-field relative min-w-0 sm:col-span-1 lg:col-span-4">
                 <label class="mb-1 block text-[10px] font-semibold uppercase tracking-[0.12em] text-white/50">Тариф</label>
-                <div class="flex gap-2"><div class="soft-select min-w-0 flex-1" data-target="plan_select"><button type="button" class="soft-select-toggle relative w-full rounded-xl border border-white/[0.08] bg-black/30 py-2 pl-9 pr-3 text-left text-xs text-white outline-none transition hover:border-white/20 focus:ring-1 focus:ring-emerald-500/20" id="plan_select_toggle"><i data-lucide="calendar-days" class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/30" aria-hidden="true"></i><span class="ml-1">—</span></button><div class="soft-select-menu" id="plan_select_menu"></div><select id="plan_select" name="plan_id" class="hidden"><option value="">— Не выбран —</option></select></div><div class="hidden shrink-0" id="plan_price_wrapper"><span id="plan_price" class="flex h-full items-center rounded-xl border border-emerald-500/20 bg-emerald-500/10 px-3 text-xs font-semibold text-emerald-300">0₽</span></div></div>
+                <div class="flex gap-2"><div class="soft-select min-w-0 flex-1" data-target="plan_select"><button type="button" class="soft-select-toggle relative w-full rounded-xl border border-white/[0.08] bg-black/30 py-2 pl-9 pr-3 text-left text-xs text-white outline-none transition hover:border-white/20 focus:ring-1 focus:ring-zinc-500/20" id="plan_select_toggle"><i data-lucide="calendar-days" class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/30" aria-hidden="true"></i><span class="ml-1">—</span></button><div class="soft-select-menu" id="plan_select_menu"></div><select id="plan_select" name="plan_id" class="hidden"><option value="">— Не выбран —</option></select></div><div class="hidden shrink-0" id="plan_price_wrapper"><span id="plan_price" class="flex h-full items-center rounded-xl border border-zinc-500/20 bg-zinc-500/10 px-3 text-xs font-semibold text-zinc-300">0₽</span></div></div>
             </div>
             <div class="create-key-field relative sm:col-span-1 lg:col-span-2">
                 <label class="mb-1 block text-[10px] font-semibold uppercase tracking-[0.12em] text-white/50">Дней</label>
-                <input id="custom_days" name="custom_days" type="number" min="1" value="30" placeholder="30" class="w-full rounded-xl border border-white/[0.08] bg-black/30 px-3 py-2 text-center font-mono text-xs text-white placeholder:text-white/30 outline-none transition focus:border-emerald-500/40 focus:ring-1 focus:ring-emerald-500/20" />
+                <input id="custom_days" name="custom_days" type="number" min="1" value="30" placeholder="30" class="w-full rounded-xl border border-white/[0.08] bg-black/30 px-3 py-2 text-center font-mono text-xs text-white placeholder:text-white/30 outline-none transition focus:border-zinc-500/40 focus:ring-1 focus:ring-zinc-500/20" />
             </div>
             <div class="create-key-field mode-section mode-personal sm:col-span-1 lg:col-span-6" id="expiry_date_container">
                 <label class="mb-1 block text-[10px] font-semibold uppercase tracking-[0.12em] text-white/50">Дата истечения <span id="expiry_days_label" class="ml-1 text-[10px] font-normal lowercase text-white/50"></span></label>
@@ -71,28 +71,28 @@
             </div>
             <div class="create-key-field mode-section mode-gift relative sm:col-span-2 lg:col-span-4">
                 <label class="mb-1 block text-[10px] font-semibold uppercase tracking-[0.12em] text-white/50">Лимит устройств</label>
-                <div class="relative"><i data-lucide="monitor-smartphone" class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/30" aria-hidden="true"></i><input id="gift_hwid_limit" name="gift_hwid_limit" type="number" min="1" step="1" placeholder="Из тарифа" class="w-full rounded-xl border border-white/[0.08] bg-black/30 py-2 pl-9 pr-3 font-mono text-xs text-white placeholder:text-white/30 outline-none transition focus:border-emerald-500/40 focus:ring-1 focus:ring-emerald-500/20" /></div>
+                <div class="relative"><i data-lucide="monitor-smartphone" class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/30" aria-hidden="true"></i><input id="gift_hwid_limit" name="gift_hwid_limit" type="number" min="1" step="1" placeholder="Из тарифа" class="w-full rounded-xl border border-white/[0.08] bg-black/30 py-2 pl-9 pr-3 font-mono text-xs text-white placeholder:text-white/30 outline-none transition focus:border-zinc-500/40 focus:ring-1 focus:ring-zinc-500/20" /></div>
             </div>
             <div class="create-key-field mode-section mode-gift relative sm:col-span-2 lg:col-span-4">
                 <label class="mb-1 block text-[10px] font-semibold uppercase tracking-[0.12em] text-white/50">Лимит трафика, ГБ</label>
-                <div class="relative"><i data-lucide="gauge" class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/30" aria-hidden="true"></i><input id="gift_traffic_gb" name="gift_traffic_gb" type="number" min="0" step="0.01" placeholder="Из тарифа" class="w-full rounded-xl border border-white/[0.08] bg-black/30 py-2 pl-9 pr-3 font-mono text-xs text-white placeholder:text-white/30 outline-none transition focus:border-emerald-500/40 focus:ring-1 focus:ring-emerald-500/20" /></div>
+                <div class="relative"><i data-lucide="gauge" class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/30" aria-hidden="true"></i><input id="gift_traffic_gb" name="gift_traffic_gb" type="number" min="0" step="0.01" placeholder="Из тарифа" class="w-full rounded-xl border border-white/[0.08] bg-black/30 py-2 pl-9 pr-3 font-mono text-xs text-white placeholder:text-white/30 outline-none transition focus:border-zinc-500/40 focus:ring-1 focus:ring-zinc-500/20" /></div>
             </div>
             <div class="create-key-field mode-section mode-gift relative sm:col-span-2 lg:col-span-4">
                 <label class="mb-1 block text-[10px] font-semibold uppercase tracking-[0.12em] text-white/50">Сброс трафика</label>
                 <div class="soft-select min-w-0" data-target="gift_traffic_strategy">
-                    <button type="button" class="soft-select-toggle relative w-full rounded-xl border border-white/[0.08] bg-black/30 py-2 pl-9 pr-3 text-left text-xs text-white outline-none transition hover:border-white/20 focus:ring-1 focus:ring-emerald-500/20" id="gift_traffic_strategy_toggle"><i data-lucide="rotate-ccw" class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/30" aria-hidden="true"></i><span class="soft-select-text ml-1">Из тарифа</span></button>
+                    <button type="button" class="soft-select-toggle relative w-full rounded-xl border border-white/[0.08] bg-black/30 py-2 pl-9 pr-3 text-left text-xs text-white outline-none transition hover:border-white/20 focus:ring-1 focus:ring-zinc-500/20" id="gift_traffic_strategy_toggle"><i data-lucide="rotate-ccw" class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/30" aria-hidden="true"></i><span class="soft-select-text ml-1">Из тарифа</span></button>
                     <div class="soft-select-menu" id="gift_traffic_strategy_menu"></div>
                     <select id="gift_traffic_strategy" name="gift_traffic_strategy" class="hidden"><option value="">Из тарифа</option><option value="NO_RESET">Никогда</option><option value="DAY">Ежедневно</option><option value="WEEK">Еженедельно</option><option value="MONTH">Ежемесячно</option></select>
                 </div>
             </div>
             <div class="create-key-field mode-section mode-personal sm:col-span-1 lg:col-span-6" id="comment_container">
                 <label class="mb-1 block text-[10px] font-semibold uppercase tracking-[0.12em] text-white/50">Комментарий</label>
-                <div class="relative"><i data-lucide="message-square" class="absolute left-3 top-3 h-4 w-4 text-white/30" aria-hidden="true"></i><textarea id="comment" name="comment" rows="1" placeholder="Заметка или комментарий к ключу..." class="min-h-[36px] w-full resize-y rounded-xl border border-white/[0.08] bg-black/30 py-2 pl-9 pr-3 text-xs text-white placeholder:text-white/30 outline-none transition focus:border-emerald-500/40 focus:ring-1 focus:ring-emerald-500/20"></textarea></div>
+                <div class="relative"><i data-lucide="message-square" class="absolute left-3 top-3 h-4 w-4 text-white/30" aria-hidden="true"></i><textarea id="comment" name="comment" rows="1" placeholder="Заметка или комментарий к ключу..." class="min-h-[36px] w-full resize-y rounded-xl border border-white/[0.08] bg-black/30 py-2 pl-9 pr-3 text-xs text-white placeholder:text-white/30 outline-none transition focus:border-zinc-500/40 focus:ring-1 focus:ring-zinc-500/20"></textarea></div>
             </div>
         </div>
         <details class="create-key-technical mt-2 group/details"><summary class="flex w-max cursor-pointer select-none items-center gap-2 rounded-lg border border-white/[0.06] bg-white/[0.02] px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-white/40 transition hover:text-white/70"><i data-lucide="chevron-right" class="h-3.5 w-3.5 transition-transform group-open/details:rotate-90" aria-hidden="true"></i>Технические детали</summary><div class="mt-3 grid grid-cols-1 gap-3 border-l border-white/10 pl-4 sm:grid-cols-2 lg:grid-cols-3"><div><label class="mb-1 block text-[9px] font-semibold uppercase text-white/40">User Login</label><input id="inbound_id" type="text" placeholder="—" readonly class="w-full border-b border-white/10 bg-transparent py-1 font-mono text-xs text-white/50" /></div><div class="mode-section mode-personal mode-gift"><label class="mb-1 block text-[9px] font-semibold uppercase text-white/40">Email</label><input id="key_email" name="key_email" type="email" placeholder="—" readonly class="w-full border-b border-white/10 bg-transparent py-1 font-mono text-xs text-white/50" /></div><div><label class="mb-1 block text-[9px] font-semibold uppercase text-white/40">GB Limit</label><input id="host_traffic_gb" type="text" placeholder="—" readonly class="w-full border-b border-white/10 bg-transparent py-1 font-mono text-xs text-white/50" /></div><div><label class="mb-1 block text-[9px] font-semibold uppercase text-white/40">Reset</label><input id="host_traffic_strategy" type="text" placeholder="—" readonly class="w-full border-b border-white/10 bg-transparent py-1 font-mono text-xs text-white/50" /></div><div><label class="mb-1 block text-[9px] font-semibold uppercase text-white/40">HWID</label><input id="host_hwid_limit" type="text" placeholder="—" readonly class="w-full border-b border-white/10 bg-transparent py-1 font-mono text-xs text-white/50" /></div><div><label class="mb-1 block text-[9px] font-semibold uppercase text-white/40">Period</label><input id="key_period_days" type="text" placeholder="0" readonly class="w-full border-b border-white/10 bg-transparent py-1 font-mono text-xs text-white/50" /></div><div id="email_correction_warning" class="col-span-1 mt-2 hidden text-[10px] font-bold text-yellow-500 sm:col-span-2 lg:col-span-3"></div></div></details>
         <div class="mode-section mode-gift hidden mt-3"><div class="flex items-center gap-3 rounded-xl border border-sky-400/15 bg-sky-400/[0.05] p-3"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sky-400/10 text-sky-300"><i data-lucide="gift" class="h-4 w-4" aria-hidden="true"></i></span><div><h5 class="text-xs font-semibold text-sky-300">Подарочный ключ</h5><p class="mt-0.5 text-xs text-white/50">Ссылка будет сгенерирована автоматически.</p></div></div></div>
-        <button type="submit" id="btn-submit-create" class="create-key-submit mt-3 flex h-9 w-full items-center justify-center gap-2 rounded-xl border border-emerald-500/25 bg-emerald-500/15 px-4 text-xs font-semibold text-emerald-300 transition-all hover:bg-emerald-500/25 active:scale-[0.99]"><i data-lucide="plus" class="h-4 w-4" aria-hidden="true"></i><span>Создать ключ</span></button>
+        <button type="submit" id="btn-submit-create" class="create-key-submit mt-3 flex h-9 w-full items-center justify-center gap-2 rounded-xl border border-zinc-500/25 bg-zinc-500/15 px-4 text-xs font-semibold text-zinc-300 transition-all hover:bg-zinc-500/25 active:scale-[0.99]"><i data-lucide="plus" class="h-4 w-4" aria-hidden="true"></i><span>Создать ключ</span></button>
     </form>
 </section>
 
@@ -112,8 +112,8 @@
             <a href="{{ url_for('admin_keys_page', filter='trial') }}" data-filter-value="trial" class="ajax-nav rounded-lg px-3 py-1.5 text-xs font-medium transition-all {% if current_filter == 'trial' %}bg-white/10 text-white shadow-sm font-semibold{% else %}text-white/50 hover:bg-white/[0.04] hover:text-white{% endif %}">Триал</a>
             </div>
             <div id="gift-selected-actions" class="relative hidden shrink-0">
-                <button type="button" id="gift-selected-actions-toggle" class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-2.5 text-xs font-medium text-white/70 transition duration-150 hover:border-white/20 hover:bg-white/[0.06] hover:text-white disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 sm:w-auto" aria-haspopup="menu" aria-expanded="false" aria-label="Действия с выбранными подарочными ключами"><i data-lucide="list-checks" class="h-4 w-4" aria-hidden="true"></i><span>Выбранные</span><span id="selected-gift-keys-count" class="rounded-full bg-emerald-400/10 px-1.5 py-0.5 text-[10px] tabular-nums text-emerald-300">0</span><i data-lucide="chevron-down" class="gift-actions-chevron h-3.5 w-3.5 text-white/40 transition-transform duration-150" aria-hidden="true"></i></button>
-                <div id="gift-selected-actions-menu" class="absolute right-0 top-full z-50 mt-2 hidden w-44 rounded-xl border border-white/[0.08] bg-[#0b0f0e]/95 p-1.5 shadow-2xl backdrop-blur-xl" role="menu">
+                <button type="button" id="gift-selected-actions-toggle" class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-2.5 text-xs font-medium text-white/70 transition duration-150 hover:border-white/20 hover:bg-white/[0.06] hover:text-white disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 sm:w-auto" aria-haspopup="menu" aria-expanded="false" aria-label="Действия с выбранными подарочными ключами"><i data-lucide="list-checks" class="h-4 w-4" aria-hidden="true"></i><span>Выбранные</span><span id="selected-gift-keys-count" class="rounded-full bg-zinc-400/10 px-1.5 py-0.5 text-[10px] tabular-nums text-zinc-300">0</span><i data-lucide="chevron-down" class="gift-actions-chevron h-3.5 w-3.5 text-white/40 transition-transform duration-150" aria-hidden="true"></i></button>
+                <div id="gift-selected-actions-menu" class="absolute right-0 top-full z-50 mt-2 hidden w-44 rounded-xl border border-white/[0.08] bg-[#19191c]/95 p-1.5 shadow-2xl backdrop-blur-xl" role="menu">
                     <button type="button" data-gift-action="copy" role="menuitem" class="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium text-white/70 transition hover:bg-white/[0.06] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"><i data-lucide="copy" class="h-4 w-4 text-white/40" aria-hidden="true"></i>Скопировать</button>
                     <button type="button" data-gift-action="comment" role="menuitem" class="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium text-white/70 transition hover:bg-white/[0.06] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"><i data-lucide="message-square" class="h-4 w-4 text-white/40" aria-hidden="true"></i>Комментарии</button>
                     <button type="button" data-gift-action="expiry" role="menuitem" class="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium text-white/70 transition hover:bg-white/[0.06] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"><i data-lucide="calendar-plus" class="h-4 w-4 text-white/40" aria-hidden="true"></i>Продлить</button>
@@ -140,7 +140,7 @@
         <table class="w-full min-w-[1120px] border-collapse text-left">
             <thead class="sticky top-0 z-10 border-b border-white/[0.06] bg-white/[0.03] backdrop-blur-sm">
                 <tr>
-                    <th class="px-5 py-3 text-[11px] font-medium uppercase tracking-wider text-white/60"><label id="gift-keys-selection-header" class="gift-keys-selection hidden cursor-pointer items-center gap-2"><input type="checkbox" id="select-all-gift-keys" class="gift-key-select-all h-4 w-4 rounded border-white/20 bg-black/30 text-emerald-400 accent-emerald-400" aria-label="Выбрать все видимые подарочные ключи"><span>Ключ</span></label><span id="gift-keys-selection-header-label" class="gift-keys-selection-label">Ключ</span></th>
+                    <th class="px-5 py-3 text-[11px] font-medium uppercase tracking-wider text-white/60"><label id="gift-keys-selection-header" class="gift-keys-selection hidden cursor-pointer items-center gap-2"><input type="checkbox" id="select-all-gift-keys" class="gift-key-select-all h-4 w-4 rounded border-white/20 bg-black/30 text-zinc-400 accent-zinc-400" aria-label="Выбрать все видимые подарочные ключи"><span>Ключ</span></label><span id="gift-keys-selection-header-label" class="gift-keys-selection-label">Ключ</span></th>
                     <th class="px-5 py-3 text-[11px] font-medium uppercase tracking-wider text-white/60">Пользователь</th>
                     <th class="px-5 py-3 text-[11px] font-medium uppercase tracking-wider text-white/60">Сервер</th>
                     <th class="px-5 py-3 text-[11px] font-medium uppercase tracking-wider text-white/60">Email</th>
@@ -171,7 +171,7 @@
 <style>
     .keys-create-shell {
         background-color: rgba(255, 255, 255, 0.03);
-        background-image: radial-gradient(ellipse at 8% 0%, rgba(52, 211, 153, 0.08), transparent 38%);
+        background-image: radial-gradient(ellipse at 8% 0%, rgba(156, 163, 175, 0.08), transparent 38%);
     }
 
     .keys-create-shell > form > .absolute {
@@ -187,22 +187,22 @@
     .create-key-field {
         min-width: 0;
         padding: 8px;
-        border: 1px solid rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--admin-border);
         border-radius: 12px;
         background: rgba(255, 255, 255, 0.02);
         transition: background-color 150ms ease, border-color 150ms ease;
     }
 
     .create-key-field:focus-within {
-        border-color: rgba(16, 185, 129, 0.35);
-        background: rgba(16, 185, 129, 0.025);
+        border-color: rgba(156, 163, 175, 0.35);
+        background: rgba(156, 163, 175, 0.025);
     }
 
     .create-key-field input,
     .create-key-field textarea,
     .create-key-field .soft-select-toggle {
         min-height: 36px;
-        border-color: rgba(255, 255, 255, 0.08);
+        border-color: var(--admin-border);
         border-radius: 12px;
         background-color: rgba(0, 0, 0, 0.3);
         font-size: 12px;
@@ -211,8 +211,8 @@
     .create-key-field input:focus,
     .create-key-field textarea:focus,
     .create-key-field .soft-select-toggle:focus-visible {
-        border-color: rgba(16, 185, 129, 0.4);
-        outline: 1px solid rgba(16, 185, 129, 0.2);
+        border-color: rgba(156, 163, 175, 0.4);
+        outline: 1px solid rgba(156, 163, 175, 0.2);
         outline-offset: 0;
         box-shadow: none;
     }
@@ -222,28 +222,28 @@
     }
 
     .create-key-technical > summary {
-        border: 1px solid rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--admin-border);
         border-radius: 10px;
         background: rgba(255, 255, 255, 0.02);
         padding: 6px 10px;
     }
 
     .create-key-submit {
-        border: 1px solid rgba(16, 185, 129, 0.25);
-        background: rgba(16, 185, 129, 0.15);
-        color: #6ee7b7;
+        border: 1px solid rgba(156, 163, 175, 0.25);
+        background: rgba(156, 163, 175, 0.15);
+        color: #d4d4d8;
     }
 
     .create-key-submit:hover {
-        border-color: rgba(16, 185, 129, 0.4);
-        background: rgba(16, 185, 129, 0.25);
-        color: #a7f3d0;
+        border-color: rgba(156, 163, 175, 0.4);
+        background: rgba(156, 163, 175, 0.25);
+        color: var(--admin-text);
     }
 
     .create-key-submit:focus-visible,
     .create-key-mode-switch button:focus-visible,
     .create-key-field [data-preset]:focus-visible {
-        outline: 2px solid rgba(110, 231, 183, 0.8);
+        outline: 2px solid rgba(156, 163, 175,0.8);
         outline-offset: 2px;
     }
 
@@ -282,8 +282,8 @@
 
     .keys-table-shell #keys-tbody > tr.keys-row-new,
     .keys-table-shell #keys-tbody > tr.keys-row-new:hover {
-        background: rgba(52, 211, 153, 0.08);
-        box-shadow: inset 2px 0 rgba(52, 211, 153, 0.85);
+        background: rgba(156, 163, 175, 0.08);
+        box-shadow: inset 2px 0 rgba(156, 163, 175, 0.85);
     }
 
     @media (max-width: 767px) {
@@ -310,14 +310,14 @@
     }
 
     .keys-table-shell #keys-tbody > tr > td {
-        border-bottom-color: rgba(255, 255, 255, 0.055);
+        border-bottom-color: var(--admin-border);
     }
 
     .keys-create-shell input:focus,
     .keys-create-shell textarea:focus,
     .keys-toolbar input:focus {
-        border-color: rgba(19, 236, 128, 0.35);
-        box-shadow: 0 0 0 3px rgba(19, 236, 128, 0.07);
+        border-color: rgba(156, 163, 175, 0.35);
+        box-shadow: 0 0 0 3px rgba(156, 163, 175, 0.07);
     }
 
     @media (max-width: 640px) {
@@ -342,15 +342,15 @@
 <!-- ===== МОДАЛЬНОЕ ОКНО КОММЕНТАРИЯ ===== -->
 <!-- Окно быстрого редактирования заметки к выбранному ключу -->
 <div id="commentModal" class="modal-overlay">
-    <div class="modal-content rounded-2xl border border-white/10 bg-[#0b0f0e]/95 shadow-2xl backdrop-blur-2xl">
+    <div class="modal-content rounded-2xl border border-white/10 bg-[#19191c]/95 shadow-2xl backdrop-blur-2xl">
         <div class="flex items-center justify-between border-b border-white/[0.08] p-4">
             <div class="flex items-center gap-2.5"><span class="flex h-7 w-7 items-center justify-center rounded-full bg-sky-400/[0.08] text-sky-300"><i data-lucide="message-square" class="h-4 w-4" aria-hidden="true"></i></span><h5 class="text-sm font-semibold text-white">Комментарий к ключу</h5></div>
             <button onclick="closeModal('commentModal')" class="rounded-full p-1.5 text-white/40 transition duration-150 hover:bg-white/[0.06] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"><i data-lucide="x" class="h-4 w-4" aria-hidden="true"></i></button>
         </div>
-        <div class="p-4"><textarea id="commentInput" rows="3" placeholder="Заметка или комментарий к ключу..." class="w-full resize-y rounded-xl border border-white/[0.08] bg-black/30 p-3 text-xs text-white placeholder:text-white/30 outline-none transition focus:border-emerald-500/40 focus:ring-1 focus:ring-emerald-500/20"></textarea></div>
+        <div class="p-4"><textarea id="commentInput" rows="3" placeholder="Заметка или комментарий к ключу..." class="w-full resize-y rounded-xl border border-white/[0.08] bg-black/30 p-3 text-xs text-white placeholder:text-white/30 outline-none transition focus:border-zinc-500/40 focus:ring-1 focus:ring-zinc-500/20"></textarea></div>
         <div class="flex justify-end gap-2 border-t border-white/[0.08] p-4">
             <button onclick="closeModal('commentModal')" class="rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-2 text-xs font-medium text-white/60 transition hover:border-white/20 hover:text-white">Отмена</button>
-            <button id="commentSaveBtn" class="flex items-center justify-center gap-2 rounded-xl border border-emerald-500/25 bg-emerald-500/15 px-4 py-2 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/25"><i data-lucide="save" class="h-4 w-4" aria-hidden="true"></i><span>Сохранить</span></button>
+            <button id="commentSaveBtn" class="flex items-center justify-center gap-2 rounded-xl border border-zinc-500/25 bg-zinc-500/15 px-4 py-2 text-xs font-semibold text-zinc-300 transition hover:bg-zinc-500/25"><i data-lucide="save" class="h-4 w-4" aria-hidden="true"></i><span>Сохранить</span></button>
         </div>
     </div>
 </div>

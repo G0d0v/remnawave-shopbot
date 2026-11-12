@@ -2,14 +2,16 @@
     "_comment": "Конфигурация проекта.",
     "project": {
         "version": "2.0.6",
+        "edition": "godovwwq",
         "name": "Remnawave Shopbot",
         "links": {
-            "repository": "https://github.com/CyberERROR/remnawave-shopbot",
-            "releases": "https://github.com/CyberERROR/remnawave-shopbot/releases",
+            "repository": "https://github.com/G0d0v/remnawave-shopbot",
+            "releases": "https://github.com/G0d0v/remnawave-shopbot/releases",
             "telegram": "https://t.me/+gwNP6nFYuYo4MDUy",
-            "developer": "https://github.com/CyberERROR",
-            "update": "https://raw.githubusercontent.com/CyberERROR/remnawave-shopbot/refs/heads/main/src/shop_bot/webhook_server/modules/os.json"
+            "developer": "https://github.com/G0d0v",
+            "update": "https://raw.githubusercontent.com/G0d0v/remnawave-shopbot/main/src/shop_bot/webhook_server/modules/os.json"
         },
-        "author": "GitHub @CyberERROR"
+        "author": "godovwwq · based on CyberERROR/remnawave-shopbot",
+        "upstream": "https://github.com/CyberERROR/remnawave-shopbot"
     }
 }

@@ -56,11 +56,11 @@
     <div
         class="bg-white/5 border border-white/10 rounded-2xl p-4 shadow-xl backdrop-blur-md flex flex-col relative overflow-hidden group">
         <div
-            class="absolute -right-6 -top-6 w-16 h-16 bg-green-500/10 rounded-full blur-2xl group-hover:bg-green-500/20 transition-all">
+            class="absolute -right-6 -top-6 w-16 h-16 bg-zinc-500/10 rounded-full blur-2xl group-hover:bg-zinc-500/20 transition-all">
         </div>
         <div class="w-full flex justify-between items-center mb-3">
             <span class="text-white/40 text-[10px] uppercase font-bold tracking-widest">ОЗУ (RAM)</span>
-            <span class="material-symbols-outlined text-green-400 text-sm">storage</span>
+            <span class="material-symbols-outlined text-zinc-400 text-sm">storage</span>
         </div>
         <div class="flex items-baseline gap-2">
             <div class="text-3xl font-bold text-white tracking-tight" id="memory-stat">—</div>
@@ -144,7 +144,7 @@
         class="bg-white/5 border border-white/10 rounded-2xl p-5 shadow-xl backdrop-blur-md flex flex-col relative z-20">
         <div class="flex items-center justify-between mb-4">
             <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-lg bg-green-500/10 flex items-center justify-center text-green-400">
+                <div class="w-8 h-8 rounded-lg bg-zinc-500/10 flex items-center justify-center text-zinc-400">
                     <span class="material-symbols-outlined text-sm">checklist</span>
                 </div>
                 <h4 class="text-white font-bold text-sm tracking-tight">Сервер</h4>
@@ -296,7 +296,7 @@
                             <div class="text-white font-bold text-[15px] tracking-tight flex items-center gap-2">
                                  {{ t.target_name }}
                                  {% if t.metadata and 'remnawave' in t.metadata %}
-                                 <span class="material-symbols-outlined text-[14px] text-emerald-400" title="Синхронизировано из Remnawave">graphic_eq</span>
+                                 <span class="material-symbols-outlined text-[14px] text-zinc-400" title="Синхронизировано из Remnawave">graphic_eq</span>
                                  {% endif %}
                                  <span
                                     class="material-symbols-outlined text-[14px] text-white/30 group-hover:text-yellow-500 transition-colors">code</span>
@@ -504,7 +504,7 @@
                             <span class="${getStatusColor(mem.percent)}">${fmtPct(mem.percent)}</span>
                         </div>
                         <div class="w-full h-1.5 bg-black/40 rounded-full overflow-hidden">
-                            <div class="h-full bg-green-500 transition-all duration-500" style="width: ${mem.percent || 0}%"></div>
+                            <div class="h-full bg-zinc-500 transition-all duration-500" style="width: ${mem.percent || 0}%"></div>
                         </div>
                         <div class="mt-1 flex justify-end text-[8px] text-white/30 font-mono tracking-tighter">${fmtBytes(mem.used)} / ${fmtBytes(mem.total)}</div>
                     </div>
@@ -561,7 +561,7 @@
                             <span class="${getStatusColor(mem.percent)}">${fmtPct(mem.percent)}</span>
                         </div>
                         <div class="w-full h-1.5 bg-black/40 rounded-full overflow-hidden">
-                            <div class="h-full bg-green-500 transition-all duration-500" style="width: ${mem.percent}%"></div>
+                            <div class="h-full bg-zinc-500 transition-all duration-500" style="width: ${mem.percent}%"></div>
                         </div>
                         <div class="mt-1 flex justify-end text-[8px] text-white/30 font-mono tracking-tighter">${mem.used_mb}MB / ${mem.total_mb}MB</div>
                     </div>
@@ -589,14 +589,14 @@
                         {
                             label: 'CPU',
                             data: [],
-                            borderColor: '#13ec80',
-                            backgroundColor: 'rgba(19, 236, 128, 0.05)',
+                            borderColor: '#e5e7eb',
+                            backgroundColor: 'rgba(156, 163, 175, 0.05)',
                             borderWidth: 2,
                             fill: true,
                             tension: 0.4,
                             pointRadius: 2,
                             pointHoverRadius: 6,
-                            pointBackgroundColor: '#13ec80'
+                            pointBackgroundColor: '#e5e7eb'
                         },
                         {
                             label: 'RAM',
@@ -696,7 +696,7 @@
                 type: 'doughnut',
                 data: {
                     labels: ['CPU', 'RAM', 'Disk'],
-                    datasets: [{ data: [0, 0, 0], backgroundColor: ['#13ec80', '#22c55e', '#facc15'], borderWidth: 0, hoverOffset: 4 }]
+                    datasets: [{ data: [0, 0, 0], backgroundColor: ['#e5e7eb', '#22c55e', '#facc15'], borderWidth: 0, hoverOffset: 4 }]
                 },
                 options: {
                     responsive: true,
@@ -789,7 +789,7 @@
             const data = await fetchJSON(`{{ url_for('monitor_host_json', host_name='__HOST__') }}`.replace('__HOST__', encodeURIComponent(hostName)));
             if (metricsEl) renderRemote(metricsEl, data);
             if (statusEl) {
-                statusEl.className = `w-2 h-2 rounded-full ${data.ok ? 'bg-green-500' : 'bg-red-500'}`;
+                statusEl.className = `w-2 h-2 rounded-full ${data.ok ? 'bg-zinc-500' : 'bg-red-500'}`;
             }
         }
 
@@ -801,7 +801,7 @@
             const data = await fetchJSON(`{{ url_for('monitor_target_json', target_name='__T__') }}`.replace('__T__', encodeURIComponent(targetName)));
             if (metricsEl) renderRemote(metricsEl, data);
             if (statusEl) {
-                statusEl.className = `w-2 h-2 rounded-full ${data.ok ? 'bg-green-500' : 'bg-red-500'}`;
+                statusEl.className = `w-2 h-2 rounded-full ${data.ok ? 'bg-zinc-500' : 'bg-red-500'}`;
             }
         }
 

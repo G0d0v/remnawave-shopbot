@@ -37,6 +37,12 @@ def get_available_payment_methods(include_balance: bool = False, balance: float 
             "suffix": "",
         })
 
+    from shop_bot.modules.rollypay import configured as rollypay_configured
+    if rollypay_configured():
+        methods.append({'method':'rollypay','purchase_callback':'pay_rollypay','topup_callback':'topup_pay_rollypay',
+                        'webapp_id':'pay_rollypay','bot_default_label':'💳 RollyPay','webapp_default_label':'RollyPay',
+                        'icon':'credit_card','suffix':''})
+
     ordered_methods = [
         ("platega_payform", "platega_payform_enabled", "pay_platega_payform", "topup_pay_platega_payform", "💳 Platega", "Platega", "credit_card"),
         ("platega", "platega_enabled", "pay_platega", "topup_pay_platega", "💳 СБП / Platega", "СБП / Platega", "payments"),

@@ -185,6 +185,7 @@ ALL_SETTINGS_KEYS = [
 
     "yoomoney_api_token", "yoomoney_client_id", "yoomoney_client_secret", "yoomoney_redirect_uri",
     
+    "rollypay_enabled", "rollypay_api_key", "rollypay_signing_secret", "rollypay_payment_method", "rollypay_test_mode", "payment_button_rollypay_text", "payment_button_rollypay_icon_emoji_id",
     "platega_enabled", "platega_crypto_enabled", "platega_payform_enabled", "platega_merchant_id", "platega_api_key",
 
     "yookassa_enabled", "cryptobot_enabled", "heleket_enabled", "tonconnect_enabled",
@@ -640,7 +641,7 @@ def create_webhook_app(bot_controller_instance):
             "waiting_tickets_count": waiting_tickets_count,
             "closed_tickets_count": closed_tickets_count,
             "all_tickets_count": all_tickets_count,
-            "brand_title": settings.get('panel_brand_title') or 'Remnawave Control',
+            "brand_title": settings.get('panel_brand_title') if settings.get('panel_brand_title') not in {None,'','Remnawave Control','ONYX VPN','ONYX VPN PANEL'} else 'Remnawave SHOP',
             "project_info": project_info,
             "other_settings": get_all_other_settings(),
         }
@@ -657,6 +658,11 @@ def create_webhook_app(bot_controller_instance):
         if not title:
             return jsonify({"ok": False, "error": "empty"}), 400
         try:
+            from shop_bot.design import store as design_store
+            current_design=design_store.get_published()
+            design_store.sync_legacy_brand(title,current_design['brand']['logo'],current_design['brand']['icon'])
+            from shop_bot.data_manager import database as settings_database
+            settings_database.update_webapp_settings(webapp_title=title)
             update_setting('panel_brand_title', title)
             return jsonify({"ok": True, "title": title})
         except Exception as e:
@@ -671,12 +677,12 @@ def create_webhook_app(bot_controller_instance):
     @login_required
     def dashboard_page():
         common_data = get_common_template_data()
-        
+        overview_hosts=get_all_hosts()
         return render_template(
             'dashboard.html',
-            hosts=[], 
+            hosts=overview_hosts, 
             ssh_targets=[],
-            stats={}, 
+            stats={'user_count':get_user_count(),'total_keys':get_total_keys_count(),'host_count':len(overview_hosts)}, 
             chart_data={},
             transactions=[],
             recent_trials=[],
@@ -735,6 +741,7 @@ def create_webhook_app(bot_controller_instance):
                 "stars_income": get_total_spent_by_method("Telegram Stars"),
                 "cryptobot_income": get_total_spent_by_method("CryptoBot"),
                 "heleket_income": get_total_spent_by_method("Heleket"),
+                "rollypay_income": get_total_spent_by_method("RollyPay"),
                 "tonconnect_income": get_total_spent_by_method("TON Connect")
             })
         else:
@@ -3323,8 +3330,8 @@ def create_webhook_app(bot_controller_instance):
                 update_setting('panel_password', request.form.get('panel_password'))
 
 
-            checkbox_keys = ['force_subscription', 'sbp_enabled', 'trial_enabled', 'enable_referrals', 'enable_fixed_referral_bonus', 'stars_enabled', 'yoomoney_enabled', 'monitoring_enabled', 'platega_enabled', 'platega_crypto_enabled', 'platega_payform_enabled', 'skip_email', 'enable_wal_mode', 'stealth_login_enabled', 'stealth_ip_enabled', 'demo_mode_enabled', 'yookassa_enabled', 'cryptobot_enabled', 'heleket_enabled', 'tonconnect_enabled']
-            checkbox_form1_keys = ['sbp_enabled', 'trial_enabled', 'stars_enabled', 'yoomoney_enabled', 'monitoring_enabled', 'platega_enabled', 'platega_crypto_enabled', 'platega_payform_enabled', 'skip_email', 'enable_wal_mode', 'stealth_login_enabled', 'stealth_ip_enabled', 'demo_mode_enabled', 'yookassa_enabled', 'cryptobot_enabled', 'heleket_enabled', 'tonconnect_enabled']
+            checkbox_keys = ['force_subscription', 'sbp_enabled', 'trial_enabled', 'enable_referrals', 'enable_fixed_referral_bonus', 'stars_enabled', 'yoomoney_enabled', 'monitoring_enabled', 'platega_enabled', 'platega_crypto_enabled', 'platega_payform_enabled', 'skip_email', 'enable_wal_mode', 'stealth_login_enabled', 'stealth_ip_enabled', 'demo_mode_enabled', 'yookassa_enabled', 'cryptobot_enabled', 'heleket_enabled', 'tonconnect_enabled', 'rollypay_enabled', 'rollypay_test_mode']
+            checkbox_form1_keys = ['sbp_enabled', 'trial_enabled', 'stars_enabled', 'yoomoney_enabled', 'monitoring_enabled', 'platega_enabled', 'platega_crypto_enabled', 'platega_payform_enabled', 'skip_email', 'enable_wal_mode', 'stealth_login_enabled', 'stealth_ip_enabled', 'demo_mode_enabled', 'yookassa_enabled', 'cryptobot_enabled', 'heleket_enabled', 'tonconnect_enabled', 'rollypay_enabled', 'rollypay_test_mode']
             checkbox_form2_keys = ['force_subscription', 'enable_referrals', 'enable_fixed_referral_bonus']
             if (request.form.get('full_settings_form') or '').strip() == '1':
                 for checkbox_key in checkbox_form1_keys:
@@ -3346,6 +3353,7 @@ def create_webhook_app(bot_controller_instance):
                 if key in checkbox_keys or key == 'panel_password':
                     continue
                 if key in request.form:
+                    if key in {'rollypay_api_key','rollypay_signing_secret'} and not request.form.get(key,'').strip(): continue
                     values = request.form.getlist(key)
                     update_setting(key, values[-1] if values else request.form.get(key))
 
@@ -5049,6 +5057,10 @@ def create_webhook_app(bot_controller_instance):
 
 
 
+    from shop_bot.design.routes import register_design_routes
+    register_design_routes(flask_app, login_required, get_common_template_data)
+    from shop_bot.modules.rollypay_routes import register_rollypay_routes
+    register_rollypay_routes(flask_app,csrf,login_required,_bot_controller)
     register_other_routes(flask_app, login_required, get_common_template_data)
     register_update_routes(flask_app, login_required)
     register_gemini_routes(flask_app, login_required)

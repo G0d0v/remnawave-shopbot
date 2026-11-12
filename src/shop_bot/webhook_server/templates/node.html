@@ -42,7 +42,7 @@
                     onclick="document.getElementById('add-ssh-form').classList.toggle('hidden'); document.getElementById('add-ssh-icon').classList.toggle('rotate-180')">
                     <div class="flex items-center gap-3.5">
                         <div class="relative">
-                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary/20 to-emerald-500/10 flex items-center justify-center text-primary border border-primary/15 shadow-lg shadow-primary/10">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary/20 to-zinc-500/10 flex items-center justify-center text-primary border border-primary/15 shadow-lg shadow-primary/10">
                                 <span class="material-symbols-outlined text-xl">add_circle</span>
                             </div>
                         </div>
@@ -156,7 +156,7 @@
                             class="material-symbols-outlined text-white/15 cursor-grab active:cursor-grabbing hover:text-white/50 drag-handle transition-colors duration-200 text-lg flex-shrink-0"
                             onclick="event.stopPropagation()">drag_indicator</span>
                         <div class="relative flex-shrink-0" onclick="event.stopPropagation()">
-                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary/20 to-emerald-500/10 flex items-center justify-center border border-primary/15 shadow-lg shadow-primary/10">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary/20 to-zinc-500/10 flex items-center justify-center border border-primary/15 shadow-lg shadow-primary/10">
                                 <span class="material-symbols-outlined text-primary text-xl">terminal</span>
                             </div>
                         </div>
@@ -164,7 +164,7 @@
                             <div class="flex items-center gap-1.5">
                                  <h4 class="text-[13px] font-bold text-white truncate tracking-tight">{{ t.target_name }}</h4>
                                  {% if t.metadata and 'remnawave' in t.metadata %}
-                                 <span class="material-symbols-outlined text-emerald-400 text-base flex-shrink-0" title="Синхронизировано из Remnawave">graphic_eq</span>
+                                 <span class="material-symbols-outlined text-zinc-400 text-base flex-shrink-0" title="Синхронизировано из Remnawave">graphic_eq</span>
                                  {% endif %}
                                  <span class="node-flag-emoji text-sm flex-shrink-0" data-node-name="{{ t.target_name }}" data-node-description="{{ t.description or '' }}"></span>
                             </div>
@@ -314,10 +314,10 @@
 {% endif %}
 
 <div id="sshPasswordsModal" class="modal-overlay">
-    <div class="modal-content max-w-lg rounded-3xl bg-[radial-gradient(circle_at_top_left,_rgba(19,236,128,0.08),_transparent_35%),linear-gradient(135deg,_#0c2218,_#091a12_55%,_#06110c)] border border-white/[0.08] shadow-2xl shadow-black/60 overflow-hidden backdrop-blur-xl">
+    <div class="modal-content max-w-lg rounded-3xl bg-[radial-gradient(circle_at_top_left,_rgba(156, 163, 175,0.08),_transparent_35%),linear-gradient(135deg,_#0c2218,_#202023_55%,_#06110c)] border border-white/[0.08] shadow-2xl shadow-black/60 overflow-hidden backdrop-blur-xl">
         <div class="relative px-5 py-4 border-b border-white/[0.06] flex items-center justify-between">
             <div class="flex items-center gap-3.5">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary/20 to-emerald-500/10 flex items-center justify-center border border-primary/15 shadow-lg shadow-primary/10"><span class="material-symbols-outlined text-primary text-xl">key</span></div>
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary/20 to-zinc-500/10 flex items-center justify-center border border-primary/15 shadow-lg shadow-primary/10"><span class="material-symbols-outlined text-primary text-xl">key</span></div>
                 <div><h5 class="text-[13px] font-bold text-white tracking-tight">Данные для нод</h5><p class="text-[9px] text-white/25 uppercase tracking-[0.15em] font-semibold mt-0.5">Введите пароли SSH</p></div>
             </div>
             <button type="button" onclick="closeModal('sshPasswordsModal')" class="w-8 h-8 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.06] flex items-center justify-center text-white/30 hover:text-white/70 transition-all duration-200"><span class="material-symbols-outlined text-lg">close</span></button>
@@ -388,7 +388,7 @@
             <div class="flex items-center justify-between mb-3 px-4 py-3 rounded-2xl bg-gradient-to-r from-white/[0.04] to-white/[0.01] border border-white/[0.08] shadow-xl backdrop-blur-md">
                 <div class="flex items-center gap-3.5">
                     <div class="relative">
-                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary/20 to-emerald-500/10 flex items-center justify-center text-primary border border-primary/15 shadow-lg shadow-primary/10">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary/20 to-zinc-500/10 flex items-center justify-center text-primary border border-primary/15 shadow-lg shadow-primary/10">
                             <span class="material-symbols-outlined text-xl">terminal</span>
                         </div>
                         <div class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-primary border-2 border-[#0d1f17] shadow-lg shadow-primary/50 animate-pulse"></div>
@@ -436,11 +436,11 @@
 </div>
 
 <div id="deployNodeModal" class="modal-overlay">
-    <div class="modal-content max-w-4xl rounded-3xl bg-[radial-gradient(circle_at_top_left,_rgba(19,236,128,0.08),_transparent_35%),linear-gradient(135deg,_#0c2218,_#091a12_55%,_#06110c)] border border-white/[0.08] shadow-2xl shadow-black/60 overflow-hidden backdrop-blur-xl">
+    <div class="modal-content max-w-4xl rounded-3xl bg-[radial-gradient(circle_at_top_left,_rgba(156, 163, 175,0.08),_transparent_35%),linear-gradient(135deg,_#0c2218,_#202023_55%,_#06110c)] border border-white/[0.08] shadow-2xl shadow-black/60 overflow-hidden backdrop-blur-xl">
         <div class="relative px-5 py-4 border-b border-white/[0.06] flex items-center justify-between">
-            <div class="absolute inset-0 bg-gradient-to-r from-primary/[0.05] via-emerald-500/[0.02] to-transparent pointer-events-none"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-primary/[0.05] via-zinc-500/[0.02] to-transparent pointer-events-none"></div>
             <div class="relative flex items-center gap-3.5">
-                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-primary/20 to-emerald-500/10 flex items-center justify-center border border-primary/15 shadow-lg shadow-primary/10">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-primary/20 to-zinc-500/10 flex items-center justify-center border border-primary/15 shadow-lg shadow-primary/10">
                     <span class="material-symbols-outlined text-primary text-xl">rocket_launch</span>
                 </div>
                 <div>
@@ -468,7 +468,7 @@
                 </div>
                 <div class="w-full bg-white/[0.06] rounded-full h-1 overflow-hidden">
                     <div id="deploy-progress-bar"
-                        class="h-full bg-gradient-to-r from-primary/80 to-emerald-400/60 transition-all duration-700 shadow-sm shadow-primary/20 rounded-full"
+                        class="h-full bg-gradient-to-r from-primary/80 to-zinc-400/60 transition-all duration-700 shadow-sm shadow-primary/20 rounded-full"
                         style="width: 20%"></div>
                 </div>
             </div>
@@ -526,7 +526,7 @@
             <div id="deploy-step-2" class="deploy-step hidden">
                 <div class="bg-gradient-to-br from-white/[0.04] to-white/[0.015] border border-white/[0.06] rounded-2xl p-4 shadow-xl">
                     <h6 class="text-white font-bold text-[12px] mb-3 flex items-center gap-2.5 tracking-tight">
-                        <span class="material-symbols-outlined text-emerald-400 text-lg">folder</span>
+                        <span class="material-symbols-outlined text-zinc-400 text-lg">folder</span>
                         Создание директории
                     </h6>
                     <p class="text-white/40 text-[11px] mb-4">
@@ -581,7 +581,7 @@
             <div id="deploy-step-4" class="deploy-step hidden">
                 <div class="bg-gradient-to-br from-white/[0.04] to-white/[0.015] border border-white/[0.06] rounded-2xl p-4 shadow-xl">
                     <h6 class="text-white font-bold text-[12px] mb-3 flex items-center gap-2.5 tracking-tight">
-                        <span class="material-symbols-outlined text-emerald-400 text-lg">play_circle</span>
+                        <span class="material-symbols-outlined text-zinc-400 text-lg">play_circle</span>
                         Запуск контейнеров
                     </h6>
                     <p class="text-white/40 text-[11px] mb-4">
@@ -625,8 +625,8 @@
                         Полное удаление ноды и Docker
                     </button>
                     <p class="text-red-400/40 text-[9px] text-center mb-4 uppercase tracking-wider font-semibold">Это действие необратимо</p>
-                    <div class="bg-emerald-500/[0.06] border border-emerald-500/15 rounded-xl p-3">
-                        <p class="text-emerald-400/80 text-[10px] font-bold flex items-center gap-2">
+                    <div class="bg-zinc-500/[0.06] border border-zinc-500/15 rounded-xl p-3">
+                        <p class="text-zinc-400/80 text-[10px] font-bold flex items-center gap-2">
                             <span class="material-symbols-outlined text-sm">check_circle</span>
                             Развертывание завершено!
                         </p>
@@ -639,7 +639,7 @@
                         <div class="flex gap-1.5">
                             <div class="w-2 h-2 rounded-full bg-red-500/50"></div>
                             <div class="w-2 h-2 rounded-full bg-yellow-500/50"></div>
-                            <div class="w-2 h-2 rounded-full bg-green-500/50"></div>
+                            <div class="w-2 h-2 rounded-full bg-zinc-500/50"></div>
                         </div>
                         <span class="text-[9px] text-white/20 font-bold uppercase tracking-wider ml-2">Вывод</span>
                     </div>
@@ -650,7 +650,7 @@
                     </button>
                 </div>
                 <div id="deploy-output"
-                    class="p-4 font-mono text-[11px] text-emerald-400/80 max-h-52 overflow-y-auto whitespace-pre-wrap leading-relaxed bg-black/20 selection:bg-emerald-500/30">
+                    class="p-4 font-mono text-[11px] text-zinc-400/80 max-h-52 overflow-y-auto whitespace-pre-wrap leading-relaxed bg-black/20 selection:bg-zinc-500/30">
                     <span class="text-white/20">Ожидание действий...</span>
                 </div>
             </div>
@@ -659,7 +659,7 @@
 </div>
 
 <div id="swapModal" class="modal-overlay">
-    <div class="modal-content max-w-md rounded-2xl bg-gradient-to-br from-[#0c2218] to-[#091a12] border border-white/[0.08] shadow-2xl shadow-black/50 overflow-hidden backdrop-blur-xl">
+    <div class="modal-content max-w-md rounded-2xl bg-gradient-to-br from-[#0c2218] to-[#202023] border border-white/[0.08] shadow-2xl shadow-black/50 overflow-hidden backdrop-blur-xl">
         <div class="relative px-5 py-4 border-b border-white/[0.06] flex items-center justify-between">
             <div class="absolute inset-0 bg-gradient-to-r from-purple-500/[0.03] to-transparent pointer-events-none"></div>
             <div class="relative flex items-center gap-3.5">
@@ -715,14 +715,14 @@
                     <div class="bg-black/25 rounded-xl p-3 border border-white/[0.05]">
                         <p class="text-[9px] text-white/30 uppercase tracking-[0.15em] font-bold mb-1.5">Размер</p>
                         <p class="text-[12px] font-bold text-white flex items-center gap-1.5 tabular-nums">
-                            <span class="material-symbols-outlined text-emerald-400 text-sm">storage</span>
+                            <span class="material-symbols-outlined text-zinc-400 text-sm">storage</span>
                             <span id="swap-display-size">—</span>
                         </p>
                     </div>
                     <div class="bg-black/25 rounded-xl p-3 border border-white/[0.05]">
                         <p class="text-[9px] text-white/30 uppercase tracking-[0.15em] font-bold mb-1.5">Swappiness</p>
                         <p class="text-[12px] font-bold text-white flex items-center gap-1.5 tabular-nums">
-                            <span class="material-symbols-outlined text-emerald-400 text-sm">tune</span>
+                            <span class="material-symbols-outlined text-zinc-400 text-sm">tune</span>
                             <span id="swap-display-swappiness">—</span> %
                         </p>
                     </div>
@@ -747,7 +747,7 @@
                             <label class="text-[9px] text-white/30 uppercase tracking-[0.15em] font-bold">Изменить размер (MB)</label>
                             <div class="group relative flex items-center">
                                 <span class="material-symbols-outlined text-white/20 text-xs cursor-help hover:text-white/50 transition-colors duration-200">info</span>
-                                <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-52 p-2.5 bg-[#091a12] border border-white/[0.08] rounded-xl shadow-xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50 text-[10px] text-white/50">
+                                <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-52 p-2.5 bg-[#202023] border border-white/[0.08] rounded-xl shadow-xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50 text-[10px] text-white/50">
                                     Система удалит старый файл и создаст новый указанного размера.
                                 </div>
                             </div>
@@ -766,9 +766,9 @@
                             <label class="text-[9px] text-white/30 uppercase tracking-[0.15em] font-bold">Swappiness (0-100%)</label>
                             <div class="group relative flex items-center">
                                 <span class="material-symbols-outlined text-white/20 text-xs cursor-help hover:text-white/50 transition-colors duration-200">info</span>
-                                <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-56 p-2.5 bg-[#091a12] border border-white/[0.08] rounded-xl shadow-xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50 text-[10px] text-white/50">
-                                    <span class="text-emerald-400 font-bold">0-10%:</span> Мало используется, для БД.<br>
-                                    <span class="text-emerald-400 font-bold">60-100%:</span> Часто используется.
+                                <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-56 p-2.5 bg-[#202023] border border-white/[0.08] rounded-xl shadow-xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50 text-[10px] text-white/50">
+                                    <span class="text-zinc-400 font-bold">0-10%:</span> Мало используется, для БД.<br>
+                                    <span class="text-zinc-400 font-bold">60-100%:</span> Часто используется.
                                 </div>
                             </div>
                         </div>
@@ -793,7 +793,7 @@
 </div>
 
 <div id="confirmDeleteModal" class="modal-overlay" style="display: none;">
-    <div class="modal-content max-w-lg rounded-2xl bg-gradient-to-br from-[#0c2218] to-[#091a12] border border-white/[0.08] shadow-2xl shadow-black/50 overflow-hidden backdrop-blur-xl">
+    <div class="modal-content max-w-lg rounded-2xl bg-gradient-to-br from-[#0c2218] to-[#202023] border border-white/[0.08] shadow-2xl shadow-black/50 overflow-hidden backdrop-blur-xl">
         <div class="p-6">
             <div class="flex items-center justify-center mb-4">
                 <div class="w-14 h-14 rounded-2xl bg-red-500/[0.08] border border-red-500/15 flex items-center justify-center">
@@ -847,7 +847,7 @@
 </div>
 
 <div id="confirmModal" class="modal-overlay" style="display: none;">
-    <div class="modal-content max-w-md rounded-2xl bg-gradient-to-br from-[#0c2218] to-[#091a12] border border-white/[0.08] shadow-2xl shadow-black/50 overflow-hidden backdrop-blur-xl">
+    <div class="modal-content max-w-md rounded-2xl bg-gradient-to-br from-[#0c2218] to-[#202023] border border-white/[0.08] shadow-2xl shadow-black/50 overflow-hidden backdrop-blur-xl">
         <div class="p-6">
             <div class="flex items-center justify-center mb-4">
                 <div id="confirm-icon-container" class="w-14 h-14 rounded-2xl flex items-center justify-center">
@@ -870,7 +870,7 @@
 </div>
 
 <div id="warpModal" class="modal-overlay" style="z-index: 50;">
-    <div class="modal-content max-w-2xl rounded-2xl bg-gradient-to-br from-[#0c2218] to-[#091a12] border border-white/[0.08] shadow-2xl shadow-black/50 overflow-hidden backdrop-blur-xl">
+    <div class="modal-content max-w-2xl rounded-2xl bg-gradient-to-br from-[#0c2218] to-[#202023] border border-white/[0.08] shadow-2xl shadow-black/50 overflow-hidden backdrop-blur-xl">
         <div class="relative px-5 py-4 border-b border-white/[0.06] flex items-center justify-between">
             <div class="absolute inset-0 bg-gradient-to-r from-blue-500/[0.03] to-transparent pointer-events-none"></div>
             <div class="relative flex items-center gap-3.5">
@@ -1048,7 +1048,7 @@
                 <div id="warp-content-json" class="hidden">
                     <p class="text-white/30 text-[10px] mb-2 uppercase tracking-wider font-bold">Для Remnawave Профилей (Outbound):</p>
                     <textarea readonly
-                        class="w-full h-40 bg-black/30 border border-white/[0.05] rounded-xl p-3 text-[11px] font-mono text-emerald-400/80 focus:outline-none selection:bg-emerald-500/30"
+                        class="w-full h-40 bg-black/30 border border-white/[0.05] rounded-xl p-3 text-[11px] font-mono text-zinc-400/80 focus:outline-none selection:bg-zinc-500/30"
                         id="warp-json-output">
 {
   "tag": "warp",
@@ -1093,7 +1093,7 @@
                                     Max Size (MB)
                                     <span class="group relative inline-block">
                                         <span class="material-symbols-outlined text-[10px] text-white/20 hover:text-white/50 cursor-help transition-colors duration-200">info</span>
-                                        <span class="invisible group-hover:visible absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-3 py-2 bg-[#091a12] border border-white/[0.08] text-white/50 text-[10px] rounded-xl whitespace-nowrap z-50">
+                                        <span class="invisible group-hover:visible absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-3 py-2 bg-[#202023] border border-white/[0.08] text-white/50 text-[10px] rounded-xl whitespace-nowrap z-50">
                                             Ограничить размер журнала
                                         </span>
                                     </span>
@@ -1106,7 +1106,7 @@
                                     Max Age (Days)
                                     <span class="group relative inline-block">
                                         <span class="material-symbols-outlined text-[10px] text-white/20 hover:text-white/50 cursor-help transition-colors duration-200">info</span>
-                                        <span class="invisible group-hover:visible absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-3 py-2 bg-[#091a12] border border-white/[0.08] text-white/50 text-[10px] rounded-xl whitespace-nowrap z-50">
+                                        <span class="invisible group-hover:visible absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-3 py-2 bg-[#202023] border border-white/[0.08] text-white/50 text-[10px] rounded-xl whitespace-nowrap z-50">
                                             Удалить логи старше N дней
                                         </span>
                                     </span>
@@ -1133,7 +1133,7 @@
             <div id="warp-logs-container"
                 class="mt-4 hidden rounded-xl bg-black/40 border border-white/[0.05] overflow-hidden">
                 <div class="px-3.5 py-2 bg-white/[0.02] text-[9px] text-white/20 font-bold uppercase tracking-wider border-b border-white/[0.05]">Лог операций</div>
-                <div class="p-3.5 font-mono text-[11px] text-emerald-400/80 max-h-48 overflow-y-auto whitespace-pre-wrap"
+                <div class="p-3.5 font-mono text-[11px] text-zinc-400/80 max-h-48 overflow-y-auto whitespace-pre-wrap"
                     id="warp-logs"></div>
             </div>
         </div>
@@ -1141,12 +1141,12 @@
 </div>
 
 <div id="executeCommandModal" class="modal-overlay" style="z-index: 60;">
-    <div class="modal-content max-w-6xl rounded-2xl bg-gradient-to-br from-[#0c2218] to-[#091a12] border border-white/[0.08] shadow-2xl shadow-black/50 overflow-hidden backdrop-blur-xl">
+    <div class="modal-content max-w-6xl rounded-2xl bg-gradient-to-br from-[#0c2218] to-[#202023] border border-white/[0.08] shadow-2xl shadow-black/50 overflow-hidden backdrop-blur-xl">
         <div class="relative px-5 py-4 border-b border-white/[0.06] flex items-center justify-between">
-            <div class="absolute inset-0 bg-gradient-to-r from-emerald-500/[0.03] to-transparent pointer-events-none"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-zinc-500/[0.03] to-transparent pointer-events-none"></div>
             <div class="relative flex items-center gap-3.5">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500/20 to-green-500/10 flex items-center justify-center border border-emerald-500/15 shadow-lg shadow-emerald-500/10">
-                    <span class="material-symbols-outlined text-emerald-400 text-xl">terminal</span>
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-zinc-500/20 to-zinc-500/10 flex items-center justify-center border border-zinc-500/15 shadow-lg shadow-zinc-500/10">
+                    <span class="material-symbols-outlined text-zinc-400 text-xl">terminal</span>
                 </div>
                 <div>
                     <h5 class="text-[13px] font-bold text-white tracking-tight">Терминал</h5>
@@ -1165,7 +1165,7 @@
                         <div class="flex gap-1.5">
                             <div class="w-2 h-2 rounded-full bg-red-500/50"></div>
                             <div class="w-2 h-2 rounded-full bg-yellow-500/50"></div>
-                            <div class="w-2 h-2 rounded-full bg-green-500/50"></div>
+                            <div class="w-2 h-2 rounded-full bg-zinc-500/50"></div>
                         </div>
                         <span class="text-[9px] text-white/20 font-bold uppercase tracking-wider ml-2">Вывод</span>
                     </div>
@@ -1188,17 +1188,17 @@
                     </div>
                 </div>
                 <div id="exec-output"
-                    class="terminal-output p-4 font-mono text-[11px] flex-1 overflow-y-auto whitespace-pre-wrap leading-relaxed selection:bg-emerald-500/30">
+                    class="terminal-output p-4 font-mono text-[11px] flex-1 overflow-y-auto whitespace-pre-wrap leading-relaxed selection:bg-zinc-500/30">
                     <span class="text-white/20">Ожидание команды...</span>
                 </div>
             </div>
             <form id="exec-command-form" class="mt-3 flex-shrink-0">
                 <div class="flex items-center gap-2">
                     <div class="flex-1 relative flex items-start">
-                        <span class="absolute left-3 top-[11px] text-emerald-400/50 text-[12px] font-bold font-mono">$</span>
+                        <span class="absolute left-3 top-[11px] text-zinc-400/50 text-[12px] font-bold font-mono">$</span>
                         <textarea id="exec-command-input"
                             placeholder="Введите команды... (Shift+Enter для новой строки)"
-                            class="w-full bg-black/30 border border-white/[0.05] rounded-xl pl-7 pr-4 py-2.5 text-white placeholder:text-white/20 focus:outline-none focus:ring-1 focus:ring-emerald-500/40 focus:border-emerald-500/20 font-mono text-[12px] transition-all duration-200 resize-none overflow-y-auto"
+                            class="w-full bg-black/30 border border-white/[0.05] rounded-xl pl-7 pr-4 py-2.5 text-white placeholder:text-white/20 focus:outline-none focus:ring-1 focus:ring-zinc-500/40 focus:border-zinc-500/20 font-mono text-[12px] transition-all duration-200 resize-none overflow-y-auto"
                             rows="1" style="min-height: 42px; max-height: 200px;"
                             oninput="this.style.height = ''; this.style.height = Math.min(this.scrollHeight, 200) + 'px'"></textarea>
                     </div>
@@ -1208,8 +1208,8 @@
                         <span class="material-symbols-outlined text-red-400/70 text-xl group-hover:text-red-400 transition-colors">close</span>
                     </button>
                     <button type="submit" id="btn-exec-command"
-                        class="w-[42px] h-[42px] rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/15 flex items-center justify-center transition-all duration-200 group">
-                        <span class="material-symbols-outlined text-emerald-400/70 text-xl group-hover:text-emerald-400 transition-colors">send</span>
+                        class="w-[42px] h-[42px] rounded-xl bg-zinc-500/10 hover:bg-zinc-500/20 border border-zinc-500/15 flex items-center justify-center transition-all duration-200 group">
+                        <span class="material-symbols-outlined text-zinc-400/70 text-xl group-hover:text-zinc-400 transition-colors">send</span>
                     </button>
                 </div>
             </form>
@@ -1227,17 +1227,17 @@
     }
 
     .terminal-output::-webkit-scrollbar-thumb {
-        background: rgba(16, 185, 129, 0.3);
+        background: rgba(156, 163, 175, 0.3);
         border-radius: 4px;
     }
 
     .terminal-output::-webkit-scrollbar-thumb:hover {
-        background: rgba(16, 185, 129, 0.5);
+        background: rgba(156, 163, 175, 0.5);
     }
 
     .terminal-output {
         scrollbar-width: thin;
-        scrollbar-color: rgba(16, 185, 129, 0.3) rgba(0, 0, 0, 0.2);
+        scrollbar-color: rgba(156, 163, 175, 0.3) rgba(0, 0, 0, 0.2);
     }
 
     .term-line {
@@ -1247,7 +1247,7 @@
 </style>
 
 <div id="schedulerModal" class="modal-overlay" style="z-index: 50;">
-    <div class="modal-content max-w-md rounded-2xl bg-gradient-to-br from-[#0c2218] to-[#091a12] border border-white/[0.08] shadow-2xl shadow-black/50 backdrop-blur-xl">
+    <div class="modal-content max-w-md rounded-2xl bg-gradient-to-br from-[#0c2218] to-[#202023] border border-white/[0.08] shadow-2xl shadow-black/50 backdrop-blur-xl">
         <div class="relative px-5 py-4 border-b border-white/[0.06] flex items-center justify-between">
             <div class="absolute inset-0 bg-gradient-to-r from-cyan-500/[0.03] to-transparent pointer-events-none"></div>
             <div class="relative flex items-center gap-3.5">
@@ -1325,21 +1325,21 @@
 </div>
 
 <div id="nodeDetailsModal" class="modal-overlay" style="z-index: 60;">
-    <div class="modal-content max-w-6xl rounded-2xl bg-[radial-gradient(circle_at_top_left,_rgba(19,236,128,0.09),_transparent_32%),linear-gradient(135deg,_#143225,_#10271d_55%,_#0c1d16)] border border-white/[0.14] shadow-2xl shadow-black/70 overflow-hidden backdrop-blur-xl animate-fade-in">
+    <div class="modal-content max-w-6xl rounded-2xl bg-[radial-gradient(circle_at_top_left,_rgba(156, 163, 175,0.09),_transparent_32%),linear-gradient(135deg,_#143225,_#10271d_55%,_#0c1d16)] border border-white/[0.14] shadow-2xl shadow-black/70 overflow-hidden backdrop-blur-xl animate-fade-in">
         <div id="node-details-loading-overlay" class="hidden absolute inset-0 z-50 bg-[#0d1d16]/80 backdrop-blur-sm flex items-center justify-center">
             <div class="text-center px-6 py-5 rounded-3xl bg-gradient-to-br from-white/[0.06] to-white/[0.02] border border-white/[0.08] shadow-2xl shadow-black/50 max-w-md mx-4">
-                <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-[#13ec80]/[0.08] border border-[#13ec80]/15 mb-4">
-                    <span class="material-symbols-outlined animate-spin text-3xl text-[#13ec80]/70">progress_activity</span>
+                <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-[#e5e7eb]/[0.08] border border-[#e5e7eb]/15 mb-4">
+                    <span class="material-symbols-outlined animate-spin text-3xl text-[#e5e7eb]/70">progress_activity</span>
                 </div>
                 <p id="node-details-loading-title" class="text-[11px] font-bold text-white uppercase tracking-[0.18em]">Обновление ноды</p>
                 <p class="text-[10px] text-white/35 mt-2">Пожалуйста, дождитесь завершения. Закрытие окна временно недоступно.</p>
             </div>
         </div>
         <div class="relative px-5 py-4 border-b border-white/[0.06] flex items-center justify-between">
-            <div class="absolute inset-0 bg-gradient-to-r from-[#13ec80]/[0.02] to-transparent pointer-events-none"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-[#e5e7eb]/[0.02] to-transparent pointer-events-none"></div>
             <div class="relative flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#13ec80]/20 to-emerald-500/10 flex items-center justify-center border border-[#13ec80]/15 shadow-lg shadow-[#13ec80]/10">
-                    <span class="material-symbols-outlined text-[#13ec80] text-xl">dns</span>
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#e5e7eb]/20 to-zinc-500/10 flex items-center justify-center border border-[#e5e7eb]/15 shadow-lg shadow-[#e5e7eb]/10">
+                    <span class="material-symbols-outlined text-[#e5e7eb] text-xl">dns</span>
                 </div>
                 <div>
                     <h5 class="text-[15px] font-bold text-white tracking-tight">Детали ноды</h5>
@@ -1347,7 +1347,7 @@
                 </div>
             </div>
             <div class="flex items-center gap-2">
-                <span class="px-2.5 py-1 rounded-lg bg-emerald-500/12 text-emerald-300 text-[11px] font-bold border border-emerald-500/20" id="node-details-badge-2d">2D</span>
+                <span class="px-2.5 py-1 rounded-lg bg-zinc-500/12 text-zinc-300 text-[11px] font-bold border border-zinc-500/20" id="node-details-badge-2d">2D</span>
                 <button onclick="rebootServerFromDetails()" class="w-8 h-8 rounded-lg bg-red-500/10 hover:bg-red-500/20 border border-red-500/15 hover:border-red-500/25 flex items-center justify-center text-red-400 transition-all duration-200" title="Перезагрузить">
                     <span class="material-symbols-outlined text-base">restart_alt</span>
                 </button>
@@ -1362,7 +1362,7 @@
                 <div class="space-y-4">
                     <div class="bg-white/[0.045] border border-white/[0.10] rounded-xl p-4 relative shadow-lg shadow-black/20">
                         <div class="flex items-center gap-2 mb-4">
-                            <span class="material-symbols-outlined text-[#13ec80] text-lg">settings_input_component</span>
+                            <span class="material-symbols-outlined text-[#e5e7eb] text-lg">settings_input_component</span>
                             <h6 class="text-white font-bold text-[13px] tracking-tight">Параметры ноды</h6>
                         </div>
                         
@@ -1378,14 +1378,14 @@
                                 
                                 <div>
                                     <label class="block text-[9px] uppercase tracking-[0.15em] text-white/45 font-bold mb-1.5 ml-1">Node Port *</label>
-                                    <input type="text" id="node-details-port" class="w-full bg-white/[0.05] border border-white/[0.08] rounded-xl px-3 py-2 text-white text-[12px] focus:outline-none focus:ring-1 focus:ring-emerald-500/40 focus:border-emerald-500/20">
+                                    <input type="text" id="node-details-port" class="w-full bg-white/[0.05] border border-white/[0.08] rounded-xl px-3 py-2 text-white text-[12px] focus:outline-none focus:ring-1 focus:ring-zinc-500/40 focus:border-zinc-500/20">
                                 </div>
                             </div>
                              
                             <div>
                                 <label class="block text-[9px] uppercase tracking-[0.15em] text-white/45 font-bold mb-1.5 ml-1">Secret Key (SECRET_KEY)</label>
                                 <div class="relative">
-                                    <input type="text" id="node-details-secret" class="w-full bg-white/[0.05] border border-white/[0.08] rounded-xl px-3 py-2 pr-9 text-white text-[12px] focus:outline-none focus:ring-1 focus:ring-emerald-500/40 focus:border-emerald-500/20">
+                                    <input type="text" id="node-details-secret" class="w-full bg-white/[0.05] border border-white/[0.08] rounded-xl px-3 py-2 pr-9 text-white text-[12px] focus:outline-none focus:ring-1 focus:ring-zinc-500/40 focus:border-zinc-500/20">
                                     <button onclick="copyNodeSecret()" class="absolute right-1.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] flex items-center justify-center text-white/30 hover:text-white/70 transition-all" title="Копировать">
                                         <span class="material-symbols-outlined text-sm">content_copy</span>
                                     </button>
@@ -1401,24 +1401,24 @@
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                                     <div>
                                         <label class="block text-[9px] uppercase tracking-[0.15em] text-white/45 font-bold mb-1.5 ml-1">Внутреннее имя</label>
-                                        <input type="text" id="node-details-name" class="w-full bg-white/[0.05] border border-white/[0.08] rounded-xl px-3 py-2 text-white text-[12px] focus:outline-none focus:ring-1 focus:ring-emerald-500/40 focus:border-emerald-500/20">
+                                        <input type="text" id="node-details-name" class="w-full bg-white/[0.05] border border-white/[0.08] rounded-xl px-3 py-2 text-white text-[12px] focus:outline-none focus:ring-1 focus:ring-zinc-500/40 focus:border-zinc-500/20">
                                     </div>
                                     <div>
                                         <label class="block text-[9px] uppercase tracking-[0.15em] text-white/45 font-bold mb-1.5 ml-1">Адрес (IP или Domain)</label>
-                                        <input type="text" id="node-details-address" class="w-full bg-white/[0.05] border border-white/[0.08] rounded-xl px-3 py-2 text-white text-[12px] focus:outline-none focus:ring-1 focus:ring-emerald-500/40 focus:border-emerald-500/20">
+                                        <input type="text" id="node-details-address" class="w-full bg-white/[0.05] border border-white/[0.08] rounded-xl px-3 py-2 text-white text-[12px] focus:outline-none focus:ring-1 focus:ring-zinc-500/40 focus:border-zinc-500/20">
                                     </div>
                                     <div>
                                         <label class="block text-[9px] uppercase tracking-[0.15em] text-white/45 font-bold mb-1.5 ml-1">SSH Host</label>
-                                        <input type="text" id="node-details-ssh-host" class="w-full bg-white/[0.05] border border-white/[0.08] rounded-xl px-3 py-2 text-white text-[12px] focus:outline-none focus:ring-1 focus:ring-emerald-500/40 focus:border-emerald-500/20">
+                                        <input type="text" id="node-details-ssh-host" class="w-full bg-white/[0.05] border border-white/[0.08] rounded-xl px-3 py-2 text-white text-[12px] focus:outline-none focus:ring-1 focus:ring-zinc-500/40 focus:border-zinc-500/20">
                                     </div>
                                     <div>
                                         <label class="block text-[9px] uppercase tracking-[0.15em] text-white/45 font-bold mb-1.5 ml-1">user</label>
-                                        <input type="text" id="node-details-ssh-user" class="w-full bg-white/[0.05] border border-white/[0.08] rounded-xl px-3 py-2 text-white text-[12px] focus:outline-none focus:ring-1 focus:ring-emerald-500/40 focus:border-emerald-500/20">
+                                        <input type="text" id="node-details-ssh-user" class="w-full bg-white/[0.05] border border-white/[0.08] rounded-xl px-3 py-2 text-white text-[12px] focus:outline-none focus:ring-1 focus:ring-zinc-500/40 focus:border-zinc-500/20">
                                     </div>
                                     <div class="md:col-span-2">
                                         <label class="block text-[9px] uppercase tracking-[0.15em] text-white/45 font-bold mb-1.5 ml-1">Пароль</label>
                                         <div class="relative">
-                                            <input type="password" id="node-details-ssh-password" class="w-full bg-white/[0.05] border border-white/[0.08] rounded-xl pl-3 pr-9 py-2 text-white text-[12px] focus:outline-none focus:ring-1 focus:ring-emerald-500/40 focus:border-emerald-500/20" autocomplete="new-password">
+                                            <input type="password" id="node-details-ssh-password" class="w-full bg-white/[0.05] border border-white/[0.08] rounded-xl pl-3 pr-9 py-2 text-white text-[12px] focus:outline-none focus:ring-1 focus:ring-zinc-500/40 focus:border-zinc-500/20" autocomplete="new-password">
                                             <button type="button" onclick="togglePasswordVisibility('node-details-ssh-password')" class="absolute inset-y-0 right-2 flex items-center text-white/20 hover:text-white/60 transition-colors duration-200">
                                                 <span class="material-symbols-outlined text-[14px]">visibility</span>
                                             </button>
@@ -1439,7 +1439,7 @@
                                 <span class="material-symbols-outlined text-sm">visibility_off</span>
                             </button>
                         </div>
-                        <textarea id="node-details-compose" rows="10" class="w-full bg-[#13211b]/80 border border-white/[0.08] rounded-xl p-3 text-white/95 text-[11px] font-mono focus:outline-none focus:ring-1 focus:ring-emerald-500/40 focus:border-emerald-500/20 placeholder:text-white/20 blur-[5px] select-none pointer-events-none transition-all duration-300" placeholder="Загрузка docker-compose.yml..."></textarea>
+                        <textarea id="node-details-compose" rows="10" class="w-full bg-[#13211b]/80 border border-white/[0.08] rounded-xl p-3 text-white/95 text-[11px] font-mono focus:outline-none focus:ring-1 focus:ring-zinc-500/40 focus:border-zinc-500/20 placeholder:text-white/20 blur-[5px] select-none pointer-events-none transition-all duration-300" placeholder="Загрузка docker-compose.yml..."></textarea>
                     </div>
                 </div>
                 
@@ -1452,7 +1452,7 @@
                             </div>
                             <div class="flex items-center gap-2">
                                 <span class="px-2 py-0.5 rounded-lg bg-purple-500/10 text-purple-300 text-[9px] font-bold border border-purple-500/20 uppercase font-mono" id="node-details-sys-os-arch">Linux / x64</span>
-                                <span class="px-2 py-0.5 rounded-lg bg-emerald-500/10 text-emerald-300 text-[9px] font-bold border border-emerald-500/20 flex items-center gap-0.5" id="node-details-sys-uptime">
+                                <span class="px-2 py-0.5 rounded-lg bg-zinc-500/10 text-zinc-300 text-[9px] font-bold border border-zinc-500/20 flex items-center gap-0.5" id="node-details-sys-uptime">
                                     <span class="material-symbols-outlined text-[10px]">schedule</span>
                                     <span>—</span>
                                 </span>
@@ -1466,7 +1466,7 @@
                                     <span class="text-[11px] text-white/80 font-mono" id="node-details-mem-text">— / — (—%)</span>
                                 </div>
                                 <div class="h-1.5 bg-white/[0.06] rounded-full overflow-hidden">
-                                    <div id="node-details-mem-bar" class="h-full bg-gradient-to-r from-emerald-500/80 to-emerald-400/60 transition-all duration-500" style="width: 0%"></div>
+                                    <div id="node-details-mem-bar" class="h-full bg-gradient-to-r from-zinc-500/80 to-zinc-400/60 transition-all duration-500" style="width: 0%"></div>
                                 </div>
                             </div>
                             
@@ -1527,14 +1527,14 @@
                     <div class="bg-white/[0.045] border border-white/[0.10] rounded-xl p-4 shadow-lg shadow-black/20">
                         <div class="flex items-center justify-between mb-3">
                             <div class="flex items-center gap-2">
-                                <span class="material-symbols-outlined text-emerald-400 text-lg">notes</span>
+                                <span class="material-symbols-outlined text-zinc-400 text-lg">notes</span>
                                 <h6 class="text-white font-bold text-[13px] tracking-tight">Файл .env</h6>
                             </div>
                             <button type="button" id="btn-toggle-blur-env" onclick="toggleDetailsTextareaBlur('node-details-env', this)" class="w-7 h-7 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] flex items-center justify-center text-white/30 hover:text-white/70 transition-all" title="Показать/скрыть содержимое">
                                 <span class="material-symbols-outlined text-sm">visibility_off</span>
                             </button>
                         </div>
-                        <textarea id="node-details-env" rows="10" class="w-full bg-[#13211b]/80 border border-white/[0.08] rounded-xl p-3 text-white/95 text-[11px] font-mono focus:outline-none focus:ring-1 focus:ring-emerald-500/40 focus:border-emerald-500/20 placeholder:text-white/20 blur-[5px] select-none pointer-events-none transition-all duration-300" placeholder="Загрузка .env..."></textarea>
+                        <textarea id="node-details-env" rows="10" class="w-full bg-[#13211b]/80 border border-white/[0.08] rounded-xl p-3 text-white/95 text-[11px] font-mono focus:outline-none focus:ring-1 focus:ring-zinc-500/40 focus:border-zinc-500/20 placeholder:text-white/20 blur-[5px] select-none pointer-events-none transition-all duration-300" placeholder="Загрузка .env..."></textarea>
                     </div>
                 </div>
             </div>
@@ -1545,8 +1545,8 @@
                         <span>Действия</span>
                         <span class="material-symbols-outlined text-sm">expand_more</span>
                     </button>
-                    <div id="node-details-actions-menu" class="hidden absolute left-0 bottom-full mb-2 w-44 bg-[#0b0f0e]/98 backdrop-blur-xl border border-white/[0.08] rounded-xl shadow-2xl z-50 p-1">
-                        <button onclick="updateNodeFromDetails(); toggleDetailsActions()" class="w-full px-3 py-2 text-left text-[11px] text-emerald-400/90 hover:text-emerald-300 hover:bg-emerald-500/10 flex items-center gap-2.5 transition-all duration-200 rounded-xl font-semibold">
+                    <div id="node-details-actions-menu" class="hidden absolute left-0 bottom-full mb-2 w-44 bg-[#19191c]/98 backdrop-blur-xl border border-white/[0.08] rounded-xl shadow-2xl z-50 p-1">
+                        <button onclick="updateNodeFromDetails(); toggleDetailsActions()" class="w-full px-3 py-2 text-left text-[11px] text-zinc-400/90 hover:text-zinc-300 hover:bg-zinc-500/10 flex items-center gap-2.5 transition-all duration-200 rounded-xl font-semibold">
                             <span class="material-symbols-outlined text-sm">system_update</span>
                             Обновить ноду
                         </button>
@@ -1578,7 +1578,7 @@
                     <button onclick="closeNodeDetailsModal()" class="px-4 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] hover:border-white/15 text-white/50 hover:text-white/80 text-[10px] font-bold uppercase tracking-wider transition-all">
                         Закрыть
                     </button>
-                    <button onclick="saveNodeDetails()" id="btn-save-node-details" class="px-5 py-2 rounded-xl bg-[#13ec80]/10 hover:bg-[#13ec80]/20 border border-[#13ec80]/15 hover:border-[#13ec80]/25 text-[#13ec80] text-[10px] font-bold uppercase tracking-wider transition-all flex items-center gap-1.5">
+                    <button onclick="saveNodeDetails()" id="btn-save-node-details" class="px-5 py-2 rounded-xl bg-[#e5e7eb]/10 hover:bg-[#e5e7eb]/20 border border-[#e5e7eb]/15 hover:border-[#e5e7eb]/25 text-[#e5e7eb] text-[10px] font-bold uppercase tracking-wider transition-all flex items-center gap-1.5">
                         <span class="material-symbols-outlined text-sm">save</span>
                         <span>Сохранить</span>
                     </button>
@@ -1589,10 +1589,10 @@
 </div>
 
 <div id="updateAllSshNodesModal" class="modal-overlay" style="z-index: 55;">
-    <div class="modal-content max-w-2xl rounded-3xl bg-[radial-gradient(circle_at_top_left,_rgba(19,236,128,0.08),_transparent_35%),linear-gradient(135deg,_#0c2218,_#091a12_55%,_#06110c)] border border-white/[0.08] shadow-2xl shadow-black/60 overflow-hidden backdrop-blur-xl">
+    <div class="modal-content max-w-2xl rounded-3xl bg-[radial-gradient(circle_at_top_left,_rgba(156, 163, 175,0.08),_transparent_35%),linear-gradient(135deg,_#0c2218,_#202023_55%,_#06110c)] border border-white/[0.08] shadow-2xl shadow-black/60 overflow-hidden backdrop-blur-xl">
         <div class="relative px-5 py-4 border-b border-white/[0.06] flex items-center justify-between">
             <div class="flex items-center gap-3.5">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary/20 to-emerald-500/10 flex items-center justify-center border border-primary/15 shadow-lg shadow-primary/10"><span class="material-symbols-outlined text-primary text-xl">system_update</span></div>
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary/20 to-zinc-500/10 flex items-center justify-center border border-primary/15 shadow-lg shadow-primary/10"><span class="material-symbols-outlined text-primary text-xl">system_update</span></div>
                 <div><h5 class="text-[13px] font-bold text-white tracking-tight">Обновление всех нод</h5><p class="text-[9px] text-white/25 uppercase tracking-[0.15em] font-semibold mt-0.5">Выполняется по очереди</p></div>
             </div>
             <button type="button" id="btn-close-update-all-ssh-nodes" class="w-8 h-8 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.06] flex items-center justify-center text-white/30 hover:text-white/70 transition-all duration-200"><span class="material-symbols-outlined text-lg">close</span></button>
@@ -1612,7 +1612,7 @@
 </div>
 
 <div id="rebootServersModal" class="modal-overlay" style="z-index: 55;">
-    <div class="modal-content max-w-3xl max-h-[85vh] rounded-2xl bg-gradient-to-br from-[#0c2218] to-[#091a12] border border-white/[0.08] shadow-2xl shadow-black/50 overflow-hidden backdrop-blur-xl">
+    <div class="modal-content max-w-3xl max-h-[85vh] rounded-2xl bg-gradient-to-br from-[#0c2218] to-[#202023] border border-white/[0.08] shadow-2xl shadow-black/50 overflow-hidden backdrop-blur-xl">
         <div class="relative px-5 py-4 border-b border-white/[0.06] flex items-center justify-between">
             <div class="absolute inset-0 bg-gradient-to-r from-red-500/[0.03] to-transparent pointer-events-none"></div>
             <div class="relative flex items-center gap-3.5">
@@ -1834,7 +1834,7 @@
         const uptimeEl = type === 'host' ? document.getElementById(`host-uptime-${idx}`) : document.getElementById(`target-uptime-${idx}`);
         const statusEl = type === 'host' ? document.getElementById(`host-status-${idx}`) : document.getElementById(`target-status-${idx}`);
         if (uptimeEl) uptimeEl.innerHTML = getUptimeHTML(data);
-        if (statusEl) statusEl.className = 'absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full border-2 border-[#0d1f17] bg-emerald-500 shadow-lg shadow-emerald-500/50';
+        if (statusEl) statusEl.className = 'absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full border-2 border-[#0d1f17] bg-zinc-500 shadow-lg shadow-zinc-500/50';
     }
 
     function schedulePageStayedRefresh() {
@@ -2092,7 +2092,7 @@
                                     class="w-8 h-8 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.06] hover:border-white/15 flex items-center justify-center text-white/30 hover:text-white transition-all duration-200">
                                     <span class="material-symbols-outlined text-base">more_vert</span>
                                 </button>
-                                <div id="host-dropdown-${idx}" class="hidden absolute right-0 bottom-full md:bottom-auto md:top-full mb-2 md:mb-0 md:mt-2 w-48 bg-[#0b0f0e]/98 backdrop-blur-xl border border-white/[0.08] rounded-xl shadow-2xl z-50 p-1">
+                                <div id="host-dropdown-${idx}" class="hidden absolute right-0 bottom-full md:bottom-auto md:top-full mb-2 md:mb-0 md:mt-2 w-48 bg-[#19191c]/98 backdrop-blur-xl border border-white/[0.08] rounded-xl shadow-2xl z-50 p-1">
                                     <button onclick="rebootServer('host', '${host.host_name}'); toggleHostMenu(${idx})" 
                                         class="w-full px-3 py-2 text-left text-[11px] text-red-400/90 hover:text-red-300 hover:bg-red-500/10 flex items-center gap-2.5 transition-all duration-200 rounded-xl font-semibold">
                                         <span class="material-symbols-outlined text-sm">restart_alt</span>
@@ -2226,7 +2226,7 @@
                             <span class="material-symbols-outlined text-lg">drag_indicator</span>
                         </div>
                         <div class="relative flex-shrink-0">
-                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary/20 to-emerald-500/10 flex items-center justify-center border border-primary/15 shadow-lg shadow-primary/10 group-hover/card:shadow-primary/20 transition-shadow duration-300">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary/20 to-zinc-500/10 flex items-center justify-center border border-primary/15 shadow-lg shadow-primary/10 group-hover/card:shadow-primary/20 transition-shadow duration-300">
                                 <span class="material-symbols-outlined text-primary text-xl">show_chart</span>
                             </div>
                             <div class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-[#0d1f17] bg-primary shadow-lg shadow-primary/50" id="target-status-${idx}"></div>
@@ -2234,7 +2234,7 @@
                         <div class="min-w-0 flex-1">
                             <div class="flex items-center gap-1.5">
                                 <span class="ssh-sensitive ssh-sensitive-name text-white font-bold text-[13px] truncate tracking-tight transition-all duration-300">${target.target_name}</span>
-                                ${isRemnawaveSshTarget(target) ? '<span class="material-symbols-outlined text-emerald-400 text-base flex-shrink-0" title="Синхронизировано из Remnawave">graphic_eq</span>' : ''}
+                                ${isRemnawaveSshTarget(target) ? '<span class="material-symbols-outlined text-zinc-400 text-base flex-shrink-0" title="Синхронизировано из Remnawave">graphic_eq</span>' : ''}
                                 <span class="node-flag-emoji text-sm flex-shrink-0">${getFlagEmoji(target.country_code || target.target_name, target.country || target.description)}</span>
                             </div>
                             <div onclick="navigator.clipboard.writeText('${target.ssh_host}:${target.ssh_port || 22}'); window.showToast('success', 'IP скопирован'); event.stopPropagation()"
@@ -2274,7 +2274,7 @@
                                     class="w-8 h-8 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.06] hover:border-white/15 flex items-center justify-center text-white/30 hover:text-white transition-all duration-200">
                                     <span class="material-symbols-outlined text-base">more_vert</span>
                                 </button>
-                                <div id="target-dropdown-${idx}" class="hidden absolute right-0 bottom-full md:bottom-auto md:top-full mb-2 md:mb-0 md:mt-2 w-48 bg-[#0b0f0e]/98 backdrop-blur-xl border border-white/[0.08] rounded-xl shadow-2xl z-50 p-1">
+                                <div id="target-dropdown-${idx}" class="hidden absolute right-0 bottom-full md:bottom-auto md:top-full mb-2 md:mb-0 md:mt-2 w-48 bg-[#19191c]/98 backdrop-blur-xl border border-white/[0.08] rounded-xl shadow-2xl z-50 p-1">
                                     <button onclick="rebootServer('ssh', '${target.target_name}'); toggleTargetMenu(${idx})" 
                                         class="w-full px-3 py-2 text-left text-[11px] text-red-400/90 hover:text-red-300 hover:bg-red-500/10 flex items-center gap-2.5 transition-all duration-200 rounded-xl font-semibold">
                                         <span class="material-symbols-outlined text-sm">restart_alt</span>
@@ -2411,22 +2411,22 @@
         const ramPercent = data.ram_percent || 0;
         const swapPercent = data.swap_percent || 0;
 
-        let cpuBarColor = 'from-emerald-500/80 to-emerald-400/60';
-        let cpuTextColor = 'text-emerald-400';
+        let cpuBarColor = 'from-zinc-500/80 to-zinc-400/60';
+        let cpuTextColor = 'text-zinc-400';
         if (cpuPercent > 70) { cpuBarColor = 'from-red-500/80 to-red-400/60'; cpuTextColor = 'text-red-400'; }
         else if (cpuPercent > 40) { cpuBarColor = 'from-amber-500/80 to-yellow-400/60'; cpuTextColor = 'text-amber-400'; }
 
-        let ramBarColor = 'from-emerald-500/80 to-emerald-400/60';
-        let ramTextColor = 'text-emerald-400';
+        let ramBarColor = 'from-zinc-500/80 to-zinc-400/60';
+        let ramTextColor = 'text-zinc-400';
         if (ramPercent > 85) { ramBarColor = 'from-red-500/80 to-red-400/60'; ramTextColor = 'text-red-400'; }
         else if (ramPercent > 55) { ramBarColor = 'from-amber-500/80 to-yellow-400/60'; ramTextColor = 'text-amber-400'; }
 
-        let swapBarColor = 'from-emerald-500/80 to-emerald-400/60';
-        let swapTextColor = 'text-emerald-400';
+        let swapBarColor = 'from-zinc-500/80 to-zinc-400/60';
+        let swapTextColor = 'text-zinc-400';
         if (swapPercent > 85) { swapBarColor = 'from-red-500/80 to-red-400/60'; swapTextColor = 'text-red-400'; }
         else if (swapPercent > 65) { swapBarColor = 'from-amber-500/80 to-yellow-400/60'; swapTextColor = 'text-amber-400'; }
 
-        const uptimeColor = isUptimeLong ? 'text-emerald-400' : 'text-white/80';
+        const uptimeColor = isUptimeLong ? 'text-zinc-400' : 'text-white/80';
 
         return `
         <div class="space-y-1">
@@ -2818,7 +2818,7 @@
                     uptimeEl.innerHTML = getUptimeHTML(data);
                 }
                 if (statusEl) {
-                    statusEl.className = 'absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full border-2 border-[#0d1f17] bg-emerald-500 shadow-lg shadow-emerald-500/50';
+                    statusEl.className = 'absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full border-2 border-[#0d1f17] bg-zinc-500 shadow-lg shadow-zinc-500/50';
                 }
 
                 updateCachedNodeUptime(type, name, data);
@@ -3529,9 +3529,9 @@
                     const text = document.getElementById('warp-status-text');
 
                     if (data.status.active) {
-                        indicator.className = 'w-4 h-4 rounded-full bg-green-500 shadow-lg shadow-green-500/50';
+                        indicator.className = 'w-4 h-4 rounded-full bg-zinc-500 shadow-lg shadow-zinc-500/50';
                         text.textContent = 'Активен (Running)';
-                        text.className = 'text-green-400 font-bold';
+                        text.className = 'text-zinc-400 font-bold';
 
                         const btnToggle = document.getElementById('btn-warp-toggle');
                         if (btnToggle) {
@@ -3548,7 +3548,7 @@
                         const btnToggle = document.getElementById('btn-warp-toggle');
                         if (btnToggle) {
                             btnToggle.title = 'Запустить сервис';
-                            btnToggle.className = 'p-2 rounded-lg bg-green-500/20 hover:border-green-500/30 border border-transparent text-green-400 transition-all';
+                            btnToggle.className = 'p-2 rounded-lg bg-zinc-500/20 hover:border-zinc-500/30 border border-transparent text-zinc-400 transition-all';
                             btnToggle.innerHTML = '<span class="material-symbols-outlined">play_circle</span>';
                             btnToggle.dataset.action = 'start';
                         }
@@ -4370,7 +4370,7 @@
 
         if (config && config.enabled) {
             statusBadge.textContent = 'Включено';
-            statusBadge.className = 'text-[10px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400';
+            statusBadge.className = 'text-[10px] font-medium px-2 py-0.5 rounded-full bg-zinc-500/10 text-zinc-400';
 
             const unitNames = {
                 'minutes': 'минут',
@@ -4775,7 +4775,7 @@
                     const pingEl = document.getElementById(`st-ping-${targetName}`);
                     if (pingEl) pingEl.textContent = pingVal;
 
-                    const down = `<span class="flex items-center gap-0.5 text-[#13ec80]"><span class="material-symbols-outlined text-[10px]">download</span>${last.download_mbps ?? '—'} <span class="text-[7px] text-white/30">Mb</span></span>`;
+                    const down = `<span class="flex items-center gap-0.5 text-[#e5e7eb]"><span class="material-symbols-outlined text-[10px]">download</span>${last.download_mbps ?? '—'} <span class="text-[7px] text-white/30">Mb</span></span>`;
                     const up = `<span class="flex items-center gap-0.5 text-[#00bfff]"><span class="material-symbols-outlined text-[10px]">upload</span>${last.upload_mbps ?? '—'} <span class="text-[7px] text-white/30">Mb</span></span>`;
 
                     dataContainer.innerHTML = `${down}${up}`;

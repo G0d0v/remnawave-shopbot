@@ -416,7 +416,7 @@ async def create_yookassa_payment_async(payload: dict, idempotence_key: str, sho
 # Генерирует соответствующую inline-клавиатуру в зависимости от выбранного метода платежа
 def get_payment_keyboard(payment_method: str, pay_url: str = None, invoice_id: int = None, back_callback: str = "back_to_main_menu"):
     if payment_method == 'CryptoBot': return keyboards.create_cryptobot_payment_keyboard(pay_url, invoice_id, back_callback)
-    elif payment_method in ['YooMoney', 'Heleket', 'Platega', 'Platega Payform', 'Platega Crypto', 'YooKassa']:
+    elif payment_method in ['YooMoney', 'Heleket', 'Platega', 'Platega Payform', 'Platega Crypto', 'YooKassa', 'RollyPay']:
          if payment_method == 'YooMoney' and invoice_id: return keyboards.create_yoomoney_payment_keyboard(pay_url, str(invoice_id), back_callback)
          return keyboards.create_payment_keyboard(pay_url, back_callback)
     elif payment_method == 'TON Connect': return keyboards.create_ton_connect_keyboard(pay_url, back_callback)
@@ -1739,6 +1739,37 @@ def get_user_router() -> Router:
             await smart_edit_message(callback.message, "⚠️ Произошла внутренняя ошибка при создании платежа.")
             await state.clear()
     # ===== Конец функции pay_heleket_handler =====
+
+    @user_router.callback_query(PaymentProcess.waiting_for_payment_method,F.data=='pay_rollypay')
+    @anti_spam
+    async def pay_rollypay_handler(callback:types.CallbackQuery,state:FSMContext):
+        from shop_bot.modules import rollypay
+        await callback.answer('Создание счёта RollyPay…')
+        data=await state.get_data();plan=get_plan_by_id(data.get('plan_id'))
+        if not plan:return await state.clear()
+        try:
+            price=float(Decimal(str(data.get('final_price',plan['price']))).quantize(Decimal('.01')))
+            pid,meta=await create_pending_payment(callback.from_user.id,price,'RollyPay',data.get('action'),data,plan['plan_id'],int(plan['months']))
+            url=await rollypay.create_payment(pid,callback.from_user.id,price,meta)
+            label='Тестовый счёт RollyPay — услуга не выдаётся.' if rollypay.setting('rollypay_test_mode')=='true' else 'Нажмите для оплаты через RollyPay:'
+            await smart_edit_message(callback.message,label,get_payment_keyboard('RollyPay',url,back_callback='back_to_payment_options'),get_setting('payment_image'))
+        except (rollypay.RollyPayError,ValueError):
+            await callback.message.answer('Не удалось создать счёт RollyPay. Выберите другой способ оплаты.')
+
+    @user_router.callback_query(TopUpProcess.waiting_for_topup_method,F.data=='topup_pay_rollypay')
+    @anti_spam
+    async def topup_rollypay_handler(callback:types.CallbackQuery,state:FSMContext):
+        from shop_bot.modules import rollypay
+        await callback.answer('Создание счёта RollyPay…')
+        data=await state.get_data()
+        try:
+            amount=float(Decimal(str(data.get('topup_amount',0))).quantize(Decimal('.01')))
+            pid,meta=await create_pending_payment(callback.from_user.id,amount,'RollyPay','top_up',data)
+            url=await rollypay.create_payment(pid,callback.from_user.id,amount,meta)
+            label='Тестовый счёт RollyPay — баланс не изменится.' if rollypay.setting('rollypay_test_mode')=='true' else 'Пополнение баланса через RollyPay:'
+            await smart_edit_message(callback.message,label,get_payment_keyboard('RollyPay',url,back_callback='back_to_topup_options'),get_setting('payment_image'))
+        except (rollypay.RollyPayError,ValueError):
+            await callback.message.answer('Не удалось создать счёт RollyPay. Выберите другой способ оплаты.')
 
     # ===== ОПЛАТА ПОДПИСКИ ЧЕРЕЗ PLATEGA (PAY-FORM) =====
     # Создает ссылку на единую платёжную форму Platega (v2 API, пользователь выбирает метод на стороне Platega)

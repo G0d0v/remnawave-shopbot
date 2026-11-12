@@ -1,0 +1,6 @@
+{
+  "lucide.min.js": "https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js",
+  "chart.min.js": "https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.js",
+  "twemoji.min.js": "https://cdn.jsdelivr.net/npm/twemoji@14.0.2/dist/twemoji.min.js",
+  "telegram-web-app.js": "https://telegram.org/js/telegram-web-app.js"
+}

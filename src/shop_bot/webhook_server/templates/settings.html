@@ -3,9 +3,9 @@
 
 {% block head %}
 <style>
-    .swatch-default { background: rgba(255,255,255,.03); color: rgba(255,255,255,.6); }
+    .swatch-default { background: rgba(255,255,255,.03); color: var(--admin-muted); }
     .swatch-danger { background: rgba(248,113,113,.08); color: #fca5a5; }
-    .swatch-success { background: rgba(52,211,153,.08); color: #6ee7b7; }
+    .swatch-success { background: rgba(156, 163, 175,.08); color: #d4d4d8; }
     .swatch-primary { background: rgba(125,211,252,.08); color: #7dd3fc; }
     .tab-content .grid > div:has(.soft-select.open),
     .tab-content .grid > section:has(.soft-select.open) { z-index: 50; }
@@ -25,7 +25,7 @@
         <p class="ml-1 text-[11px] font-medium uppercase tracking-[0.16em] text-white/50">Центр управления ботами и контентом</p>
     </div>
     <button type="button" id="save-all-settings-btn"
-        class="inline-flex items-center gap-2 rounded-xl border border-emerald-400/20 bg-emerald-400/10 px-3 py-2 text-xs font-medium text-emerald-300 transition duration-150 hover:border-emerald-400/30 hover:bg-emerald-400/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/60 sm:px-4">
+        class="inline-flex items-center gap-2 rounded-xl border border-zinc-400/20 bg-zinc-400/10 px-3 py-2 text-xs font-medium text-zinc-300 transition duration-150 hover:border-zinc-400/30 hover:bg-zinc-400/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-300/60 sm:px-4">
         <i data-lucide="save" class="h-4 w-4" aria-hidden="true"></i>
         <span>Сохранить изменения</span>
     </button>
@@ -41,12 +41,12 @@
         <div class="flex-1">
             <h4 class="text-sm font-semibold tracking-tight text-white">Требуется донастройка</h4>
             <div class="mt-1.5 flex flex-wrap items-center gap-2">
-                <span class="inline-flex items-center gap-1.5 rounded-lg border px-2 py-1 text-[10px] font-semibold uppercase tracking-widest {{ 'border-emerald-400/15 bg-emerald-400/[0.06] text-emerald-300' if all_settings_ok else 'border-red-400/15 bg-red-400/[0.06] text-red-300' }}">
-                    <span class="h-1.5 w-1.5 rounded-full {{ 'bg-emerald-400 animate-pulse' if all_settings_ok else 'bg-red-400' }}"></span>
+                <span class="inline-flex items-center gap-1.5 rounded-lg border px-2 py-1 text-[10px] font-semibold uppercase tracking-widest {{ 'border-zinc-400/15 bg-zinc-400/[0.06] text-zinc-300' if all_settings_ok else 'border-red-400/15 bg-red-400/[0.06] text-red-300' }}">
+                    <span class="h-1.5 w-1.5 rounded-full {{ 'bg-zinc-400 animate-pulse' if all_settings_ok else 'bg-red-400' }}"></span>
                     Основной бот
                 </span>
-                <span class="inline-flex items-center gap-1.5 rounded-lg border px-2 py-1 text-[10px] font-semibold uppercase tracking-widest {{ 'border-emerald-400/15 bg-emerald-400/[0.06] text-emerald-300' if support_settings_ok else 'border-red-400/15 bg-red-400/[0.06] text-red-300' }}">
-                    <span class="h-1.5 w-1.5 rounded-full {{ 'bg-emerald-400 animate-pulse' if support_settings_ok else 'bg-red-400' }}"></span>
+                <span class="inline-flex items-center gap-1.5 rounded-lg border px-2 py-1 text-[10px] font-semibold uppercase tracking-widest {{ 'border-zinc-400/15 bg-zinc-400/[0.06] text-zinc-300' if support_settings_ok else 'border-red-400/15 bg-red-400/[0.06] text-red-300' }}">
+                    <span class="h-1.5 w-1.5 rounded-full {{ 'bg-zinc-400 animate-pulse' if support_settings_ok else 'bg-red-400' }}"></span>
                     Support бот
                 </span>
             </div>
@@ -83,9 +83,9 @@
     <section id="tab-panel" class="tab-content">
         <div class="space-y-4">
             <div class="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.03] p-3 sm:p-4">
-                <div class="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-emerald-400/[0.08] blur-3xl"></div>
+                <div class="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-zinc-400/[0.08] blur-3xl"></div>
                 <div class="relative flex items-center gap-2">
-                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-400/[0.08] text-emerald-300">
+                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-400/[0.08] text-zinc-300">
                         <i data-lucide="shield-check" class="h-4 w-4" aria-hidden="true"></i>
                     </span>
                     <div>
@@ -97,9 +97,9 @@
 
             <div class="grid grid-cols-1 gap-3 xl:grid-cols-2">
                 <section class="relative rounded-2xl border border-white/[0.08] bg-white/[0.03] xl:col-span-2">
-                    <div class="pointer-events-none absolute right-0 top-0 h-36 w-36 rounded-full bg-emerald-400/[0.08] blur-3xl"></div>
+                    <div class="pointer-events-none absolute right-0 top-0 h-36 w-36 rounded-full bg-zinc-400/[0.08] blur-3xl"></div>
                     <header class="relative flex min-h-[52px] items-center gap-2 border-b border-white/[0.08] p-3 sm:p-4">
-                        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-400/[0.08] text-emerald-300">
+                        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-400/[0.08] text-zinc-300">
                             <i data-lucide="shield" class="h-4 w-4" aria-hidden="true"></i>
                         </span>
                         <h3 class="text-sm font-semibold tracking-tight text-white">Доступ и глобальные настройки</h3>
@@ -137,7 +137,7 @@
                                     <label class="relative inline-flex cursor-pointer items-center">
                                         <input type="hidden" name="backup_interval_unit" value="days" />
                                         <input type="checkbox" name="backup_interval_unit" value="hours" id="backup-interval-unit-toggle" {% if settings.backup_interval_unit=='hours' %}checked{% endif %} class="peer sr-only" />
-                                        <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-emerald-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
+                                        <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-zinc-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
                                         <span class="pointer-events-none absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white/60 transition-transform duration-150 peer-checked:translate-x-4 peer-checked:bg-white"></span>
                                     </label>
                                     <div class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider">
@@ -153,7 +153,7 @@
                         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
                             <div class="flex items-center justify-between gap-3 rounded-xl border border-white/[0.06] bg-black/20 px-3 py-2.5">
                                 <div class="flex min-w-0 items-center gap-2.5">
-                                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-400/[0.08] text-emerald-300">
+                                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-400/[0.08] text-zinc-300">
                                         <i data-lucide="terminal" class="h-4 w-4" aria-hidden="true"></i>
                                     </span>
                                     <div class="min-w-0">
@@ -164,14 +164,14 @@
                                 <label class="relative inline-flex shrink-0 cursor-pointer items-center">
                                     <input type="hidden" name="enable_wal_mode" value="0" />
                                     <input type="checkbox" name="enable_wal_mode" value="1" {% if settings.enable_wal_mode=='1' %}checked{% endif %} class="peer sr-only" />
-                                    <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-emerald-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
+                                    <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-zinc-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
                                     <span class="pointer-events-none absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white/60 transition-transform duration-150 peer-checked:translate-x-4 peer-checked:bg-white"></span>
                                 </label>
                             </div>
 
                             <div class="flex items-center justify-between gap-3 rounded-xl border border-white/[0.06] bg-black/20 px-3 py-2.5">
                                 <div class="flex min-w-0 items-center gap-2.5">
-                                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-400/[0.08] text-emerald-300">
+                                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-400/[0.08] text-zinc-300">
                                         <i data-lucide="power" class="h-4 w-4" aria-hidden="true"></i>
                                     </span>
                                     <div class="min-w-0">
@@ -182,14 +182,14 @@
                                 <label class="relative inline-flex shrink-0 cursor-pointer items-center">
                                     <input type="hidden" name="auto_start_bot" value="0" />
                                     <input type="checkbox" name="auto_start_bot" value="1" {% if other_settings.auto_start_bot=='1' %}checked{% endif %} class="peer sr-only" />
-                                    <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-emerald-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
+                                    <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-zinc-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
                                     <span class="pointer-events-none absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white/60 transition-transform duration-150 peer-checked:translate-x-4 peer-checked:bg-white"></span>
                                 </label>
                             </div>
 
                             <div class="flex items-center justify-between gap-3 rounded-xl border border-white/[0.06] bg-black/20 px-3 py-2.5">
                                 <div class="flex min-w-0 items-center gap-2.5">
-                                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-400/[0.08] text-emerald-300">
+                                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-400/[0.08] text-zinc-300">
                                         <i data-lucide="layout-panel-left" class="h-4 w-4" aria-hidden="true"></i>
                                     </span>
                                     <div class="min-w-0">
@@ -213,7 +213,7 @@
 
                             <div class="flex items-center justify-between gap-3 rounded-xl border border-white/[0.06] bg-black/20 px-3 py-2.5">
                                 <div class="flex min-w-0 items-center gap-2.5">
-                                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-400/[0.08] text-emerald-300">
+                                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-400/[0.08] text-zinc-300">
                                         <i data-lucide="eye" class="h-4 w-4" aria-hidden="true"></i>
                                     </span>
                                     <div class="min-w-0">
@@ -224,7 +224,7 @@
                                 <label class="relative inline-flex shrink-0 cursor-pointer items-center">
                                     <input type="hidden" name="demo_mode_enabled" value="0" />
                                     <input type="checkbox" name="demo_mode_enabled" value="1" {% if settings.demo_mode_enabled=='1' %}checked{% endif %} class="peer sr-only" />
-                                    <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-emerald-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
+                                    <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-zinc-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
                                     <span class="pointer-events-none absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white/60 transition-transform duration-150 peer-checked:translate-x-4 peer-checked:bg-white"></span>
                                 </label>
                             </div>
@@ -233,7 +233,7 @@
                         <div class="rounded-xl border border-white/[0.06] bg-black/20 p-3">
                             <div class="flex items-center justify-between gap-3">
                                 <div class="flex min-w-0 items-center gap-2.5">
-                                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-400/[0.08] text-emerald-300">
+                                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-400/[0.08] text-zinc-300">
                                         <i data-lucide="eye-off" class="h-4 w-4" aria-hidden="true"></i>
                                     </span>
                                     <div class="min-w-0">
@@ -244,18 +244,18 @@
                                 <label class="relative inline-flex shrink-0 cursor-pointer items-center">
                                     <input type="hidden" name="stealth_login_enabled" value="0" />
                                     <input type="checkbox" name="stealth_login_enabled" value="1" {% if settings.stealth_login_enabled=='1' %}checked{% endif %} class="peer sr-only" />
-                                    <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-emerald-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
+                                    <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-zinc-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
                                     <span class="pointer-events-none absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white/60 transition-transform duration-150 peer-checked:translate-x-4 peer-checked:bg-white"></span>
                                 </label>
                             </div>
                             <div class="mt-3 border-t border-white/[0.06] pt-3">
                                 <label class="mb-1.5 block text-xs font-medium text-white/60">Комбинация клавиш (Ctrl+буква или Shift+буква)</label>
                                 <div class="flex flex-wrap items-center gap-2">
-                                    <span id="stealth-hotkey-badge" class="rounded-lg border border-emerald-400/20 bg-emerald-400/10 px-3 py-1.5 text-center text-xs font-semibold uppercase tracking-widest text-emerald-300 tabular-nums"></span>
+                                    <span id="stealth-hotkey-badge" class="rounded-lg border border-zinc-400/20 bg-zinc-400/10 px-3 py-1.5 text-center text-xs font-semibold uppercase tracking-widest text-zinc-300 tabular-nums"></span>
                                     <input type="text" name="stealth_login_hotkey" id="stealth-hotkey-input" value="{{ settings.stealth_login_hotkey or 'ctrl+b' }}" class="hidden" readonly />
                                     <button type="button" id="stealth-hotkey-capture-btn"
                                         class="inline-flex items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-2 text-xs font-medium text-white/70 transition duration-150 hover:border-white/20 hover:bg-white/[0.08] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40">Изменить</button>
-                                    <span id="stealth-hotkey-listening" class="hidden text-[11px] font-semibold uppercase tracking-widest text-emerald-300/80">Нажмите комбинацию...</span>
+                                    <span id="stealth-hotkey-listening" class="hidden text-[11px] font-semibold uppercase tracking-widest text-zinc-300/80">Нажмите комбинацию...</span>
                                 </div>
                             </div>
                         </div>
@@ -274,7 +274,7 @@
                         <label class="relative inline-flex shrink-0 cursor-pointer items-center">
                             <input type="hidden" name="trial_enabled" value="false" />
                             <input type="checkbox" name="trial_enabled" value="true" {% if settings.trial_enabled=='true' %}checked{% endif %} class="peer sr-only" />
-                            <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-emerald-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
+                            <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-zinc-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
                             <span class="pointer-events-none absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white/60 transition-transform duration-150 peer-checked:translate-x-4 peer-checked:bg-white"></span>
                         </label>
                     </header>
@@ -309,8 +309,8 @@
                                      UUID
                                      <span class="group relative inline-flex items-center">
                                          <i data-lucide="info" class="h-3.5 w-3.5 cursor-help text-white/30 transition-colors duration-150 group-hover:text-white/60" aria-hidden="true"></i>
-                                         <span class="pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 w-56 -translate-x-1/2 rounded-xl border border-white/[0.08] bg-[#0b0f0e] p-2.5 text-[11px] font-normal text-white/60 opacity-0 shadow-2xl transition-opacity duration-150 group-hover:opacity-100">
-                                             Укажите UUID из <span class="font-semibold text-emerald-300">внешних сквадов</span> панели <span class="font-semibold text-emerald-300">Remnawave</span>.
+                                         <span class="pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 w-56 -translate-x-1/2 rounded-xl border border-white/[0.08] bg-[#19191c] p-2.5 text-[11px] font-normal text-white/60 opacity-0 shadow-2xl transition-opacity duration-150 group-hover:opacity-100">
+                                             Укажите UUID из <span class="font-semibold text-zinc-300">внешних сквадов</span> панели <span class="font-semibold text-zinc-300">Remnawave</span>.
                                          </span>
                                      </span>
                                  </label>
@@ -351,7 +351,7 @@
                         <label class="relative inline-flex shrink-0 cursor-pointer items-center">
                             <input type="hidden" name="monitoring_enabled" value="false" />
                             <input type="checkbox" name="monitoring_enabled" value="true" {% if (settings.monitoring_enabled or 'true')=='true' %}checked{% endif %} class="peer sr-only" />
-                            <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-emerald-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
+                            <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-zinc-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
                             <span class="pointer-events-none absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white/60 transition-transform duration-150 peer-checked:translate-x-4 peer-checked:bg-white"></span>
                         </label>
                     </header>
@@ -413,7 +413,7 @@
                                 <p class="text-[11px] leading-relaxed text-white/40">Скачать полный дамп базы данных прямо сейчас</p>
                             </div>
                             <button type="submit" formaction="{{ url_for('backup_db_route') }}"
-                                class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-400/20 bg-emerald-400/10 px-3 py-2.5 text-xs font-medium text-emerald-300 transition duration-150 hover:border-emerald-400/30 hover:bg-emerald-400/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/60">
+                                class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-zinc-400/20 bg-zinc-400/10 px-3 py-2.5 text-xs font-medium text-zinc-300 transition duration-150 hover:border-zinc-400/30 hover:bg-zinc-400/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-300/60">
                                 <i data-lucide="download" class="h-4 w-4" aria-hidden="true"></i>
                                 Скачать .DB
                             </button>
@@ -464,10 +464,10 @@
             </div>
 
             <section class="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.03]">
-                <div class="pointer-events-none absolute right-0 top-0 h-36 w-36 rounded-full bg-emerald-400/[0.08] blur-3xl"></div>
+                <div class="pointer-events-none absolute right-0 top-0 h-36 w-36 rounded-full bg-zinc-400/[0.08] blur-3xl"></div>
                 <header class="relative flex min-h-[52px] items-center justify-between gap-3 border-b border-white/[0.08] p-3 sm:p-4">
                     <div class="flex min-w-0 items-center gap-2">
-                        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-400/[0.08] text-emerald-300">
+                        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-400/[0.08] text-zinc-300">
                             <i data-lucide="network" class="h-4 w-4" aria-hidden="true"></i>
                         </span>
                         <div class="min-w-0">
@@ -478,18 +478,18 @@
                     <label class="relative inline-flex shrink-0 cursor-pointer items-center">
                         <input type="hidden" name="stealth_ip_enabled" value="0" />
                         <input type="checkbox" name="stealth_ip_enabled" value="1" {% if settings.stealth_ip_enabled=='1' %}checked{% endif %} class="peer sr-only" />
-                        <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-emerald-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
+                        <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-zinc-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
                         <span class="pointer-events-none absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white/60 transition-transform duration-150 peer-checked:translate-x-4 peer-checked:bg-white"></span>
                     </label>
                 </header>
                 <div class="relative p-3 sm:p-4">
                     <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
                         <span class="text-xs font-medium text-white/60">Списки IP (через запятую, поддерживаются CIDR-подсети)</span>
-                        <span class="rounded-lg border border-white/[0.08] bg-black/30 px-2.5 py-1 font-mono text-[11px] text-emerald-300">Ваш текущий IP: {{ client_ip_preview }}</span>
+                        <span class="rounded-lg border border-white/[0.08] bg-black/30 px-2.5 py-1 font-mono text-[11px] text-zinc-300">Ваш текущий IP: {{ client_ip_preview }}</span>
                     </div>
                     <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
                         <div>
-                            <label class="mb-1.5 block text-xs font-medium text-emerald-300/80">Белый список</label>
+                            <label class="mb-1.5 block text-xs font-medium text-zinc-300/80">Белый список</label>
                             <textarea name="stealth_ip_whitelist" rows="3" placeholder="203.0.113.10, 198.51.100.0/24" class="w-full resize-y rounded-xl border border-white/[0.08] bg-black/30 px-3 py-2 font-mono text-xs text-white placeholder:text-white/30 outline-none transition duration-150 hover:border-white/20 focus:border-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40">{{ settings.stealth_ip_whitelist or '' }}</textarea>
                         </div>
                         <div>
@@ -506,9 +506,9 @@
     <section id="tab-bot" class="tab-content hidden">
         <div class="space-y-4">
             <div class="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.03] p-3 sm:p-4">
-                <div class="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-emerald-400/[0.08] blur-3xl"></div>
+                <div class="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-zinc-400/[0.08] blur-3xl"></div>
                 <div class="relative flex items-center gap-2">
-                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-400/[0.08] text-emerald-300">
+                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-400/[0.08] text-zinc-300">
                         <i data-lucide="bot" class="h-4 w-4" aria-hidden="true"></i>
                     </span>
                     <div>
@@ -520,20 +520,20 @@
 
             {% if all_settings_ok and support_settings_ok %}
             <div class="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.03]">
-                <div class="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-emerald-400/[0.08] blur-3xl"></div>
+                <div class="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-zinc-400/[0.08] blur-3xl"></div>
                 <div class="relative flex flex-col gap-3 p-3 sm:flex-row sm:items-center sm:p-4">
-                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-emerald-400/20 bg-emerald-400/10 text-emerald-300">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-zinc-400/20 bg-zinc-400/10 text-zinc-300">
                         <i data-lucide="circle-check" class="h-[18px] w-[18px]" aria-hidden="true"></i>
                     </span>
                     <div class="flex-1">
                         <h4 class="text-sm font-semibold tracking-tight text-white">Боты готовы к запуску</h4>
                         <div class="mt-1.5 flex flex-wrap items-center gap-2">
-                            <span class="inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/15 bg-emerald-400/[0.06] px-2 py-1 text-[10px] font-semibold uppercase tracking-widest text-emerald-300">
-                                <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400"></span>
+                            <span class="inline-flex items-center gap-1.5 rounded-lg border border-zinc-400/15 bg-zinc-400/[0.06] px-2 py-1 text-[10px] font-semibold uppercase tracking-widest text-zinc-300">
+                                <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-zinc-400"></span>
                                 Основной бот
                             </span>
-                            <span class="inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/15 bg-emerald-400/[0.06] px-2 py-1 text-[10px] font-semibold uppercase tracking-widest text-emerald-300">
-                                <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400"></span>
+                            <span class="inline-flex items-center gap-1.5 rounded-lg border border-zinc-400/15 bg-zinc-400/[0.06] px-2 py-1 text-[10px] font-semibold uppercase tracking-widest text-zinc-300">
+                                <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-zinc-400"></span>
                                 Support бот
                             </span>
                         </div>
@@ -544,9 +544,9 @@
 
             <div class="grid grid-cols-1 gap-3 xl:grid-cols-2">
                 <section class="relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.03]">
-                    <div class="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-emerald-400/[0.08] blur-3xl"></div>
+                    <div class="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-zinc-400/[0.08] blur-3xl"></div>
                     <header class="relative flex min-h-[52px] items-center gap-2 border-b border-white/[0.08] p-3 sm:p-4">
-                        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-400/[0.08] text-emerald-300">
+                        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-400/[0.08] text-zinc-300">
                             <i data-lucide="bot" class="h-4 w-4" aria-hidden="true"></i>
                         </span>
                         <h3 class="text-sm font-semibold tracking-tight text-white">Основной бот</h3>
@@ -587,9 +587,9 @@
                 </section>
 
                 <section class="relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.03]">
-                    <div class="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-emerald-400/[0.08] blur-3xl"></div>
+                    <div class="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-zinc-400/[0.08] blur-3xl"></div>
                     <header class="relative flex min-h-[52px] items-center gap-2 border-b border-white/[0.08] p-3 sm:p-4">
-                        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-400/[0.08] text-emerald-300">
+                        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-400/[0.08] text-zinc-300">
                             <i data-lucide="headset" class="h-4 w-4" aria-hidden="true"></i>
                         </span>
                         <h3 class="text-sm font-semibold tracking-tight text-white">Support-бот</h3>
@@ -635,9 +635,9 @@
     <section id="tab-payments" class="tab-content hidden">
         <div class="space-y-4">
             <div class="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.03] p-3 sm:p-4">
-                <div class="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-emerald-400/[0.08] blur-3xl"></div>
+                <div class="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-zinc-400/[0.08] blur-3xl"></div>
                 <div class="relative flex items-center gap-2">
-                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-400/[0.08] text-emerald-300">
+                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-400/[0.08] text-zinc-300">
                         <i data-lucide="wallet" class="h-4 w-4" aria-hidden="true"></i>
                     </span>
                     <div>
@@ -648,9 +648,9 @@
             </div>
 
             <section class="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.03]">
-                <div class="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-emerald-400/[0.08] blur-3xl"></div>
+                <div class="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-zinc-400/[0.08] blur-3xl"></div>
                 <header class="relative flex min-h-[52px] items-center gap-2 border-b border-white/[0.08] p-3 sm:p-4">
-                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-400/[0.08] text-emerald-300">
+                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-400/[0.08] text-zinc-300">
                         <i data-lucide="sliders-horizontal" class="h-4 w-4" aria-hidden="true"></i>
                     </span>
                     <h3 class="text-sm font-semibold tracking-tight text-white">Данные и общие настройки</h3>
@@ -664,7 +664,7 @@
                                 <span class="relative inline-flex shrink-0 items-center">
                                     <input type="hidden" name="pay_info_id" value="0" />
                                     <input type="checkbox" name="pay_info_id" value="1" data-field="id" {% if pay_info.id==1 %}checked{% endif %} class="peer sr-only pay-info-toggle" />
-                                    <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-emerald-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
+                                    <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-zinc-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
                                     <span class="pointer-events-none absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white/60 transition-transform duration-150 peer-checked:translate-x-4 peer-checked:bg-white"></span>
                                 </span>
                             </label>
@@ -673,7 +673,7 @@
                                 <span class="relative inline-flex shrink-0 items-center">
                                     <input type="hidden" name="pay_info_username" value="0" />
                                     <input type="checkbox" name="pay_info_username" value="1" data-field="username" {% if pay_info.username==1 %}checked{% endif %} class="peer sr-only pay-info-toggle" />
-                                    <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-emerald-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
+                                    <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-zinc-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
                                     <span class="pointer-events-none absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white/60 transition-transform duration-150 peer-checked:translate-x-4 peer-checked:bg-white"></span>
                                 </span>
                             </label>
@@ -682,7 +682,7 @@
                                 <span class="relative inline-flex shrink-0 items-center">
                                     <input type="hidden" name="pay_info_first_name" value="0" />
                                     <input type="checkbox" name="pay_info_first_name" value="1" data-field="first_name" {% if pay_info.first_name==1 %}checked{% endif %} class="peer sr-only pay-info-toggle" />
-                                    <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-emerald-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
+                                    <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-zinc-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
                                     <span class="pointer-events-none absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white/60 transition-transform duration-150 peer-checked:translate-x-4 peer-checked:bg-white"></span>
                                 </span>
                             </label>
@@ -691,7 +691,7 @@
                                 <span class="relative inline-flex shrink-0 items-center">
                                     <input type="hidden" name="pay_info_host_name" value="0" />
                                     <input type="checkbox" name="pay_info_host_name" value="1" data-field="host_name" {% if pay_info.host_name==1 %}checked{% endif %} class="peer sr-only pay-info-toggle" />
-                                    <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-emerald-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
+                                    <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-zinc-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
                                     <span class="pointer-events-none absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white/60 transition-transform duration-150 peer-checked:translate-x-4 peer-checked:bg-white"></span>
                                 </span>
                             </label>
@@ -701,7 +701,7 @@
                     <div class="border-t border-white/[0.06] pt-4">
                         <div class="flex items-center justify-between gap-3 rounded-xl border border-white/[0.06] bg-black/20 px-3 py-2.5">
                             <div class="flex min-w-0 items-center gap-2.5">
-                                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-400/[0.08] text-emerald-300">
+                                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-400/[0.08] text-zinc-300">
                                     <i data-lucide="mail-x" class="h-4 w-4" aria-hidden="true"></i>
                                 </span>
                                 <div class="min-w-0">
@@ -712,7 +712,7 @@
                             <label class="relative inline-flex shrink-0 cursor-pointer items-center">
                                 <input type="hidden" name="skip_email" value="0" />
                                 <input type="checkbox" name="skip_email" value="1" id="skip_email" {% if settings.skip_email=='1' %}checked{% endif %} class="peer sr-only" />
-                                <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-emerald-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
+                                <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-zinc-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
                                 <span class="pointer-events-none absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white/60 transition-transform duration-150 peer-checked:translate-x-4 peer-checked:bg-white"></span>
                             </label>
                         </div>
@@ -722,6 +722,7 @@
                         <p class="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/50">Названия кнопок способов оплаты</p>
                         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5">
                             {% for pm in [
+                            {'m': 'rollypay', 'l': 'RollyPay', 'p': '💳 RollyPay'},
                             {'m': 'balance', 'l': 'Баланс', 'p': '💼 Оплатить с баланса'},
                             {'m': 'yookassa', 'l': 'YooKassa', 'p': '🏦 СБП / Банковская карта'},
                             {'m': 'platega_payform', 'l': 'Platega Pay-form', 'p': '💳 Platega'},
@@ -748,11 +749,12 @@
             </section>
 
             <div class="grid grid-cols-1 items-stretch gap-3 xl:grid-cols-2">
+                {% include 'partials/rollypay_settings.html' %}
                 <section class="relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.03]">
-                    <div class="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-emerald-400/[0.08] blur-3xl"></div>
+                    <div class="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-zinc-400/[0.08] blur-3xl"></div>
                     <header class="relative flex min-h-[52px] items-center justify-between gap-3 border-b border-white/[0.08] p-3 sm:p-4">
                         <div class="flex min-w-0 items-center gap-2">
-                            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-400/[0.08] text-emerald-300">
+                            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-400/[0.08] text-zinc-300">
                                 <i data-lucide="landmark" class="h-4 w-4" aria-hidden="true"></i>
                             </span>
                             <h3 class="text-sm font-semibold tracking-tight text-white">YooKassa</h3>
@@ -762,7 +764,7 @@
                                 <label class="relative inline-flex cursor-pointer items-center">
                                     <input type="hidden" name="yookassa_enabled" value="false" />
                                     <input type="checkbox" name="yookassa_enabled" value="true" id="yookassa_enabled" {% if settings.yookassa_enabled=='true' %}checked{% endif %} class="peer sr-only" />
-                                    <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-emerald-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
+                                    <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-zinc-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
                                     <span class="pointer-events-none absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white/60 transition-transform duration-150 peer-checked:translate-x-4 peer-checked:bg-white"></span>
                                 </label>
                                 <span class="text-[11px] font-medium uppercase tracking-wider text-white/50">ВКЛ</span>
@@ -771,7 +773,7 @@
                                 <label class="relative inline-flex cursor-pointer items-center">
                                     <input type="hidden" name="sbp_enabled" value="false" />
                                     <input type="checkbox" name="sbp_enabled" value="true" id="sbp_enabled" {% if settings.sbp_enabled=='true' %}checked{% endif %} class="peer sr-only" />
-                                    <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-emerald-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
+                                    <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-zinc-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
                                     <span class="pointer-events-none absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white/60 transition-transform duration-150 peer-checked:translate-x-4 peer-checked:bg-white"></span>
                                 </label>
                                 <span class="text-[11px] font-medium uppercase tracking-wider text-white/50">СБП</span>
@@ -818,7 +820,7 @@
                         <div class="border-t border-white/[0.06] pt-4">
                             <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
                                 <div class="flex min-w-0 items-center gap-2.5">
-                                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-400/[0.08] text-emerald-300">
+                                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-400/[0.08] text-zinc-300">
                                         <i data-lucide="globe" class="h-4 w-4" aria-hidden="true"></i>
                                     </span>
                                     <div class="min-w-0">
@@ -845,7 +847,7 @@
                                 <textarea id="yk-proxy-input" rows="2" placeholder="login:password@1.2.3.4:1080&#10;1.2.3.4:1080&#10;socks5://login:password@1.2.3.4:1080"
                                     class="w-full resize-y rounded-xl border border-white/[0.08] bg-black/30 px-3 py-2 font-mono text-[11px] leading-relaxed text-white placeholder:text-white/30 outline-none transition duration-150 hover:border-white/20 focus:border-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"></textarea>
                                 <button type="button" id="yk-proxy-add-btn"
-                                    class="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl border border-emerald-400/20 bg-emerald-400/10 px-3 py-2 text-[11px] font-medium text-emerald-300 transition duration-150 hover:border-emerald-400/30 hover:bg-emerald-400/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/60 sm:w-28 sm:self-end">
+                                    class="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl border border-zinc-400/20 bg-zinc-400/10 px-3 py-2 text-[11px] font-medium text-zinc-300 transition duration-150 hover:border-zinc-400/30 hover:bg-zinc-400/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-300/60 sm:w-28 sm:self-end">
                                     <i data-lucide="plus" class="h-3.5 w-3.5" aria-hidden="true"></i>
                                     Добавить
                                 </button>
@@ -859,16 +861,16 @@
 
                         <div class="mt-auto rounded-xl border border-white/[0.06] bg-black/20 px-3 py-2">
                             <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/40">Webhook URL</p>
-                            <p class="mt-0.5 truncate font-mono text-[11px] text-emerald-300/80 webhook-display" data-endpoint="/yookassa-webhook"></p>
+                            <p class="mt-0.5 truncate font-mono text-[11px] text-zinc-300/80 webhook-display" data-endpoint="/yookassa-webhook"></p>
                         </div>
                     </div>
                 </section>
 
                 <section class="relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.03]">
-                    <div class="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-emerald-400/[0.08] blur-3xl"></div>
+                    <div class="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-zinc-400/[0.08] blur-3xl"></div>
                     <header class="relative flex min-h-[52px] items-center justify-between gap-3 border-b border-white/[0.08] p-3 sm:p-4">
                         <div class="flex min-w-0 items-center gap-2">
-                            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-400/[0.08] text-emerald-300">
+                            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-400/[0.08] text-zinc-300">
                                 <i data-lucide="coins" class="h-4 w-4" aria-hidden="true"></i>
                             </span>
                             <h3 class="text-sm font-semibold tracking-tight text-white">Heleket</h3>
@@ -877,7 +879,7 @@
                             <label class="relative inline-flex cursor-pointer items-center">
                                 <input type="hidden" name="heleket_enabled" value="false" />
                                 <input type="checkbox" name="heleket_enabled" value="true" id="heleket_enabled" {% if settings.heleket_enabled=='true' %}checked{% endif %} class="peer sr-only" />
-                                <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-emerald-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
+                                <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-zinc-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
                                 <span class="pointer-events-none absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white/60 transition-transform duration-150 peer-checked:translate-x-4 peer-checked:bg-white"></span>
                             </label>
                             <span class="text-[11px] font-medium uppercase tracking-wider text-white/50">ВКЛ</span>
@@ -912,16 +914,16 @@
                         </div>
                         <div class="mt-auto rounded-xl border border-white/[0.06] bg-black/20 px-3 py-2">
                             <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/40">Webhook URL</p>
-                            <p class="mt-0.5 truncate font-mono text-[11px] text-emerald-300/80 webhook-display" data-endpoint="/heleket-webhook"></p>
+                            <p class="mt-0.5 truncate font-mono text-[11px] text-zinc-300/80 webhook-display" data-endpoint="/heleket-webhook"></p>
                         </div>
                     </div>
                 </section>
 
                 <section class="relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.03]">
-                    <div class="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-emerald-400/[0.08] blur-3xl"></div>
+                    <div class="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-zinc-400/[0.08] blur-3xl"></div>
                     <header class="relative flex min-h-[52px] flex-col gap-2 border-b border-white/[0.08] p-3 sm:flex-row sm:items-center sm:justify-between sm:p-4">
                         <div class="flex min-w-0 items-center gap-2">
-                            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-400/[0.08] text-emerald-300">
+                            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-400/[0.08] text-zinc-300">
                                 <i data-lucide="credit-card" class="h-4 w-4" aria-hidden="true"></i>
                             </span>
                             <h3 class="text-sm font-semibold tracking-tight text-white">Platega</h3>
@@ -931,7 +933,7 @@
                                 <label class="relative inline-flex cursor-pointer items-center">
                                     <input type="hidden" name="platega_payform_enabled" value="false" />
                                     <input type="checkbox" name="platega_payform_enabled" value="true" id="platega_payform_enabled" {% if settings.platega_payform_enabled=='true' %}checked{% endif %} class="peer sr-only" />
-                                    <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-emerald-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
+                                    <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-zinc-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
                                     <span class="pointer-events-none absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white/60 transition-transform duration-150 peer-checked:translate-x-4 peer-checked:bg-white"></span>
                                 </label>
                                 <span class="text-[11px] font-medium uppercase tracking-wider text-white/50">Pay-form</span>
@@ -940,7 +942,7 @@
                                 <label class="relative inline-flex cursor-pointer items-center">
                                     <input type="hidden" name="platega_enabled" value="false" />
                                     <input type="checkbox" name="platega_enabled" value="true" id="platega_enabled" {% if settings.platega_enabled=='true' %}checked{% endif %} class="peer sr-only" />
-                                    <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-emerald-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
+                                    <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-zinc-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
                                     <span class="pointer-events-none absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white/60 transition-transform duration-150 peer-checked:translate-x-4 peer-checked:bg-white"></span>
                                 </label>
                                 <span class="text-[11px] font-medium uppercase tracking-wider text-white/50">СБП</span>
@@ -949,7 +951,7 @@
                                 <label class="relative inline-flex cursor-pointer items-center">
                                     <input type="hidden" name="platega_crypto_enabled" value="false" />
                                     <input type="checkbox" name="platega_crypto_enabled" value="true" id="platega_crypto_enabled" {% if settings.platega_crypto_enabled=='true' %}checked{% endif %} class="peer sr-only" />
-                                    <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-emerald-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
+                                    <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-zinc-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
                                     <span class="pointer-events-none absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white/60 transition-transform duration-150 peer-checked:translate-x-4 peer-checked:bg-white"></span>
                                 </label>
                                 <span class="text-[11px] font-medium uppercase tracking-wider text-white/50">Крипта</span>
@@ -977,16 +979,16 @@
                         </div>
                         <div class="mt-auto rounded-xl border border-white/[0.06] bg-black/20 px-3 py-2">
                             <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/40">Webhook URL</p>
-                            <p class="mt-0.5 truncate font-mono text-[11px] text-emerald-300/80 webhook-display" data-endpoint="/platega-webhook"></p>
+                            <p class="mt-0.5 truncate font-mono text-[11px] text-zinc-300/80 webhook-display" data-endpoint="/platega-webhook"></p>
                         </div>
                     </div>
                 </section>
 
                 <section class="relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.03]">
-                    <div class="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-emerald-400/[0.08] blur-3xl"></div>
+                    <div class="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-zinc-400/[0.08] blur-3xl"></div>
                     <header class="relative flex min-h-[52px] items-center justify-between gap-3 border-b border-white/[0.08] p-3 sm:p-4">
                         <div class="flex min-w-0 items-center gap-2">
-                            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-400/[0.08] text-emerald-300">
+                            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-400/[0.08] text-zinc-300">
                                 <i data-lucide="wallet" class="h-4 w-4" aria-hidden="true"></i>
                             </span>
                             <h3 class="text-sm font-semibold tracking-tight text-white">TonConnect</h3>
@@ -995,7 +997,7 @@
                             <label class="relative inline-flex cursor-pointer items-center">
                                 <input type="hidden" name="tonconnect_enabled" value="false" />
                                 <input type="checkbox" name="tonconnect_enabled" value="true" id="tonconnect_enabled" {% if settings.tonconnect_enabled=='true' %}checked{% endif %} class="peer sr-only" />
-                                <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-emerald-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
+                                <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-zinc-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
                                 <span class="pointer-events-none absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white/60 transition-transform duration-150 peer-checked:translate-x-4 peer-checked:bg-white"></span>
                             </label>
                             <span class="text-[11px] font-medium uppercase tracking-wider text-white/50">ВКЛ</span>
@@ -1022,16 +1024,16 @@
                         </div>
                         <div class="mt-auto rounded-xl border border-white/[0.06] bg-black/20 px-3 py-2">
                             <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/40">Webhook URL</p>
-                            <p class="mt-0.5 truncate font-mono text-[11px] text-emerald-300/80 webhook-display" data-endpoint="/ton-webhook"></p>
+                            <p class="mt-0.5 truncate font-mono text-[11px] text-zinc-300/80 webhook-display" data-endpoint="/ton-webhook"></p>
                         </div>
                     </div>
                 </section>
 
                 <section class="relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.03]">
-                    <div class="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-emerald-400/[0.08] blur-3xl"></div>
+                    <div class="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-zinc-400/[0.08] blur-3xl"></div>
                     <header class="relative flex min-h-[52px] items-center justify-between gap-3 border-b border-white/[0.08] p-3 sm:p-4">
                         <div class="flex min-w-0 items-center gap-2">
-                            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-400/[0.08] text-emerald-300">
+                            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-400/[0.08] text-zinc-300">
                                 <i data-lucide="star" class="h-4 w-4" aria-hidden="true"></i>
                             </span>
                             <h3 class="text-sm font-semibold tracking-tight text-white">Telegram Stars</h3>
@@ -1040,7 +1042,7 @@
                             <label class="relative inline-flex cursor-pointer items-center">
                                 <input type="hidden" name="stars_enabled" value="false" />
                                 <input type="checkbox" name="stars_enabled" value="true" id="stars_enabled" {% if settings.stars_enabled=='true' %}checked{% endif %} class="peer sr-only" />
-                                <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-emerald-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
+                                <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-zinc-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
                                 <span class="pointer-events-none absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white/60 transition-transform duration-150 peer-checked:translate-x-4 peer-checked:bg-white"></span>
                             </label>
                             <span class="text-[11px] font-medium uppercase tracking-wider text-white/50">ВКЛ</span>
@@ -1060,10 +1062,10 @@
                 </section>
 
                 <section class="relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.03]">
-                    <div class="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-emerald-400/[0.08] blur-3xl"></div>
+                    <div class="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-zinc-400/[0.08] blur-3xl"></div>
                     <header class="relative flex min-h-[52px] items-center justify-between gap-3 border-b border-white/[0.08] p-3 sm:p-4">
                         <div class="flex min-w-0 items-center gap-2">
-                            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-400/[0.08] text-emerald-300">
+                            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-400/[0.08] text-zinc-300">
                                 <i data-lucide="bitcoin" class="h-4 w-4" aria-hidden="true"></i>
                             </span>
                             <h3 class="text-sm font-semibold tracking-tight text-white">CryptoBot</h3>
@@ -1072,7 +1074,7 @@
                             <label class="relative inline-flex cursor-pointer items-center">
                                 <input type="hidden" name="cryptobot_enabled" value="false" />
                                 <input type="checkbox" name="cryptobot_enabled" value="true" id="cryptobot_enabled" {% if settings.cryptobot_enabled=='true' %}checked{% endif %} class="peer sr-only" />
-                                <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-emerald-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
+                                <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-zinc-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
                                 <span class="pointer-events-none absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white/60 transition-transform duration-150 peer-checked:translate-x-4 peer-checked:bg-white"></span>
                             </label>
                             <span class="text-[11px] font-medium uppercase tracking-wider text-white/50">ВКЛ</span>
@@ -1089,17 +1091,17 @@
                         </div>
                         <div class="mt-auto rounded-xl border border-white/[0.06] bg-black/20 px-3 py-2">
                             <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/40">Webhook URL</p>
-                            <p class="mt-0.5 truncate font-mono text-[11px] text-emerald-300/80 webhook-display" data-endpoint="/cryptobot-webhook"></p>
+                            <p class="mt-0.5 truncate font-mono text-[11px] text-zinc-300/80 webhook-display" data-endpoint="/cryptobot-webhook"></p>
                         </div>
                     </div>
                 </section>
             </div>
 
             <section class="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.03]">
-                <div class="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-emerald-400/[0.08] blur-3xl"></div>
+                <div class="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-zinc-400/[0.08] blur-3xl"></div>
                 <header class="relative flex min-h-[52px] items-center justify-between gap-3 border-b border-white/[0.08] p-3 sm:p-4">
                     <div class="flex min-w-0 items-center gap-2">
-                        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-400/[0.08] text-emerald-300">
+                        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-400/[0.08] text-zinc-300">
                             <i data-lucide="wallet" class="h-4 w-4" aria-hidden="true"></i>
                         </span>
                         <h3 class="text-sm font-semibold tracking-tight text-white">YooMoney (кошелёк)</h3>
@@ -1108,7 +1110,7 @@
                         <label class="relative inline-flex cursor-pointer items-center">
                             <input type="hidden" name="yoomoney_enabled" value="false" />
                             <input type="checkbox" name="yoomoney_enabled" value="true" id="yoomoney_enabled" {% if settings.yoomoney_enabled=='true' %}checked{% endif %} class="peer sr-only" />
-                            <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-emerald-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
+                            <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-zinc-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
                             <span class="pointer-events-none absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white/60 transition-transform duration-150 peer-checked:translate-x-4 peer-checked:bg-white"></span>
                         </label>
                         <span class="text-[11px] font-medium uppercase tracking-wider text-white/50">ВКЛ</span>
@@ -1168,7 +1170,7 @@
 
                     <div class="flex flex-wrap items-center gap-2 border-t border-white/[0.06] pt-4">
                         <a href="{{ url_for('yoomoney_connect_route') }}"
-                            class="inline-flex items-center gap-2 rounded-xl border border-emerald-400/20 bg-emerald-400/10 px-3 py-2 text-xs font-medium text-emerald-300 transition duration-150 hover:border-emerald-400/30 hover:bg-emerald-400/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/60">
+                            class="inline-flex items-center gap-2 rounded-xl border border-zinc-400/20 bg-zinc-400/10 px-3 py-2 text-xs font-medium text-zinc-300 transition duration-150 hover:border-zinc-400/30 hover:bg-zinc-400/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-300/60">
                             <i data-lucide="link" class="h-4 w-4" aria-hidden="true"></i>
                             Подключить OAuth
                         </a>
@@ -1182,11 +1184,11 @@
                     <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
                         <div class="rounded-xl border border-white/[0.06] bg-black/20 px-3 py-2">
                             <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/40">Webhook URL</p>
-                            <p class="mt-0.5 truncate font-mono text-[11px] text-emerald-300/80">{{ base_url }}/yoomoney-webhook</p>
+                            <p class="mt-0.5 truncate font-mono text-[11px] text-zinc-300/80">{{ base_url }}/yoomoney-webhook</p>
                         </div>
                         <div class="rounded-xl border border-white/[0.06] bg-black/20 px-3 py-2">
                             <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/40">Callback URI</p>
-                            <p class="mt-0.5 truncate font-mono text-[11px] text-emerald-300/80">{{ base_url }}/yoomoney/callback</p>
+                            <p class="mt-0.5 truncate font-mono text-[11px] text-zinc-300/80">{{ base_url }}/yoomoney/callback</p>
                         </div>
                     </div>
                 </div>
@@ -1204,10 +1206,10 @@
     <section id="tab-referrals" class="tab-content hidden">
         <div class="space-y-4">
             <div class="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.03] p-3 sm:p-4">
-                <div class="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-emerald-400/[0.08] blur-3xl"></div>
+                <div class="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-zinc-400/[0.08] blur-3xl"></div>
                 <div class="relative flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <div class="flex items-center gap-2">
-                        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-400/[0.08] text-emerald-300">
+                        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-400/[0.08] text-zinc-300">
                             <i data-lucide="user-plus" class="h-4 w-4" aria-hidden="true"></i>
                         </span>
                         <div>
@@ -1220,7 +1222,7 @@
                         <label class="relative inline-flex shrink-0 cursor-pointer items-center">
                             <input type="hidden" name="enable_referrals" value="false" />
                             <input type="checkbox" name="enable_referrals" value="true" id="enable_referrals" {% if settings.enable_referrals=='true' %}checked{% endif %} class="peer sr-only" />
-                            <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-emerald-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
+                            <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-zinc-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
                             <span class="pointer-events-none absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white/60 transition-transform duration-150 peer-checked:translate-x-4 peer-checked:bg-white"></span>
                         </label>
                     </div>
@@ -1229,9 +1231,9 @@
 
             <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
                 <section class="relative min-w-0 rounded-2xl border border-white/[0.08] bg-white/[0.03]">
-                    <div class="pointer-events-none absolute right-0 top-0 h-36 w-36 rounded-full bg-emerald-400/[0.08] blur-3xl"></div>
+                    <div class="pointer-events-none absolute right-0 top-0 h-36 w-36 rounded-full bg-zinc-400/[0.08] blur-3xl"></div>
                     <header class="relative flex min-h-[52px] items-center gap-2 border-b border-white/[0.08] p-3 sm:p-4">
-                        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-400/[0.08] text-emerald-300">
+                        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-400/[0.08] text-zinc-300">
                             <i data-lucide="coins" class="h-4 w-4" aria-hidden="true"></i>
                         </span>
                         <h3 class="text-sm font-semibold tracking-tight text-white">Логика вознаграждения</h3>
@@ -1265,9 +1267,9 @@
                 </section>
 
                 <section class="relative min-w-0 overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.03]">
-                    <div class="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-emerald-400/[0.08] blur-3xl"></div>
+                    <div class="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-zinc-400/[0.08] blur-3xl"></div>
                     <header class="relative flex min-h-[52px] items-center gap-2 border-b border-white/[0.08] p-3 sm:p-4">
-                        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-400/[0.08] text-emerald-300">
+                        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-400/[0.08] text-zinc-300">
                             <i data-lucide="trending-up" class="h-4 w-4" aria-hidden="true"></i>
                         </span>
                         <h3 class="text-sm font-semibold tracking-tight text-white">Параметры и бонусы</h3>
@@ -1362,7 +1364,7 @@
                     {
                     'title': 'Процесс покупки',
                     'icon': 'shopping-cart',
-                    'color': 'green-400',
+                    'color': 'zinc-400',
                     'media': [
                     {'id': 'buy_server', 'label': 'Локации', 'tag': 'ВЫБОР ЛОКАЦИИ', 'desc': 'Шаг 1: Когда пользователь нажал "Купить ключ" и выбирает страну/сервер'},
                     {'id': 'buy_plan', 'label': 'Тарифы', 'tag': 'ВЫБОР ТАРИФА', 'desc': 'Шаг 2: Когда пользователь выбрал сервер и выбирает длительность (1 мес, 3 мес...)'},
@@ -1438,7 +1440,7 @@
                                     </div>
                                     <div class="mt-auto grid grid-cols-2 gap-2">
                                         <button type="button" data-section="{{ item.id }}"
-                                            class="btn-upload-menu-image inline-flex items-center justify-center gap-1.5 rounded-xl border border-emerald-400/20 bg-emerald-400/10 px-2 py-2 text-[11px] font-medium text-emerald-300 transition duration-150 hover:bg-emerald-400/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/60">
+                                            class="btn-upload-menu-image inline-flex items-center justify-center gap-1.5 rounded-xl border border-zinc-400/20 bg-zinc-400/10 px-2 py-2 text-[11px] font-medium text-zinc-300 transition duration-150 hover:bg-zinc-400/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-300/60">
                                             <i data-lucide="upload" class="h-3.5 w-3.5" aria-hidden="true"></i>
                                             Загрузить
                                         </button>
@@ -1472,7 +1474,7 @@
                         <label class="relative inline-flex cursor-pointer items-center">
                             <input type="hidden" name="force_subscription" value="false" />
                             <input type="checkbox" name="force_subscription" value="true" id="force_subscription" {% if settings.force_subscription=='true' %}checked{% endif %} class="peer sr-only" />
-                            <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-emerald-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
+                            <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-zinc-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
                             <span class="pointer-events-none absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white/60 transition-transform duration-150 peer-checked:translate-x-4 peer-checked:bg-white"></span>
                         </label>
                     </div>
@@ -1528,7 +1530,7 @@
                                 {% for val, lbl, cls in [('', '—', 'swatch-default'), ('danger', '🔴', 'swatch-danger'), ('success', '🟢', 'swatch-success'), ('primary', '🔵', 'swatch-primary')] %}
                                 <label class="cursor-pointer">
                                     <input type="radio" name="{{ f.b }}_button_style" value="{{ val }}" class="peer sr-only" {% if cur_style == val %}checked{% endif %} />
-                                    <span class="inline-flex h-6 w-6 items-center justify-center rounded-md border border-white/10 text-[10px] font-bold transition duration-150 hover:border-white/30 peer-checked:border-emerald-400/60 peer-checked:ring-2 peer-checked:ring-emerald-400/30 {{ cls }}">{{ lbl }}</span>
+                                    <span class="inline-flex h-6 w-6 items-center justify-center rounded-md border border-white/10 text-[10px] font-bold transition duration-150 hover:border-white/30 peer-checked:border-zinc-400/60 peer-checked:ring-2 peer-checked:ring-zinc-400/30 {{ cls }}">{{ lbl }}</span>
                                 </label>
                                 {% endfor %}
                             </div>
@@ -1545,7 +1547,7 @@
 </form>
 
 <div id="image-preview-modal" class="modal-overlay fixed inset-0 z-[1000] items-center justify-center bg-black/70 p-3 backdrop-blur-md sm:p-5">
-    <div class="modal-content w-full max-w-2xl overflow-hidden rounded-2xl border border-white/10 bg-[#0b0f0e] p-0 shadow-2xl">
+    <div class="modal-content w-full max-w-2xl overflow-hidden rounded-2xl border border-white/10 bg-[#19191c] p-0 shadow-2xl">
         <header class="flex items-center justify-between gap-3 border-b border-white/[0.08] px-5 py-4">
             <div class="flex min-w-0 items-center gap-2">
                 <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-violet-400/[0.08] text-violet-300">
@@ -1700,7 +1702,7 @@
             btn.onclick = function () {
                 navigator.clipboard.writeText(this.dataset.copyText).then(() => {
                     const original = this.innerHTML;
-                    this.innerHTML = '<i data-lucide="check" class="h-4 w-4 text-emerald-300" aria-hidden="true"></i>';
+                    this.innerHTML = '<i data-lucide="check" class="h-4 w-4 text-zinc-300" aria-hidden="true"></i>';
                     window.refreshUiIcons?.(this);
                     setTimeout(() => { this.innerHTML = original; window.refreshUiIcons?.(this); }, 2000);
                 });
@@ -1786,7 +1788,7 @@
             if (data && data.items && data.items.length > 0) {
                 const last = data.items[0];
                 const ping = `<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[12px] text-white/50">timer</span>${last.ping_ms ?? '—'} <span class="text-[8px] text-white/30">ms</span></span>`;
-                const down = `<span class="flex items-center gap-1 text-[#13ec80]"><span class="material-symbols-outlined text-[12px]">download</span>${last.download_mbps ?? '—'} <span class="text-[8px] text-white/30">Mbps</span></span>`;
+                const down = `<span class="flex items-center gap-1 text-[#e5e7eb]"><span class="material-symbols-outlined text-[12px]">download</span>${last.download_mbps ?? '—'} <span class="text-[8px] text-white/30">Mbps</span></span>`;
                 const up = `<span class="flex items-center gap-1 text-[#00bfff]"><span class="material-symbols-outlined text-[12px]">upload</span>${last.upload_mbps ?? '—'} <span class="text-[8px] text-white/30">Mbps</span></span>`;
 
                 dataContainer.innerHTML = `${down}${up}${ping}`;
@@ -1919,7 +1921,7 @@
             row.innerHTML = `
                 <label class="relative inline-flex shrink-0 cursor-pointer items-center">
                     <input type="checkbox" class="peer sr-only" ${item.enabled ? 'checked' : ''} onchange="toggleYookassaProxy(${index})" aria-label="Включить или выключить прокси" />
-                    <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-emerald-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
+                    <span class="h-5 w-9 rounded-full bg-white/10 transition-colors duration-150 peer-checked:bg-zinc-400 peer-focus-visible:ring-2 peer-focus-visible:ring-white/40"></span>
                     <span class="pointer-events-none absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white/60 transition-transform duration-150 peer-checked:translate-x-4 peer-checked:bg-white"></span>
                 </label>
                 <span class="min-w-0 flex-1 truncate font-mono text-[11px] ${item.enabled ? 'text-white/80' : 'text-white/40'}" title="${ykEscapeHtml(item.raw)}">${ykEscapeHtml(item.raw)}</span>
@@ -1974,7 +1976,7 @@
         const result = res.result;
         if (status) {
             status.textContent = String(result.message || '').slice(0, 48);
-            status.className = 'shrink-0 text-[10px] font-medium ' + (result.ok ? 'text-emerald-300' : 'text-red-300');
+            status.className = 'shrink-0 text-[10px] font-medium ' + (result.ok ? 'text-zinc-300' : 'text-red-300');
         }
         if (!result.ok) showToast('danger', String(result.message || 'Прокси недоступен').slice(0, 120));
     }

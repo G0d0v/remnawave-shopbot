@@ -634,6 +634,9 @@ def initialize_db():
                 "yoomoney_redirect_uri": None,
                 "stars_per_rub": "1",
                 
+                "rollypay_enabled": "false",
+                "rollypay_test_mode": "false",
+                "rollypay_payment_method": "",
                 "platega_enabled": "false",
                 "platega_crypto_enabled": "false",
                 "platega_merchant_id": None,
@@ -1166,6 +1169,10 @@ def run_migration():
             _ensure_gift_tokens_table(cursor)
             _ensure_promo_tables(cursor)
             _ensure_webapp_settings_table(cursor)
+            from shop_bot.design.store import migrate as migrate_visual_design
+            migrate_visual_design(cursor)
+            from shop_bot.modules.rollypay import migrate as migrate_rollypay
+            migrate_rollypay(cursor)
             try:
                 cursor.execute("ALTER TABLE seller_users RENAME COLUMN sellr_ref TO seller_ref")
                 logging.info("Переименована колонка sellr_ref в seller_ref в таблице seller_users")

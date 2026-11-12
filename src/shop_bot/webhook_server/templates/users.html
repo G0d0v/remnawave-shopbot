@@ -83,11 +83,11 @@
 </section>
 
 <div id="balanceModal" class="modal-overlay" style="z-index: 1100;">
-    <div class="modal-content overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0b0f0e]/95 shadow-2xl shadow-black/40">
+    <div class="modal-content overflow-hidden rounded-2xl border border-white/[0.08] bg-[#19191c]/95 shadow-2xl shadow-black/40">
         <div class="border-b border-white/[0.08] bg-white/[0.03]">
             <div class="flex items-start justify-between gap-3 p-3 sm:p-4">
                 <div class="flex items-start gap-3 min-w-0">
-                    <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-400/[0.08] text-emerald-300">
+                    <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-400/[0.08] text-zinc-300">
                         <i data-lucide="wallet" class="h-4 w-4" aria-hidden="true"></i>
                     </div>
                     <div class="min-w-0">
@@ -118,9 +118,9 @@
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
                 <input type="hidden" name="notify_user" value="0" />
                 <div class="relative flex-1">
-                    <input class="w-full rounded-xl border border-white/[0.08] bg-black/30 px-3 py-2 text-sm font-medium text-white placeholder:text-white/30 transition-all focus:outline-none focus:ring-1 focus:ring-emerald-300/30" type="text" inputmode="decimal" name="delta" placeholder="± Сумма (₽)" required />
+                    <input class="w-full rounded-xl border border-white/[0.08] bg-black/30 px-3 py-2 text-sm font-medium text-white placeholder:text-white/30 transition-all focus:outline-none focus:ring-1 focus:ring-zinc-300/30" type="text" inputmode="decimal" name="delta" placeholder="± Сумма (₽)" required />
                 </div>
-                <button class="flex items-center gap-2 rounded-xl border border-emerald-400/20 bg-emerald-400/10 px-4 py-2 text-xs font-semibold text-emerald-300 transition-all hover:bg-emerald-400/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/60" type="submit">
+                <button class="flex items-center gap-2 rounded-xl border border-zinc-400/20 bg-zinc-400/10 px-4 py-2 text-xs font-semibold text-zinc-300 transition-all hover:bg-zinc-400/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-300/60" type="submit">
                     <i data-lucide="save" class="h-4 w-4" aria-hidden="true"></i>
                     Применить
                 </button>
@@ -134,7 +134,7 @@
             </div>
             <div class="mt-4 border-t border-white/[0.08] pt-3">
                 <label class="flex cursor-pointer items-center gap-2 text-xs text-white/60">
-                    <input type="checkbox" id="balance-notify-user" name="notify_user" value="1" form="bm-form" class="h-4 w-4 rounded border-white/20 bg-white/5 text-emerald-400 focus:ring-emerald-400/50" />
+                    <input type="checkbox" id="balance-notify-user" name="notify_user" value="1" form="bm-form" class="h-4 w-4 rounded border-white/20 bg-white/5 text-zinc-400 focus:ring-zinc-400/50" />
                     <span>Уведомить пользователя?</span>
                 </label>
             </div>
@@ -143,7 +143,7 @@
 </div>
 
 <div id="messageModal" class="modal-overlay" style="z-index: 1100;">
-    <div class="modal-content mm-message-modal overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0b0f0e]/95 shadow-2xl shadow-black/40">
+    <div class="modal-content mm-message-modal overflow-hidden rounded-2xl border border-white/[0.08] bg-[#19191c]/95 shadow-2xl shadow-black/40">
         <div class="border-b border-white/[0.08] bg-white/[0.03]">
             <div class="flex items-start justify-between gap-3 p-3 sm:p-4">
                 <div class="flex items-start gap-3 min-w-0">
@@ -168,7 +168,7 @@
                 <div class="mb-2 flex items-center justify-between gap-2">
                     <label for="mm-message-input" class="block text-[11px] font-medium uppercase tracking-wider text-white/60">Редактор сообщения</label>
                     <label class="flex cursor-pointer items-center gap-2 text-[11px] font-medium text-white/60" title="Переключить между визуальным редактором и текстом с тегами">
-                        <input type="checkbox" id="mm-preview-toggle" checked class="h-3.5 w-3.5 rounded border-white/20 bg-white/10 text-emerald-400 focus:ring-emerald-300/40" />
+                        <input type="checkbox" id="mm-preview-toggle" checked class="h-3.5 w-3.5 rounded border-white/20 bg-white/10 text-zinc-400 focus:ring-zinc-300/40" />
                         <span>Предпросмотр</span>
                     </label>
                 </div>
@@ -268,7 +268,7 @@
 </div>
 
 <div id="tariffModal" class="modal-overlay" style="z-index: 1150;">
-    <div class="modal-content tariff-change-modal overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0b0f0e]/95 shadow-2xl shadow-black/50">
+    <div class="modal-content tariff-change-modal overflow-hidden rounded-2xl border border-white/[0.08] bg-[#19191c]/95 shadow-2xl shadow-black/50">
         <div class="flex items-start justify-between gap-3 border-b border-white/[0.08] bg-white/[0.03] p-4">
             <div class="flex min-w-0 items-start gap-3">
                 <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-sky-400/20 bg-sky-400/[0.08] text-sky-300">
@@ -308,7 +308,7 @@
                         </div>
                         <div class="rounded-lg border border-white/[0.06] bg-black/20 p-2.5">
                             <div class="text-[9px] uppercase tracking-wider text-white/35">Остаток стоимости</div>
-                            <div id="tariff-current-value" class="mt-1 text-xs font-semibold text-emerald-300"></div>
+                            <div id="tariff-current-value" class="mt-1 text-xs font-semibold text-zinc-300"></div>
                         </div>
                     </div>
                 </section>
@@ -352,8 +352,8 @@
                         <div id="tariff-formula" class="border-t border-white/[0.06] pt-2 text-white/45"></div>
                     </div>
                 </section>
-                <div class="flex items-start gap-2 rounded-xl border border-emerald-400/15 bg-emerald-400/[0.045] p-3">
-                    <span class="material-symbols-outlined mt-0.5 text-base text-emerald-300">link</span>
+                <div class="flex items-start gap-2 rounded-xl border border-zinc-400/15 bg-zinc-400/[0.045] p-3">
+                    <span class="material-symbols-outlined mt-0.5 text-base text-zinc-300">link</span>
                     <p class="text-[11px] leading-relaxed text-white/55">Ссылка подписки не изменится. В Remnawave будут обновлены срок, сквад, трафик, стратегия сброса и лимит устройств.</p>
                 </div>
             </div>
@@ -361,7 +361,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] bg-black/20 px-4 py-3">
             <label class="flex cursor-pointer select-none items-center gap-2 text-[11px] font-medium text-white/60 transition hover:text-white">
                 <input type="checkbox" id="tariff-notify-user" class="peer sr-only" />
-                <span class="flex h-4 w-4 items-center justify-center rounded border border-white/20 bg-black/30 text-[11px] font-bold leading-none text-transparent transition peer-checked:border-sky-300 peer-checked:bg-sky-300 peer-checked:text-[#0b0f0e]">✓</span>
+                <span class="flex h-4 w-4 items-center justify-center rounded border border-white/20 bg-black/30 text-[11px] font-bold leading-none text-transparent transition peer-checked:border-sky-300 peer-checked:bg-sky-300 peer-checked:text-[#19191c]">✓</span>
                 <span>Уведомить пользователя?</span>
             </label>
             <div class="ml-auto flex gap-2">
@@ -506,10 +506,10 @@
             </button>
         </div>
         <div class="space-y-2 p-5">
-            <div class="flex items-start gap-2.5 rounded-xl border border-emerald-400/10 bg-emerald-400/[0.045] p-3">
-                <span class="material-symbols-outlined mt-0.5 text-base text-emerald-300">check_circle</span>
+            <div class="flex items-start gap-2.5 rounded-xl border border-zinc-400/10 bg-zinc-400/[0.045] p-3">
+                <span class="material-symbols-outlined mt-0.5 text-base text-zinc-300">check_circle</span>
                 <div>
-                    <p class="text-[11px] font-semibold text-emerald-100/90">Останется без изменений</p>
+                    <p class="text-[11px] font-semibold text-zinc-100/90">Останется без изменений</p>
                     <p class="mt-1 text-[10px] leading-relaxed text-white/45">Срок действия, тариф, провайдер оплаты и лимиты трафика/HWID.</p>
                 </div>
             </div>
@@ -536,10 +536,10 @@
 </div>
 
 <div id="transactionDetailsModal" class="modal-overlay" style="z-index: 1300;">
-    <div class="modal-content transaction-details-modal overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0b0f0e] p-0 shadow-2xl">
+    <div class="modal-content transaction-details-modal overflow-hidden rounded-2xl border border-white/[0.08] bg-[#19191c] p-0 shadow-2xl">
         <div class="flex items-center justify-between border-b border-white/[0.08] bg-white/[0.03] px-4 py-3 sm:px-5">
             <div class="flex min-w-0 items-center gap-3">
-                <div id="txd-icon-wrap" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-emerald-400/15 bg-emerald-400/[0.08] text-emerald-300">
+                <div id="txd-icon-wrap" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-zinc-400/15 bg-zinc-400/[0.08] text-zinc-300">
                     <span id="txd-icon" class="material-symbols-outlined">receipt_long</span>
                 </div>
                 <div class="min-w-0">
@@ -570,8 +570,8 @@
 </div>
 
 <div id="userDetailsModal" class="modal-overlay modal-xl" style="z-index: 1050;">
-    <div class="modal-content user-details-modal overflow-hidden rounded-2xl border border-white/10 bg-[#0b0f0e]/95 shadow-2xl shadow-black/50 backdrop-blur-2xl">
-        <div class="user-details-header sticky top-0 z-30 flex items-center justify-between border-b border-white/10 bg-[#0b0f0e]/95 px-4 py-3 backdrop-blur-2xl sm:px-5">
+    <div class="modal-content user-details-modal overflow-hidden rounded-2xl border border-white/10 bg-[#19191c]/95 shadow-2xl shadow-black/50 backdrop-blur-2xl">
+        <div class="user-details-header sticky top-0 z-30 flex items-center justify-between border-b border-white/10 bg-[#19191c]/95 px-4 py-3 backdrop-blur-2xl sm:px-5">
             <div class="flex items-center gap-3">
                 <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-sky-400/20 bg-sky-400/[0.08] text-sky-300">
                     <i data-lucide="user-round" class="h-4 w-4" aria-hidden="true"></i>
@@ -614,7 +614,7 @@
                                             <i id="udm-profile-name-edit-icon" data-lucide="edit" class="h-3.5 w-3.5" aria-hidden="true"></i>
                                         </button>
                                         <button id="udm-profile-telegram-refresh" type="button"
-                                            class="w-7 h-7 shrink-0 rounded-lg bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] text-white/50 hover:text-emerald-300 transition-all flex items-center justify-center disabled:cursor-not-allowed disabled:opacity-50"
+                                            class="w-7 h-7 shrink-0 rounded-lg bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] text-white/50 hover:text-zinc-300 transition-all flex items-center justify-center disabled:cursor-not-allowed disabled:opacity-50"
                                             title="Обновить данные из Telegram" aria-label="Обновить данные из Telegram">
                                             <i id="udm-profile-telegram-refresh-icon" data-lucide="refresh-cw" class="h-3.5 w-3.5" aria-hidden="true"></i>
                                         </button>
@@ -643,7 +643,7 @@
                                     class="udm-balance-card relative overflow-hidden rounded-xl border border-white/[0.08] bg-white/[0.03] p-3 flex flex-col justify-between h-full min-h-[120px] hover:border-white/20 transition duration-150">
                                     <div class="relative z-10 flex items-center justify-between gap-2">
                                         <div class="flex items-center gap-2 min-w-0">
-                                            <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-emerald-400/[0.08] text-emerald-300">
+                                            <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-zinc-400/[0.08] text-zinc-300">
                                                 <i data-lucide="wallet" class="h-4 w-4" aria-hidden="true"></i>
                                             </div>
                                             <div>
@@ -658,7 +658,7 @@
                                                 <i data-lucide="trash-2" class="h-3.5 w-3.5" aria-hidden="true"></i>
                                             </button>
                                             <button id="udm-balance-edit"
-                                                class="w-7 h-7 shrink-0 rounded-lg bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] text-white/60 hover:text-emerald-300 transition-all flex items-center justify-center"
+                                                class="w-7 h-7 shrink-0 rounded-lg bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] text-white/60 hover:text-zinc-300 transition-all flex items-center justify-center"
                                                 type="button" title="Изменить баланс вручную">
                                                 <i id="udm-balance-edit-icon" data-lucide="pencil" class="h-3.5 w-3.5" aria-hidden="true"></i>
                                             </button>
@@ -667,7 +667,7 @@
                                     <div class="relative z-10 mt-2.5">
                                         <div class="text-2xl font-semibold text-white tracking-tight tabular-nums" id="udm-balance">0.00 ₽</div>
                                         <input id="udm-balance-input"
-                                            class="hidden w-full bg-black/30 border border-emerald-300/30 rounded-xl px-3 py-2 text-2xl font-semibold text-white tracking-tight focus:outline-none focus:ring-1 focus:ring-emerald-300/40"
+                                            class="hidden w-full bg-black/30 border border-zinc-300/30 rounded-xl px-3 py-2 text-2xl font-semibold text-white tracking-tight focus:outline-none focus:ring-1 focus:ring-zinc-300/40"
                                             type="text" inputmode="decimal" />
                                     </div>
                                 </div>
@@ -677,7 +677,7 @@
                                         <div
                                             class="udm-mini-stat border border-white/[0.08] rounded-xl p-2.5 flex-1 flex items-center gap-2.5 bg-white/[0.03] transition duration-150 hover:border-white/20">
                                             <div
-                                                class="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-400/[0.08] text-emerald-300">
+                                                class="flex h-8 w-8 items-center justify-center rounded-full bg-zinc-400/[0.08] text-zinc-300">
                                                 <i data-lucide="credit-card" class="h-4 w-4" aria-hidden="true"></i>
                                             </div>
                                             <div>
@@ -748,7 +748,7 @@
                                                     <span
                                                         class="material-symbols-outlined text-[10px] opacity-40 cursor-help hover:text-white/60 transition-colors">info</span>
                                                     <span
-                                                        class="absolute bottom-full left-1/2 z-50 mb-2 w-56 -translate-x-1/2 rounded-xl border border-white/[0.08] bg-[#091a12] p-2.5 text-[10px] normal-case tracking-normal text-white/60 shadow-xl opacity-0 transition-opacity pointer-events-none group-hover:opacity-100">
+                                                        class="absolute bottom-full left-1/2 z-50 mb-2 w-56 -translate-x-1/2 rounded-xl border border-white/[0.08] bg-[#202023] p-2.5 text-[10px] normal-case tracking-normal text-white/60 shadow-xl opacity-0 transition-opacity pointer-events-none group-hover:opacity-100">
                                                         Персональная скидка пользователя на покупку. Например, <span class="text-primary font-bold">10%</span> уменьшает стоимость тарифа на <span class="text-primary font-bold">10%</span> только для этого пользователя.
                                                     </span>
                                                 </span>
@@ -765,7 +765,7 @@
                                                     <span
                                                         class="material-symbols-outlined text-[10px] opacity-40 cursor-help hover:text-white/60 transition-colors">info</span>
                                                     <span
-                                                        class="absolute bottom-full left-1/2 z-50 mb-2 w-56 -translate-x-1/2 rounded-xl border border-white/[0.08] bg-[#091a12] p-2.5 text-[10px] normal-case tracking-normal text-white/60 shadow-xl opacity-0 transition-opacity pointer-events-none group-hover:opacity-100">
+                                                        class="absolute bottom-full left-1/2 z-50 mb-2 w-56 -translate-x-1/2 rounded-xl border border-white/[0.08] bg-[#202023] p-2.5 text-[10px] normal-case tracking-normal text-white/60 shadow-xl opacity-0 transition-opacity pointer-events-none group-hover:opacity-100">
                                                         Реферальный процент дохода. Показывает, сколько процентов получит пользователь с платежей приглашенных им людей.
                                                     </span>
                                                 </span>
@@ -782,7 +782,7 @@
                                                     <span
                                                         class="material-symbols-outlined text-[10px] opacity-40 cursor-help hover:text-white/60 transition-colors">info</span>
                                                     <span
-                                                        class="absolute bottom-full left-1/2 z-50 mb-2 w-56 -translate-x-1/2 rounded-xl border border-white/[0.08] bg-[#091a12] p-2.5 text-[10px] normal-case tracking-normal text-white/60 shadow-xl opacity-0 transition-opacity pointer-events-none group-hover:opacity-100">
+                                                        class="absolute bottom-full left-1/2 z-50 mb-2 w-56 -translate-x-1/2 rounded-xl border border-white/[0.08] bg-[#202023] p-2.5 text-[10px] normal-case tracking-normal text-white/60 shadow-xl opacity-0 transition-opacity pointer-events-none group-hover:opacity-100">
                                                         Укажите UUID из <span class="text-primary font-bold">внешних сквадов</span> с панели <span class="text-primary font-bold">Remnawave</span>.
                                                     </span>
                                                 </span>
@@ -799,7 +799,7 @@
                                                     <div class="text-[10px] font-bold uppercase tracking-wider text-white/60">Тестовые ключи партнера</div>
                                                     <span id="udm-seller-trial-info" class="group relative inline-flex items-center" tabindex="0" aria-label="Справка о тестовых ключах партнера">
                                                         <span class="material-symbols-outlined text-[11px] text-white/35 cursor-help transition-colors hover:text-primary group-focus-within:text-primary">info</span>
-                                                        <span id="udm-seller-trial-tooltip" class="pointer-events-none absolute bottom-full left-0 z-50 mb-2 w-72 rounded-xl border border-white/10 bg-[#091a12] p-3 text-[10px] font-medium normal-case leading-relaxed tracking-normal text-white/65 opacity-0 shadow-xl transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">
+                                                        <span id="udm-seller-trial-tooltip" class="pointer-events-none absolute bottom-full left-0 z-50 mb-2 w-72 rounded-xl border border-white/10 bg-[#202023] p-3 text-[10px] font-medium normal-case leading-relaxed tracking-normal text-white/65 opacity-0 shadow-xl transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">
                                                             <span class="mb-1.5 block font-bold text-white/85">Как пользоваться</span>
                                                             Партнёр сможет выпускать тестовые ключи себе или дарить их другим пользователям для теста и своих задач.
                                                             <span class="mt-1.5 block">Откройте «Конструктор кнопок» → «Меню профиля» и добавьте кнопку «🎁 Выпустить тестовый ключ».</span>
@@ -812,7 +812,7 @@
                                             </div>
                                             <label class="relative inline-flex shrink-0 items-center cursor-pointer">
                                                 <input type="checkbox" id="udm-seller-trial-active" class="sr-only peer">
-                                                <div class="w-9 h-5 bg-white/[0.08] peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/40 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-400"></div>
+                                                <div class="w-9 h-5 bg-white/[0.08] peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/40 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-zinc-400"></div>
                                             </label>
                                         </div>
                                         <div id="udm-seller-trial-fields" class="hidden space-y-2.5">
@@ -966,7 +966,7 @@
                     <button id="udm-action-add-bal"
                         class="bg-white/5 border border-white/10 rounded-xl p-2.5 flex flex-col items-center gap-1.5 hover:bg-white/10 hover:border-white/20 transition-all group min-h-[68px] justify-center">
                         <span
-                            class="material-symbols-outlined text-white/50 group-hover:text-green-400 transition-colors">add_card</span>
+                            class="material-symbols-outlined text-white/50 group-hover:text-zinc-400 transition-colors">add_card</span>
                         <span class="text-[10px] font-bold text-white/60 uppercase tracking-wide">Пополнить</span>
                     </button>
                     <button id="udm-action-sub-bal"
@@ -1019,7 +1019,7 @@
                             aria-selected="false">
                             <div class="flex items-center justify-between gap-3">
                                 <div class="flex items-center gap-3 min-w-0">
-                                    <div class="w-10 h-10 rounded-xl bg-green-500/10 text-green-400 flex items-center justify-center border border-green-500/20">
+                                    <div class="w-10 h-10 rounded-xl bg-zinc-500/10 text-zinc-400 flex items-center justify-center border border-zinc-500/20">
                                         <span class="material-symbols-outlined text-lg">receipt_long</span>
                                     </div>
                                     <div class="min-w-0">
@@ -1072,7 +1072,7 @@
                         <div class="bg-white/5 border border-white/10 rounded-2xl overflow-hidden shadow-inner group">
                             <div class="p-5 border-b border-white/10 flex justify-between items-center gap-4 flex-wrap">
                                 <div class="flex items-center gap-3 min-w-0">
-                                    <div class="w-10 h-10 rounded-xl bg-green-500/10 flex items-center justify-center text-green-400">
+                                    <div class="w-10 h-10 rounded-xl bg-zinc-500/10 flex items-center justify-center text-zinc-400">
                                         <span class="material-symbols-outlined text-xl">receipt_long</span>
                                     </div>
                                     <div>
@@ -1143,7 +1143,7 @@
 
     #mm-visual-editor:empty::before {
         content: attr(data-placeholder);
-        color: rgba(255, 255, 255, 0.3);
+        color: var(--admin-muted);
         pointer-events: none;
     }
 
@@ -1177,7 +1177,7 @@
         margin: 6px 0;
         border-left: 3px solid rgba(125, 211, 252, 0.65);
         padding-left: 9px;
-        color: rgba(255, 255, 255, 0.7);
+        color: var(--admin-muted);
     }
 
     #mm-visual-editor .telegram-visual-spoiler {
@@ -1224,7 +1224,7 @@
     }
 
     .users-table-shell #users-tbody > tr.user-list-row:nth-of-type(4n + 3) > td {
-        border-bottom-color: rgba(255, 255, 255, 0.04);
+        border-bottom-color: var(--admin-border);
     }
 
     .users-table-shell #users-tbody > tr.user-list-row:nth-of-type(4n + 1) {
@@ -1232,12 +1232,12 @@
     }
 
     .users-table-shell #users-tbody > tr.user-list-row:nth-of-type(4n + 1) > td {
-        border-bottom-color: rgba(255, 255, 255, 0.04);
+        border-bottom-color: var(--admin-border);
     }
 
     .users-table-shell #users-tbody > tr:not(.keys-row):hover {
         background: rgba(255, 255, 255, 0.045);
-        box-shadow: inset 2px 0 rgba(19, 236, 128, 0.72);
+        box-shadow: inset 2px 0 rgba(156, 163, 175, 0.72);
     }
 
     .users-table-shell #users-tbody > tr.user-list-row:nth-of-type(4n + 1):hover {
@@ -1249,7 +1249,7 @@
     }
 
     .users-table-shell #users-tbody > tr:not(.keys-row) > td {
-        border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+        border-bottom: 1px solid var(--admin-border);
             padding-top: 8px;
             padding-bottom: 8px;
     }
@@ -1259,7 +1259,7 @@
     }
 
     .users-table-shell #users-tbody > tr.keys-row > td {
-        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        border-bottom: 1px solid var(--admin-border);
     }
 
     .users-table-shell .user-id > div {
@@ -1284,10 +1284,10 @@
         align-items: center;
         justify-content: center;
         transform: translateY(-50%);
-        border: 1px solid rgba(19, 236, 128, 0.15);
+        border: 1px solid rgba(156, 163, 175, 0.15);
         border-radius: 11px;
-        background: rgba(19, 236, 128, 0.08);
-        color: rgba(19, 236, 128, 0.8);
+        background: rgba(156, 163, 175, 0.08);
+        color: rgba(156, 163, 175, 0.8);
         font-family: "Material Symbols Outlined";
         font-size: 19px;
     }
@@ -1300,10 +1300,10 @@
         width: 32px;
         height: 32px;
         transform: translateY(-50%);
-        border: 1px solid rgba(255, 255, 255, 0.12);
+        border: 1px solid var(--admin-border);
         border-radius: 11px;
         object-fit: cover;
-        background: #111917;
+        background: var(--admin-input);
     }
 
     .users-table-shell .user-id > div > span:first-child {
@@ -1314,11 +1314,11 @@
     .users-table-shell #users-tbody > tr:not(.keys-row) > td:nth-child(5) {
         font-variant-numeric: tabular-nums;
         font-weight: 700;
-        color: rgba(255, 255, 255, 0.84);
+        color: var(--admin-text);
     }
 
     .users-table-shell #users-tbody > tr:not(.keys-row) > td:nth-child(5) {
-        color: #80d9ad;
+        color: var(--admin-text);
     }
 
     @media (max-width: 640px) {
@@ -1331,7 +1331,7 @@
     #transactionDetailsModal .transaction-details-modal {
         width: min(980px, calc(100vw - 32px));
         max-width: 980px;
-        background: #0b0f0e !important;
+        background: var(--admin-surface) !important;
     }
 
     #transactionDetailsModal .udm-tx-layout {
@@ -1343,7 +1343,7 @@
 
     #transactionDetailsModal .udm-tx-context {
         overflow: hidden;
-        border: 1px solid rgba(255, 255, 255, 0.075);
+        border: 1px solid var(--admin-border);
         border-radius: 13px;
         background: rgba(255, 255, 255, 0.03);
     }
@@ -1358,7 +1358,7 @@
 
     #transactionDetailsModal .udm-tx-context-top > .material-symbols-outlined,
     #transactionDetailsModal .udm-tx-context-user > .material-symbols-outlined {
-        color: #84d8ab;
+        color: var(--admin-text);
         font-size: 18px;
     }
 
@@ -1371,7 +1371,7 @@
 
     #transactionDetailsModal .udm-tx-context-top span:not(.material-symbols-outlined),
     #transactionDetailsModal .udm-tx-context-user span:not(.material-symbols-outlined) {
-        color: rgba(255, 255, 255, 0.42);
+        color: var(--admin-muted);
         font-size: 9px;
         font-weight: 700;
         letter-spacing: 0.1em;
@@ -1380,7 +1380,7 @@
 
     #transactionDetailsModal .udm-tx-context-top strong,
     #transactionDetailsModal .udm-tx-context-user strong {
-        color: rgba(255, 255, 255, 0.92);
+        color: var(--admin-text);
         font-size: 12px;
         overflow-wrap: anywhere;
     }
@@ -1389,26 +1389,26 @@
         display: flex;
         flex-wrap: wrap;
         gap: 6px;
-        border-top: 1px solid rgba(255, 255, 255, 0.055);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+        border-top: 1px solid var(--admin-border);
+        border-bottom: 1px solid var(--admin-border);
         background: rgba(255, 255, 255, 0.03);
         padding: 8px 12px;
-        color: rgba(255, 255, 255, 0.6);
+        color: var(--admin-muted);
         font-size: 10px;
     }
 
     #transactionDetailsModal .udm-tx-context-provider span {
-        color: rgba(255, 255, 255, 0.22);
+        color: var(--admin-muted);
     }
 
     #transactionDetailsModal .udm-tx-context-user small {
-        color: rgba(255, 255, 255, 0.4);
+        color: var(--admin-muted);
         font-size: 10px;
     }
 
     #transactionDetailsModal .udm-tx-summary-card {
         min-width: 0;
-        border: 1px solid rgba(255, 255, 255, 0.075);
+        border: 1px solid var(--admin-border);
         border-radius: 12px;
         background: rgba(255, 255, 255, 0.035);
         padding: 11px 13px;
@@ -1420,7 +1420,7 @@
 
     #transactionDetailsModal .udm-tx-summary-card > span {
         display: block;
-        color: rgba(255, 255, 255, 0.42);
+        color: var(--admin-muted);
         font-size: 9px;
         font-weight: 700;
         letter-spacing: 0.1em;
@@ -1431,7 +1431,7 @@
         display: block;
         overflow-wrap: anywhere;
         margin-top: 5px;
-        color: rgba(255, 255, 255, 0.9);
+        color: var(--admin-text);
         font-size: 13px;
     }
 
@@ -1442,7 +1442,7 @@
 
     #transactionDetailsModal .udm-tx-group {
         overflow: hidden;
-        border: 1px solid rgba(255, 255, 255, 0.075);
+        border: 1px solid var(--admin-border);
         border-radius: 14px;
         background: rgba(255, 255, 255, 0.03);
     }
@@ -1451,10 +1451,10 @@
         display: flex;
         align-items: center;
         gap: 8px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        border-bottom: 1px solid var(--admin-border);
         background: rgba(255, 255, 255, 0.03);
         padding: 10px 13px;
-        color: #9be9bc;
+        color: var(--admin-text);
     }
 
     #transactionDetailsModal .udm-tx-group > header .material-symbols-outlined {
@@ -1462,7 +1462,7 @@
     }
 
     #transactionDetailsModal .udm-tx-group > header h4 {
-        color: rgba(255, 255, 255, 0.82);
+        color: var(--admin-text);
         font-size: 10px;
         font-weight: 800;
         letter-spacing: 0.1em;
@@ -1481,7 +1481,7 @@
         flex-direction: column;
         gap: 4px;
         align-items: flex-start;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+        border-bottom: 1px solid var(--admin-border);
         padding: 10px 8px 10px 0;
     }
 
@@ -1490,14 +1490,14 @@
     }
 
     #transactionDetailsModal .udm-tx-field dt {
-        color: rgba(255, 255, 255, 0.4);
+        color: var(--admin-muted);
         font-size: 10px;
     }
 
     #transactionDetailsModal .udm-tx-field dd {
         min-width: 0;
         margin: 0;
-        color: rgba(255, 255, 255, 0.84);
+        color: var(--admin-text);
         font-size: 11px;
         font-weight: 600;
         overflow-wrap: anywhere;
@@ -1505,7 +1505,7 @@
     }
 
     #transactionDetailsModal .udm-tx-field dd a {
-        color: #6ec8a0;
+        color: var(--admin-text);
         text-decoration: underline;
         text-underline-offset: 2px;
     }
@@ -1521,9 +1521,9 @@
 
     .udm-history-head {
         padding: 10px 16px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        border-bottom: 1px solid var(--admin-border);
         background: rgba(255, 255, 255, 0.025);
-        color: rgba(255, 255, 255, 0.42);
+        color: var(--admin-muted);
         font-size: 9px;
         font-weight: 800;
         letter-spacing: 0.12em;
@@ -1542,7 +1542,7 @@
         flex-direction: column;
         align-items: flex-start;
         gap: 4px;
-        color: rgba(255, 255, 255, 0.82);
+        color: var(--admin-text);
         font-size: 11px;
         line-height: 1.45;
         overflow-wrap: anywhere;
@@ -1550,7 +1550,7 @@
 
     .udm-history-cell-label {
         display: none;
-        color: rgba(255, 255, 255, 0.38);
+        color: var(--admin-muted);
         font-size: 9px;
         font-weight: 700;
         letter-spacing: 0.08em;
@@ -1564,7 +1564,7 @@
     }
 
     .udm-history-method {
-        color: rgba(255, 255, 255, 0.62);
+        color: var(--admin-muted);
     }
 
     .udm-history-amount {
@@ -1573,7 +1573,7 @@
     }
 
     .udm-history-row:hover {
-        border-color: rgba(255, 255, 255, 0.13);
+        border-color: var(--admin-border);
         background: rgba(255, 255, 255, 0.045);
     }
 
@@ -1669,7 +1669,7 @@
         --udm-surface: rgba(255, 255, 255, 0.03);
         --udm-surface-raised: rgba(255, 255, 255, 0.05);
         --udm-muted: #91a09a;
-        background: rgba(1, 6, 4, 0.78);
+        background: var(--admin-surface);
         backdrop-filter: blur(8px);
     }
 
@@ -1683,8 +1683,8 @@
         display: flex;
         flex-direction: column;
         overflow: hidden;
-        background: rgba(11, 15, 14, 0.95) !important;
-        border-color: rgba(255, 255, 255, 0.1);
+        background: var(--admin-surface) !important;
+        border-color: var(--admin-border);
         box-shadow: 0 32px 100px rgba(0, 0, 0, 0.5);
     }
 
@@ -1722,18 +1722,18 @@
         position: absolute;
         inset: 0 0 auto;
         height: 2px;
-        background: rgba(19, 236, 128, 0.65);
+        background: rgba(156, 163, 175, 0.65);
     }
 
     #userDetailsModal .udm-profile-avatar {
-        background: rgba(19, 236, 128, 0.08);
+        background: rgba(156, 163, 175, 0.08);
         box-shadow: none;
     }
 
     #userDetailsModal .udm-profile-card #udm-telegram-id {
         background: rgba(0, 0, 0, 0.3);
-        border: 1px solid rgba(255, 255, 255, 0.06);
-        color: #b8c9c0;
+        border: 1px solid var(--admin-border);
+        color: var(--admin-text);
     }
 
     #userDetailsModal .udm-overview-grid {
@@ -1773,30 +1773,30 @@
 
     #userDetailsModal .udm-subscription-card {
         background: rgba(255, 255, 255, 0.03);
-        border-color: rgba(255, 255, 255, 0.08);
+        border-color: var(--admin-border);
         box-shadow: none;
     }
 
     #userDetailsModal .udm-subscription-card:hover {
-        border-color: rgba(255, 255, 255, 0.16);
+        border-color: var(--admin-border);
         background: rgba(255, 255, 255, 0.045);
     }
 
     #userDetailsModal .udm-subscription-card.udm-subscription-card-alt {
         background: rgba(255, 255, 255, 0.03);
-        border-color: rgba(255, 255, 255, 0.08);
+        border-color: var(--admin-border);
     }
 
     #userDetailsModal .udm-subscription-card.udm-subscription-card-alt:hover {
         background: rgba(255, 255, 255, 0.045);
-        border-color: rgba(255, 255, 255, 0.16);
+        border-color: var(--admin-border);
     }
 
     #userDetailsModal .udm-sub-status-rail {
         position: absolute;
         inset: 0 auto 0 0;
         width: 3px;
-        background: rgba(19, 236, 128, 0.55);
+        background: rgba(156, 163, 175, 0.55);
     }
 
     #userDetailsModal .udm-sub-status-rail.is-expired {
@@ -1805,7 +1805,7 @@
 
     #userDetailsModal .udm-subscription-heading {
         padding-bottom: 5px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.075);
+        border-bottom: 1px solid var(--admin-border);
     }
 
     #userDetailsModal .udm-sub-quotas {
@@ -1822,7 +1822,7 @@
         gap: 8px;
         min-width: 0;
         overflow: hidden;
-        border: 1px solid rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--admin-border);
         border-radius: 9px;
         background: rgba(0, 0, 0, 0.16);
         padding: 5px 8px;
@@ -1837,7 +1837,7 @@
     }
 
     #userDetailsModal .udm-sub-quota-label {
-        color: rgba(255, 255, 255, 0.38);
+        color: var(--admin-muted);
         font-size: 8px;
         font-weight: 700;
         letter-spacing: 0.09em;
@@ -1846,7 +1846,7 @@
     }
 
     #userDetailsModal .udm-sub-quota-sub {
-        color: rgba(255, 255, 255, 0.82);
+        color: var(--admin-text);
         font-size: 10px;
         font-weight: 700;
         line-height: 1.35;
@@ -1857,14 +1857,14 @@
     }
 
     #userDetailsModal .udm-sub-quota-sub-dim {
-        color: rgba(255, 255, 255, 0.4);
+        color: var(--admin-muted);
         font-weight: 500;
     }
 
     #userDetailsModal .udm-sub-quota-value {
         flex: 0 0 auto;
         min-width: 34px;
-        color: #13ec80;
+        color: #e5e7eb;
         font-size: 19px;
         font-weight: 800;
         line-height: 1;
@@ -1875,7 +1875,7 @@
     #userDetailsModal .udm-sub-quota-value small {
         font-size: 10px;
         font-weight: 700;
-        color: rgba(255, 255, 255, 0.45);
+        color: var(--admin-muted);
         margin-left: 1px;
     }
 
@@ -1949,7 +1949,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        color: rgba(255, 255, 255, 0.85);
+        color: var(--admin-text);
         font-size: 9px;
         font-weight: 800;
         font-variant-numeric: tabular-nums;
@@ -1964,7 +1964,7 @@
         height: 34px;
         border-radius: 50%;
         background: rgba(255, 255, 255, 0.05);
-        color: rgba(174, 196, 183, 0.8);
+        color: rgba(156, 163, 175,0.8);
     }
 
     #userDetailsModal .udm-sub-quota-icon .material-symbols-outlined {
@@ -1985,22 +1985,22 @@
     }
 
     #userDetailsModal .udm-sub-meta-click:hover {
-        border-left-color: rgba(19, 236, 128, 0.55);
-        background: rgba(19, 236, 128, 0.05);
+        border-left-color: rgba(156, 163, 175, 0.55);
+        background: rgba(156, 163, 175, 0.05);
     }
 
     #userDetailsModal .udm-sub-meta-click:hover span {
-        color: rgba(19, 236, 128, 0.8);
+        color: rgba(156, 163, 175, 0.8);
     }
 
     #userDetailsModal .udm-sub-meta-click:hover span .material-symbols-outlined {
-        color: rgba(19, 236, 128, 0.8);
+        color: rgba(156, 163, 175, 0.8);
     }
 
     #userDetailsModal .udm-sub-meta {
         min-width: 0;
         border: 0;
-        border-left: 2px solid rgba(255, 255, 255, 0.1);
+        border-left: 2px solid var(--admin-border);
         border-radius: 0;
         background: transparent;
         padding: 1px 5px;
@@ -2011,7 +2011,7 @@
         align-items: center;
         gap: 3px;
         margin-bottom: 1px;
-        color: rgba(255, 255, 255, 0.38);
+        color: var(--admin-muted);
         font-size: 8px;
         font-weight: 700;
         letter-spacing: 0.09em;
@@ -2019,7 +2019,7 @@
     }
 
     #userDetailsModal .udm-sub-meta span .material-symbols-outlined {
-        color: rgba(174, 196, 183, 0.55);
+        color: rgba(156, 163, 175,0.55);
         font-size: 12px;
         line-height: 1;
     }
@@ -2027,7 +2027,7 @@
     #userDetailsModal .udm-sub-meta strong {
         display: block;
         overflow: hidden;
-        color: rgba(255, 255, 255, 0.88);
+        color: var(--admin-text);
         font-size: 10px;
         font-weight: 700;
         text-overflow: ellipsis;
@@ -2043,11 +2043,11 @@
         display: inline-flex;
         align-items: center;
         gap: 3px;
-        border: 1px solid rgba(255, 255, 255, 0.08);
+        border: 1px solid var(--admin-border);
         border-radius: 6px;
         background: rgba(255, 255, 255, 0.04);
         padding: 1px 6px;
-        color: rgba(255, 255, 255, 0.6);
+        color: var(--admin-muted);
         font-size: 9px;
         font-weight: 700;
         line-height: 1.4;
@@ -2059,12 +2059,12 @@
     }
 
     #userDetailsModal .udm-subscription-card-alt .udm-sub-status-dot:not(.is-expired) {
-        box-shadow: 0 0 8px rgba(19, 236, 128, 0.32);
+        box-shadow: 0 0 8px rgba(156, 163, 175, 0.32);
     }
 
     #tariffModal {
         padding: 16px;
-        background: rgba(1, 6, 4, 0.82);
+        background: var(--admin-surface);
         backdrop-filter: blur(8px);
     }
 
@@ -2107,7 +2107,7 @@
     #resetSubscriptionLinkModal .reset-subscription-confirm {
         max-width: 460px;
         width: calc(100% - 32px);
-        background: #0d1411 !important;
+        background: var(--admin-surface) !important;
     }
 
     #resetSubscriptionLinkModal .modal-content {
@@ -2144,7 +2144,7 @@
 
     #userDetailsModal .udm-action-toolbar button:hover,
     #userDetailsModal .udm-action-toolbar button:focus-visible {
-        border-color: rgba(255, 255, 255, 0.1);
+        border-color: var(--admin-border);
         background: rgba(255, 255, 255, 0.04);
         outline: none;
     }
@@ -2156,8 +2156,8 @@
 
     #userDetailsModal [data-udm-tab][aria-selected="true"] {
         background: rgba(255, 255, 255, 0.06);
-        border-color: rgba(255, 255, 255, 0.08);
-        box-shadow: inset 0 -2px #13ec80;
+        border-color: var(--admin-border);
+        box-shadow: inset 0 -2px #e5e7eb;
     }
 
     #userDetailsModal [data-udm-tab][aria-selected="false"] {
@@ -2190,7 +2190,7 @@
     }
 
     #userDetailsModal :focus-visible {
-        outline: 2px solid rgba(19, 236, 128, 0.55);
+        outline: 2px solid rgba(156, 163, 175, 0.55);
         outline-offset: 2px;
     }
 
@@ -2378,7 +2378,7 @@
 
         function tariffDirectionMeta(type) {
             if (type === 'upgrade') return { label: 'Повышение', className: 'border-amber-400/20 bg-amber-400/10 text-amber-300' };
-            if (type === 'downgrade') return { label: 'Понижение', className: 'border-emerald-400/20 bg-emerald-400/10 text-emerald-300' };
+            if (type === 'downgrade') return { label: 'Понижение', className: 'border-zinc-400/20 bg-zinc-400/10 text-zinc-300' };
             return { label: 'Равная цена', className: 'border-sky-400/20 bg-sky-400/10 text-sky-300' };
         }
 
@@ -3009,10 +3009,10 @@
             balanceDisplay.classList.toggle('hidden', isEditing);
             balanceInput.classList.toggle('hidden', !isEditing);
             editButton.title = isEditing ? 'Сохранить баланс' : 'Изменить баланс вручную';
-            editButton.classList.toggle('text-green-400', isEditing);
-            editButton.classList.toggle('hover:text-green-300', isEditing);
-            editButton.classList.toggle('border-green-500/30', isEditing);
-            editButton.classList.toggle('bg-green-500/10', isEditing);
+            editButton.classList.toggle('text-zinc-400', isEditing);
+            editButton.classList.toggle('hover:text-zinc-300', isEditing);
+            editButton.classList.toggle('border-zinc-500/30', isEditing);
+            editButton.classList.toggle('bg-zinc-500/10', isEditing);
             editButton.classList.toggle('text-white/60', !isEditing);
             editButton.classList.toggle('hover:text-primary', !isEditing);
             editButton.classList.toggle('border-white/10', !isEditing);
@@ -3043,9 +3043,9 @@
             profileNameDisplay.classList.toggle('hidden', isEditing);
             profileNameInput.classList.toggle('hidden', !isEditing);
             editButton.title = isEditing ? 'Сохранить имя и фамилию' : 'Изменить имя и фамилию';
-            editButton.classList.toggle('text-green-400', isEditing);
-            editButton.classList.toggle('border-green-500/30', isEditing);
-            editButton.classList.toggle('bg-green-500/10', isEditing);
+            editButton.classList.toggle('text-zinc-400', isEditing);
+            editButton.classList.toggle('border-zinc-500/30', isEditing);
+            editButton.classList.toggle('bg-zinc-500/10', isEditing);
             editButton.classList.toggle('text-white/50', !isEditing);
             editButton.classList.toggle('border-white/10', !isEditing);
             editButton.classList.toggle('bg-white/5', !isEditing);
@@ -4040,12 +4040,12 @@
                             banIcon.textContent = 'check_circle';
                             banIcon.style.color = '#22c55e';
                             banIcon.classList.remove('group-hover:text-red-500');
-                            banIcon.classList.add('group-hover:text-green-500');
+                            banIcon.classList.add('group-hover:text-zinc-500');
                         } else {
                             banIcon.textContent = 'block';
                             banIcon.style.color = '';
                             banIcon.classList.add('group-hover:text-red-500');
-                            banIcon.classList.remove('group-hover:text-green-500');
+                            banIcon.classList.remove('group-hover:text-zinc-500');
                         }
                     }
 
@@ -4127,10 +4127,10 @@
                          <div class="udm-subscription-heading flex items-center justify-between gap-2 flex-wrap">
                              <div class="flex items-center gap-2 min-w-0 flex-wrap">
                                  <span class="udm-sub-status-dot ${sub.is_expired ? 'is-expired' : ''}"></span>
-                                 <span class="${sub.is_expired ? 'text-red-300' : 'text-emerald-300'} font-bold text-[13px] leading-tight whitespace-nowrap">${sub.is_expired ? 'Подписка истекла' : 'Подписка активна'}</span>
+                                 <span class="${sub.is_expired ? 'text-red-300' : 'text-zinc-300'} font-bold text-[13px] leading-tight whitespace-nowrap">${sub.is_expired ? 'Подписка истекла' : 'Подписка активна'}</span>
                                  <span class="udm-sub-tag">ID ${sub.key_id}</span>
                                  <span class="udm-sub-tag">${escapeHtml(sub.host_name)}</span>
-                                 ${sub.admin_comment ? `<span class="udm-sub-tag max-w-[150px] overflow-hidden text-ellipsis border-emerald-400/15 bg-emerald-400/[0.07] text-emerald-200/80" title="Комментарий администратора">${escapeHtml(sub.admin_comment)}</span>` : ''}
+                                 ${sub.admin_comment ? `<span class="udm-sub-tag max-w-[150px] overflow-hidden text-ellipsis border-zinc-400/15 bg-zinc-400/[0.07] text-zinc-200/80" title="Комментарий администратора">${escapeHtml(sub.admin_comment)}</span>` : ''}
                                  ${sub.user_comment ? `<span class="udm-sub-tag max-w-[130px] overflow-hidden text-ellipsis border-sky-400/15 bg-sky-400/[0.07] text-sky-200/80" title="Комментарий пользователя">${escapeHtml(sub.user_comment)}</span>` : ''}
                              </div>
                             <div class="udm-sub-toolbar flex items-center gap-1 flex-shrink-0">
@@ -4318,7 +4318,7 @@
                     function statusBadge(status) {
                         const s = String(status || 'unknown').toLowerCase();
                         const cls = ['paid', 'completed', 'success'].includes(s)
-                            ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
+                            ? 'bg-zinc-500/10 text-zinc-400 border-zinc-500/20'
                             : s === 'pending'
                                 ? 'bg-yellow-500/10 text-yellow-400 border-yellow-500/20'
                                 : 'bg-red-500/10 text-red-400 border-red-500/20';
@@ -4395,8 +4395,8 @@
                             <div class="udm-tx-context-user"><span class="material-symbols-outlined">person</span><div><span>Пользователь</span><strong>${escapeHtml(customerName || '—')}</strong><small>${telegramId ? `Telegram ID ${escapeHtml(telegramId)}` : (customerId ? `ID ${escapeHtml(customerId)}` : 'ID не записан')}</small></div></div>`;
 
                         document.getElementById('txd-summary').innerHTML = [
-                            ['Сумма', amount, Number(tx.amount || 0) < 0 ? 'text-rose-300' : 'text-emerald-300'],
-                            ['Статус', tx.status || '—', ['paid', 'completed', 'success'].includes(String(tx.status || '').toLowerCase()) ? 'text-emerald-300' : (String(tx.status || '').toLowerCase() === 'pending' ? 'text-amber-300' : 'text-rose-300')]
+                            ['Сумма', amount, Number(tx.amount || 0) < 0 ? 'text-rose-300' : 'text-zinc-300'],
+                            ['Статус', tx.status || '—', ['paid', 'completed', 'success'].includes(String(tx.status || '').toLowerCase()) ? 'text-zinc-300' : (String(tx.status || '').toLowerCase() === 'pending' ? 'text-amber-300' : 'text-rose-300')]
                         ].map(([label, content, color]) => `<div class="udm-tx-summary-card"><span>${label}</span><strong class="${color}">${escapeHtml(content)}</strong></div>`).join('');
 
                         const paymentFields = [];
@@ -4511,7 +4511,7 @@
 
                     function renderTxRow(tx, isBalance = false) {
                         const amount = Number(tx.amount || 0);
-                        const amountClass = amount < 0 ? 'text-red-400' : amount > 0 ? 'text-emerald-400' : 'text-white';
+                        const amountClass = amount < 0 ? 'text-red-400' : amount > 0 ? 'text-zinc-400' : 'text-white';
                         const transactionCode = tx.transaction_code || tx.transaction_id;
                         const paymentId = tx.payment_id || '—';
                         const paymentIdText = String(paymentId);
@@ -4522,7 +4522,7 @@
                         const eventStyle = (() => {
                             if (isBalance) return { icon: amount < 0 ? 'south_west' : 'north_east', color: amount < 0 ? 'bg-rose-400/10 text-rose-300' : 'bg-orange-400/10 text-orange-300' };
                             if (/extend|renew| продлен|продлен|продление/.test(eventType)) return { icon: 'autorenew', color: 'bg-sky-400/10 text-sky-300' };
-                            if (/new|purchase|buy|покуп|новая подписка/.test(eventType)) return { icon: 'shopping_bag', color: 'bg-emerald-400/10 text-emerald-300' };
+                            if (/new|purchase|buy|покуп|новая подписка/.test(eventType)) return { icon: 'shopping_bag', color: 'bg-zinc-400/10 text-zinc-300' };
                             if (/top.?up|topup|пополн/.test(eventType)) return { icon: 'account_balance_wallet', color: 'bg-amber-400/10 text-amber-300' };
                             if (/refund|возврат|отмен/.test(eventType)) return { icon: 'undo', color: 'bg-rose-400/10 text-rose-300' };
                             return { icon: 'receipt_long', color: 'bg-violet-400/10 text-violet-300' };
@@ -4811,12 +4811,12 @@
                                 banIcon.textContent = 'check_circle';
                                 banIcon.style.color = '#22c55e';
                                 banIcon.classList.remove('group-hover:text-red-500');
-                                banIcon.classList.add('group-hover:text-green-500');
+                                banIcon.classList.add('group-hover:text-zinc-500');
                             } else {
                                 banIcon.textContent = 'block';
                                 banIcon.style.color = '';
                                 banIcon.classList.add('group-hover:text-red-500');
-                                banIcon.classList.remove('group-hover:text-green-500');
+                                banIcon.classList.remove('group-hover:text-zinc-500');
                             }
                         }
 
@@ -5061,7 +5061,7 @@
             maxWidth: 'calc(100vw - 24px)',
             margin: '0',
             padding: '12px',
-            background: '#091a12',
+            background: '#202023',
             backgroundClip: 'padding-box',
             border: '1px solid rgba(255, 255, 255, 0.1)',
             borderRadius: '12px',

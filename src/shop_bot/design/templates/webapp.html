@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru" data-mode="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0b">
+  <meta name="referrer" content="same-origin">
+  <title>{{ title }}</title>
+  <link rel="icon" href="/design-static/favicon.svg?v={{ version }}">
+  <link rel="stylesheet" href="/design-static/webapp.css?v={{ version }}">
+  <link rel="stylesheet" href="/design-static/fonts/inter.css?v={{ version }}">
+  {% if not preview %}<script src="/design-static/vendor/telegram-web-app.js?v={{ version }}" defer></script>{% endif %}
+  <script id="sb-bootstrap" type="application/json">{{ bootstrap|safe }}</script>
+  <script src="/design-static/icons.js?v={{ version }}" defer></script>
+  <script src="/design-static/webapp.js?v={{ version }}" defer></script>
+</head>
+<body>
+  <div class="sb-backdrop" aria-hidden="true"><div class="sb-wallpaper"></div><div class="sb-grid"></div><i class="sb-sphere sb-sphere-top"></i><i class="sb-sphere sb-sphere-bottom"></i><div class="sb-particles"></div></div>
+  <main id="sb-app" class="sb-app" aria-live="polite"></main>
+  <nav id="sb-nav" class="sb-nav" aria-label="Основная навигация"></nav>
+  <div id="sb-modal-root"></div>
+  <div id="sb-toast" class="sb-toast" role="status"></div>
+</body>
+</html>

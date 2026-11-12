@@ -13,7 +13,8 @@
 {% set stars_income = stats.get('stars_income') if stats.get('stars_income') is not none else 0 %}
 {% set cryptobot_income = stats.get('cryptobot_income') if stats.get('cryptobot_income') is not none else 0 %}
 {% set heleket_income = stats.get('heleket_income') if stats.get('heleket_income') is not none else 0 %}
-{% set payment_total = yookassa_income + platega_income + stars_income + cryptobot_income + heleket_income %}
+{% set rollypay_income = stats.get('rollypay_income') or 0 %}
+{% set payment_total = yookassa_income + platega_income + stars_income + cryptobot_income + heleket_income + rollypay_income %}
 {% set key_ratio = (total_keys * 100 / user_count) if user_count else 0 %}
 {% set host_ratio = (host_count * 100 / total_keys) if total_keys else 0 %}
 {% set tickets_ratio = (tickets_count * 100 / user_count) if user_count else 0 %}
@@ -27,15 +28,15 @@
     {% if color == 'sky' %}
         {% set accent = 'text-sky-300' %}{% set wash = 'bg-sky-400/[0.08]' %}{% set fill = 'bg-sky-400' %}
     {% elif color == 'emerald' %}
-        {% set accent = 'text-emerald-300' %}{% set wash = 'bg-emerald-400/[0.08]' %}{% set fill = 'bg-emerald-400' %}
+        {% set accent = 'text-zinc-300' %}{% set wash = 'bg-zinc-400/[0.08]' %}{% set fill = 'bg-zinc-400' %}
     {% elif color == 'amber' %}
         {% set accent = 'text-amber-300' %}{% set wash = 'bg-amber-400/[0.08]' %}{% set fill = 'bg-amber-400' %}
     {% else %}
         {% set accent = 'text-violet-300' %}{% set wash = 'bg-violet-400/[0.08]' %}{% set fill = 'bg-violet-400' %}
     {% endif %}
-    {% set is_currency = title in ['Заработано', 'YooKassa', 'Platega', 'TG Stars', 'CryptoBot', 'Heleket'] %}
+    {% set is_currency = title in ['Заработано', 'YooKassa', 'Platega', 'TG Stars', 'CryptoBot', 'Heleket', 'RollyPay'] %}
     {% set is_group = title in ['Не купили', 'Нет активных', 'На триале', 'Купили ключ', 'Активные ключи'] %}
-    <article class="relative min-w-0 h-[84px] overflow-hidden rounded-xl border border-white/[0.08] bg-white/[0.03] p-3">
+    <article data-tone="{{ color }}" class="db-kpi relative min-w-0 h-[84px] overflow-hidden rounded-xl border border-white/[0.08] bg-white/[0.03] p-3">
         <div class="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full {{ wash }} blur-2xl"></div>
         <div class="relative flex h-full min-w-0 flex-col">
             <div class="flex items-start justify-between gap-2">
@@ -44,11 +45,11 @@
                     <p class="truncate text-xs font-medium text-white/60" title="{{ hint }}">{{ title }}</p>
                 </div>
                 {% if delta is not none %}
-                    <span class="shrink-0 rounded-full px-1.5 py-0.5 text-[11px] font-medium tabular-nums {% if delta > 0 %}bg-emerald-400/10 text-emerald-300{% elif delta < 0 %}bg-red-400/10 text-red-300{% else %}bg-white/[0.06] text-white/40{% endif %}">{{ '%+.0f'|format(delta) if delta else '0' }}%</span>
+                    <span class="shrink-0 rounded-full px-1.5 py-0.5 text-[11px] font-medium tabular-nums {% if delta > 0 %}bg-zinc-400/10 text-zinc-300{% elif delta < 0 %}bg-red-400/10 text-red-300{% else %}bg-white/[0.06] text-white/40{% endif %}">{{ '%+.0f'|format(delta) if delta else '0' }}%</span>
                  {% elif title == 'Пользователей' %}
-                     <span id="kpi-users-delta" class="shrink-0 rounded-full px-1.5 py-0.5 text-[11px] font-medium tabular-nums {% if stats.get('users_delta', 0) > 0 %}bg-emerald-400/10 text-emerald-300{% elif stats.get('users_delta', 0) < 0 %}bg-red-400/10 text-red-300{% else %}bg-white/[0.06] text-white/40{% endif %}">{{ '%+.0f'|format(stats.get('users_delta', 0)) if stats.get('users_delta', 0) else '0' }}%</span>
+                     <span id="kpi-users-delta" class="shrink-0 rounded-full px-1.5 py-0.5 text-[11px] font-medium tabular-nums {% if stats.get('users_delta', 0) > 0 %}bg-zinc-400/10 text-zinc-300{% elif stats.get('users_delta', 0) < 0 %}bg-red-400/10 text-red-300{% else %}bg-white/[0.06] text-white/40{% endif %}">{{ '%+.0f'|format(stats.get('users_delta', 0)) if stats.get('users_delta', 0) else '0' }}%</span>
                  {% elif title == 'Заработано' %}
-                     <span id="kpi-income-delta" class="shrink-0 rounded-full px-1.5 py-0.5 text-[11px] font-medium tabular-nums {% if stats.get('income_delta', 0) > 0 %}bg-emerald-400/10 text-emerald-300{% elif stats.get('income_delta', 0) < 0 %}bg-red-400/10 text-red-300{% else %}bg-white/[0.06] text-white/40{% endif %}">{{ '%+.0f'|format(stats.get('income_delta', 0)) if stats.get('income_delta', 0) else '0' }}%</span>
+                     <span id="kpi-income-delta" class="shrink-0 rounded-full px-1.5 py-0.5 text-[11px] font-medium tabular-nums {% if stats.get('income_delta', 0) > 0 %}bg-zinc-400/10 text-zinc-300{% elif stats.get('income_delta', 0) < 0 %}bg-red-400/10 text-red-300{% else %}bg-white/[0.06] text-white/40{% endif %}">{{ '%+.0f'|format(stats.get('income_delta', 0)) if stats.get('income_delta', 0) else '0' }}%</span>
                  {% endif %}
             </div>
             <div class="mt-auto flex items-end justify-between gap-2">
@@ -87,14 +88,14 @@
     ('Ключей', total_keys, 'Всего выдано ключей', 'key-round', 'sky', key_ratio, None, 1),
     ('Заработано', total_spent, 'Суммарный доход панели', 'chart-no-axes-combined', 'sky', None, None, 2),
     ('Серверов', host_count, 'Подключённые серверы', 'server', 'sky', host_ratio, None, 1),
-    ('Тикеты', tickets_count, 'Открытые обращения', 'message-circle', 'sky', tickets_ratio, None, 1)
 ] %}
 {% set payments = [
     ('YooKassa', yookassa_income, 'Доля от общего потока', 'landmark', 'emerald'),
     ('Platega', platega_income, 'Доля от общего потока', 'credit-card', 'emerald'),
     ('TG Stars', stars_income, 'Доля от общего потока', 'star', 'emerald'),
     ('CryptoBot', cryptobot_income, 'Доля от общего потока', 'bitcoin', 'emerald'),
-    ('Heleket', heleket_income, 'Доля от общего потока', 'wallet-cards', 'emerald')
+    ('Heleket', heleket_income, 'Доля от общего потока', 'wallet-cards', 'emerald'),
+    ('RollyPay', rollypay_income, 'Доля от общего потока', 'credit-card', 'emerald')
 ] %}
 {% set funnel = [
     ('Не купили', no_purchases_count, 'Пользователи без первой оплаты', 'user-x', no_purchases_ratio),
@@ -106,15 +107,16 @@
 
 <div>
     <p class="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/50">Обзор</p>
-    <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+    <div class="db-overview grid grid-cols-2 gap-3 lg:grid-cols-4">
         {% for title, value, hint, icon, color, delta, progress, span in overview %}
             <div class="min-w-0">{{ kpi_card(title, value, hint, icon, color, delta, progress, span) }}</div>
         {% endfor %}
     </div>
 </div>
+<details class="db-finance-details payment-stat-block"><summary>Платежи и сегменты пользователей <span aria-hidden="true">⌄</span></summary><div class="db-finance-detail-body">
 <div class="payment-stat-block">
     <p class="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/50">Платежи</p>
-    <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+    <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         {% for title, value, hint, icon, color in payments %}
             {% set ratio = (value * 100 / payment_total) if payment_total else 0 %}
             {{ kpi_card(title, value, hint, icon, color, ratio, ratio) }}
@@ -129,3 +131,5 @@
         {% endfor %}
     </div>
 </div>
+
+</div></details>

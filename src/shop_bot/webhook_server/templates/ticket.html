@@ -10,7 +10,7 @@
         {% if m.sender != 'admin' %}
         <p class="text-xs font-medium text-white/60">{{ ticket.username or 'Пользователь' }}</p>
         {% else %}
-        <p class="text-xs font-medium text-emerald-300">Поддержка</p>
+        <p class="text-xs font-medium text-zinc-300">Поддержка</p>
         {% endif %}
         <div class="{% if m.sender == 'admin' %}ml-auto rounded-2xl rounded-tr-sm border border-primary/20 bg-primary/[0.08]{% else %}rounded-2xl rounded-tl-sm border border-white/[0.08] bg-white/[0.05]{% endif %} p-3.5">
             <p class="{% if m.sender == 'admin' %}text-left{% endif %} text-sm font-medium leading-relaxed text-white{% if m.sender == 'admin' %}{% else %}/90{% endif %} whitespace-pre-wrap">{{ m.content }}</p>
@@ -18,7 +18,7 @@
         <div class="flex items-center {% if m.sender == 'admin' %}justify-end{% endif %} gap-1">
             <p class="msg-rel-time font-mono text-[10px] font-medium tabular-nums text-white/40" data-timestamp="{{ m.updated_at or m.created_at }}">{{ (m.updated_at or m.created_at or "").split(' ')[1][:5] }}</p>
             {% if m.sender == 'admin' %}
-            <i data-lucide="check-check" class="h-3 w-3 text-emerald-400" aria-hidden="true"></i>
+            <i data-lucide="check-check" class="h-3 w-3 text-zinc-400" aria-hidden="true"></i>
             {% endif %}
         </div>
     </div>
@@ -38,7 +38,7 @@
                 </div>
                 <p class="font-mono text-[10px] font-medium text-white/50">ID: {{ ticket.user_id }}</p>
                 <div class="mt-1 flex items-center gap-2">
-                    <span class="inline-flex items-center gap-1 rounded-full border {% if ticket.status == 'open' %}border-sky-400/20 bg-sky-400/10{% else %}border-emerald-400/20 bg-emerald-400/10{% endif %} px-2 py-0.5 text-[10px] font-semibold {% if ticket.status == 'open' %}text-sky-300{% else %}text-emerald-300{% endif %}">
+                    <span class="inline-flex items-center gap-1 rounded-full border {% if ticket.status == 'open' %}border-sky-400/20 bg-sky-400/10{% else %}border-zinc-400/20 bg-zinc-400/10{% endif %} px-2 py-0.5 text-[10px] font-semibold {% if ticket.status == 'open' %}text-sky-300{% else %}text-zinc-300{% endif %}">
                         <i data-lucide="{% if ticket.status == 'open' %}circle-dot{% else %}check-circle-2{% endif %}" class="h-3 w-3" aria-hidden="true"></i>
                         {% if ticket.status == 'open' %}Открыт{% else %}Закрыт{% endif %}
                     </span>
@@ -53,7 +53,7 @@
             <button onclick="openTemplatesModal()" class="flex h-8 w-8 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.03] text-white/60 transition-all hover:border-white/20 hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60" title="Быстрые шаблоны">
                 <i data-lucide="zap" class="h-4 w-4" aria-hidden="true"></i>
             </button>
-            <button onclick="openCloseTicketModal()" class="flex h-8 items-center gap-1.5 rounded-xl border border-emerald-400/20 bg-emerald-400/10 px-3 text-xs font-semibold text-emerald-300 transition-all hover:bg-emerald-400 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/60">
+            <button onclick="openCloseTicketModal()" class="flex h-8 items-center gap-1.5 rounded-xl border border-zinc-400/20 bg-zinc-400/10 px-3 text-xs font-semibold text-zinc-300 transition-all hover:bg-zinc-400 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-300/60">
                 <i data-lucide="check-circle-2" class="h-4 w-4" aria-hidden="true"></i>
                 Закрыть
             </button>
@@ -102,7 +102,7 @@
         <div class="min-w-0 flex-1">
             <h2 class="truncate text-sm font-bold text-white">{% if ticket.first_name %}{{ ticket.first_name }}{% elif ticket.username %}@{{ ticket.username }}{% else %}User #{{ ticket.user_id }}{% endif %}</h2>
             <div class="flex items-center gap-2">
-                <span class="inline-flex items-center gap-1 rounded-full border {% if ticket.status == 'open' %}border-sky-400/20 bg-sky-400/10{% else %}border-emerald-400/20 bg-emerald-400/10{% endif %} px-2 py-0.5 text-[10px] font-semibold {% if ticket.status == 'open' %}text-sky-300{% else %}text-emerald-300{% endif %}">
+                <span class="inline-flex items-center gap-1 rounded-full border {% if ticket.status == 'open' %}border-sky-400/20 bg-sky-400/10{% else %}border-zinc-400/20 bg-zinc-400/10{% endif %} px-2 py-0.5 text-[10px] font-semibold {% if ticket.status == 'open' %}text-sky-300{% else %}text-zinc-300{% endif %}">
                     <i data-lucide="{% if ticket.status == 'open' %}circle-dot{% else %}check-circle-2{% endif %}" class="h-3 w-3" aria-hidden="true"></i>
                     {% if ticket.status == 'open' %}Открыт{% else %}Закрыт{% endif %}
                 </span>
@@ -153,8 +153,8 @@
             <form method="post" class="m-0">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
                 <button type="submit" name="t_action" value="{{ 'close' if ticket.status == 'open' else 'open' }}" class="flex w-full items-center gap-3 rounded-xl p-3 text-left transition-all hover:bg-white/[0.06]">
-                    <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-400/10">
-                        <i data-lucide="{% if ticket.status == 'open' %}check-circle-2{% else %}rotate-ccw{% endif %}" class="h-4 w-4 text-emerald-300" aria-hidden="true"></i>
+                    <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-400/10">
+                        <i data-lucide="{% if ticket.status == 'open' %}check-circle-2{% else %}rotate-ccw{% endif %}" class="h-4 w-4 text-zinc-300" aria-hidden="true"></i>
                     </div>
                     <span class="text-sm font-semibold text-white">{{ 'Закрыть тикет' if ticket.status == 'open' else 'Открыть тикет' }}</span>
                 </button>

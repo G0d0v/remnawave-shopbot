@@ -6,7 +6,7 @@ WEBAPP_THEMES_DIR = WEBAPP_DIR / "themes"
 
 
 def get_available_webapp_themes() -> list[str]:
-    themes: list[str] = []
+    themes: list[str] = ["onyx"]
     if not WEBAPP_THEMES_DIR.is_dir():
         return themes
     for theme_dir in sorted(path for path in WEBAPP_THEMES_DIR.iterdir() if path.is_dir()):

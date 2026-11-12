@@ -3,9 +3,9 @@
 
 {% block head %}
 <style>
-    .swatch-default { background: rgba(255,255,255,.03); color: rgba(255,255,255,.6); }
+    .swatch-default { background: rgba(255,255,255,.03); color: var(--admin-muted); }
     .swatch-danger { background: rgba(248,113,113,.08); color: #fca5a5; }
-    .swatch-success { background: rgba(52,211,153,.08); color: #6ee7b7; }
+    .swatch-success { background: rgba(156, 163, 175,.08); color: #d4d4d8; }
     .swatch-primary { background: rgba(125,211,252,.08); color: #7dd3fc; }
     #tab-hosts { min-width: 0; }
     #tab-hosts input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]),
@@ -41,7 +41,7 @@
     <div class="min-w-0">
         <div class="flex items-center gap-2">
             <h1 class="text-2xl font-bold tracking-tight text-white">Тарифы</h1>
-            <span class="rounded-full border border-emerald-400/20 bg-emerald-400/[0.08] px-2 py-0.5 text-[10px] font-semibold text-emerald-300">Финансы</span>
+            <span class="rounded-full border border-zinc-400/20 bg-zinc-400/[0.08] px-2 py-0.5 text-[10px] font-semibold text-zinc-300">Финансы</span>
         </div>
         <p class="mt-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/40">Хосты, тарифы и дополнительные опции</p>
     </div>
@@ -62,13 +62,13 @@
 
         <section class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
             <article class="relative flex min-h-[93px] flex-col overflow-hidden rounded-xl border border-white/[0.08] bg-white/[0.03] p-3">
-                <div class="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-emerald-400/[0.08] blur-2xl"></div>
+                <div class="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-zinc-400/[0.08] blur-2xl"></div>
                 <div class="relative flex items-start justify-between gap-2">
                     <div class="min-w-0">
                         <p class="text-[11px] font-medium uppercase tracking-wider text-white/60">Всего тарифов</p>
                         <p class="mt-1 text-xs text-white/60">На всех хостах</p>
                     </div>
-                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-400/[0.08] text-emerald-300"><i data-lucide="credit-card" class="h-4 w-4" aria-hidden="true"></i></span>
+                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-400/[0.08] text-zinc-300"><i data-lucide="credit-card" class="h-4 w-4" aria-hidden="true"></i></span>
                 </div>
                 <div class="relative mt-auto pt-2">
                     <p class="text-2xl font-semibold tracking-tight tabular-nums {% if ns.total_plans %}text-white{% else %}text-white/40{% endif %}">{{ ns.total_plans }}</p>
@@ -88,13 +88,13 @@
                 </div>
             </article>
             <article class="relative flex min-h-[93px] flex-col overflow-hidden rounded-xl border border-white/[0.08] bg-white/[0.03] p-3">
-                <div class="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-emerald-400/[0.08] blur-2xl"></div>
+                <div class="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-zinc-400/[0.08] blur-2xl"></div>
                 <div class="relative flex items-start justify-between gap-2">
                     <div class="min-w-0">
                         <p class="text-[11px] font-medium uppercase tracking-wider text-white/60">Средняя цена</p>
                         <p class="mt-1 text-xs text-white/60">По всем тарифам</p>
                     </div>
-                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-400/[0.08] text-emerald-300"><i data-lucide="banknote" class="h-4 w-4" aria-hidden="true"></i></span>
+                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-400/[0.08] text-zinc-300"><i data-lucide="banknote" class="h-4 w-4" aria-hidden="true"></i></span>
                 </div>
                 <div class="relative mt-auto pt-2">
                     <p class="text-2xl font-semibold tracking-tight tabular-nums {% if avg_price > 0 %}text-white{% else %}text-white/40{% endif %}">{{ avg_price|round(0)|int }}<span class="ml-0.5 align-baseline text-xs font-medium text-white/50">₽</span></p>
@@ -118,7 +118,7 @@
         <section class="flex flex-col gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-3 sm:p-4 lg:flex-row lg:items-center">
             <div class="relative min-w-0 flex-1">
                 <i data-lucide="search" class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/30" aria-hidden="true"></i>
-                <input id="tariff-search" type="text" placeholder="Поиск по названию тарифа..." autocomplete="off" class="w-full rounded-xl border border-white/[0.08] bg-black/30 py-2.5 pl-10 pr-4 text-sm text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-emerald-400/30" />
+                <input id="tariff-search" type="text" placeholder="Поиск по названию тарифа..." autocomplete="off" class="w-full rounded-xl border border-white/[0.08] bg-black/30 py-2.5 pl-10 pr-4 text-sm text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-zinc-400/30" />
             </div>
             <div class="soft-select min-w-0 lg:w-64" data-target="tariff-host-filter">
                 <button type="button" class="soft-select-toggle flex w-full items-center justify-between rounded-xl border border-white/[0.08] bg-black/30 px-3 py-2.5 text-left text-xs font-medium text-white/60 transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/60" id="tariff_host_filter_toggle">
@@ -180,7 +180,7 @@
                         </div>
                     </div>
                     <div class="flex justify-end md:col-span-2">
-                        <button type="submit" class="inline-flex items-center gap-2 rounded-xl border border-emerald-400/20 bg-emerald-400/[0.08] px-4 py-2 text-xs font-medium text-emerald-300 transition duration-150 hover:bg-emerald-400/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/60">
+                        <button type="submit" class="inline-flex items-center gap-2 rounded-xl border border-zinc-400/20 bg-zinc-400/[0.08] px-4 py-2 text-xs font-medium text-zinc-300 transition duration-150 hover:bg-zinc-400/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-300/60">
                             <i data-lucide="save" class="h-4 w-4" aria-hidden="true"></i>
                             Сохранить хост
                         </button>
@@ -204,7 +204,7 @@
                             <div class="flex items-center gap-2">
                                 <h4 class="truncate text-sm font-semibold tracking-tight text-white">{{ host.host_name }}</h4>
                                 {% if host.see is none or host.see == 1 %}
-                                <span class="shrink-0 rounded-full border border-emerald-400/20 bg-emerald-400/[0.08] px-1.5 py-0.5 text-[10px] font-medium text-emerald-300">Видим</span>
+                                <span class="shrink-0 rounded-full border border-zinc-400/20 bg-zinc-400/[0.08] px-1.5 py-0.5 text-[10px] font-medium text-zinc-300">Видим</span>
                                 {% else %}
                                 <span class="shrink-0 rounded-full border border-white/[0.08] bg-white/[0.03] px-1.5 py-0.5 text-[10px] font-medium text-white/50">Скрыт</span>
                                 {% endif %}
@@ -225,7 +225,7 @@
                             </button>
                             {% else %}
                             <input type="hidden" name="visible" value="1" />
-                            <button type="submit" class="inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/20 bg-emerald-400/[0.08] px-2.5 py-1.5 text-[11px] font-medium text-emerald-300 transition duration-150 hover:bg-emerald-400/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/60">
+                            <button type="submit" class="inline-flex items-center gap-1.5 rounded-lg border border-zinc-400/20 bg-zinc-400/[0.08] px-2.5 py-1.5 text-[11px] font-medium text-zinc-300 transition duration-150 hover:bg-zinc-400/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-300/60">
                                 <i data-lucide="eye" class="h-3.5 w-3.5" aria-hidden="true"></i>
                                 Показать
                             </button>
@@ -253,7 +253,7 @@
                             </div>
                             <div class="mt-auto space-y-2">
                                 <input type="text" name="host_url" value="{{ host.host_url or '' }}" placeholder="https://panel.example.com" class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-3 py-2 text-xs text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-sky-400/30" />
-                                <button type="submit" class="flex w-full items-center justify-center gap-1.5 rounded-lg border border-emerald-400/20 bg-emerald-400/[0.08] px-3 py-2 text-[11px] font-medium text-emerald-300 transition duration-150 hover:bg-emerald-400/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/60">
+                                <button type="submit" class="flex w-full items-center justify-center gap-1.5 rounded-lg border border-zinc-400/20 bg-zinc-400/[0.08] px-3 py-2 text-[11px] font-medium text-zinc-300 transition duration-150 hover:bg-zinc-400/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-300/60">
                                     <i data-lucide="save" class="h-3.5 w-3.5" aria-hidden="true"></i>
                                     Сохранить
                                 </button>
@@ -269,7 +269,7 @@
                             </div>
                             <div class="mt-auto space-y-2">
                                 <input type="text" name="new_host_name" value="{{ host.host_name }}" class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-3 py-2 text-xs text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-sky-400/30" />
-                                <button type="submit" class="flex w-full items-center justify-center gap-1.5 rounded-lg border border-emerald-400/20 bg-emerald-400/[0.08] px-3 py-2 text-[11px] font-medium text-emerald-300 transition duration-150 hover:bg-emerald-400/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/60">
+                                <button type="submit" class="flex w-full items-center justify-center gap-1.5 rounded-lg border border-zinc-400/20 bg-zinc-400/[0.08] px-3 py-2 text-[11px] font-medium text-zinc-300 transition duration-150 hover:bg-zinc-400/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-300/60">
                                     <i data-lucide="save" class="h-3.5 w-3.5" aria-hidden="true"></i>
                                     Сменить имя
                                 </button>
@@ -280,7 +280,7 @@
                             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
                             <input type="hidden" name="host_name" value="{{ host.host_name }}" />
                             <div class="mb-3 flex items-center gap-2">
-                                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-400/[0.08] text-emerald-300"><i data-lucide="palette" class="h-4 w-4" aria-hidden="true"></i></span>
+                                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-400/[0.08] text-zinc-300"><i data-lucide="palette" class="h-4 w-4" aria-hidden="true"></i></span>
                                 <label class="text-[10px] font-semibold uppercase tracking-[0.12em] text-white/50">Стиль кнопки</label>
                             </div>
                             <div class="mt-auto space-y-2">
@@ -289,12 +289,12 @@
                                     {% for val, lbl, cls in [('', '—', 'swatch-default'), ('danger', '🔴', 'swatch-danger'), ('success', '🟢', 'swatch-success'), ('primary', '🔵', 'swatch-primary')] %}
                                     <label class="cursor-pointer">
                                         <input type="radio" name="button_style" value="{{ val }}" class="peer sr-only" {% if cur_style == val %}checked{% endif %} />
-                                        <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 text-xs font-bold transition duration-150 peer-checked:border-emerald-400/60 peer-checked:ring-1 peer-checked:ring-emerald-400/60 peer-focus-visible:ring-2 peer-focus-visible:ring-emerald-300/60 {{ cls }}">{{ lbl }}</span>
+                                        <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 text-xs font-bold transition duration-150 peer-checked:border-zinc-400/60 peer-checked:ring-1 peer-checked:ring-zinc-400/60 peer-focus-visible:ring-2 peer-focus-visible:ring-zinc-300/60 {{ cls }}">{{ lbl }}</span>
                                     </label>
                                     {% endfor %}
                                 </div>
-                                <input type="text" name="icon_emoji_id" value="{{ host.icon_emoji_id or '' }}" placeholder="Emoji ID (опц.)" class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-3 py-2 text-xs text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-emerald-400/30" />
-                                <button type="submit" class="flex w-full items-center justify-center gap-1.5 rounded-lg border border-emerald-400/20 bg-emerald-400/[0.08] px-3 py-2 text-[11px] font-medium text-emerald-300 transition duration-150 hover:bg-emerald-400/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/60">
+                                <input type="text" name="icon_emoji_id" value="{{ host.icon_emoji_id or '' }}" placeholder="Emoji ID (опц.)" class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-3 py-2 text-xs text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-zinc-400/30" />
+                                <button type="submit" class="flex w-full items-center justify-center gap-1.5 rounded-lg border border-zinc-400/20 bg-zinc-400/[0.08] px-3 py-2 text-[11px] font-medium text-zinc-300 transition duration-150 hover:bg-zinc-400/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-300/60">
                                     <i data-lucide="save" class="h-3.5 w-3.5" aria-hidden="true"></i>
                                     Сохранить
                                 </button>
@@ -310,7 +310,7 @@
                             </div>
                             <div class="mt-auto space-y-2">
                                 <input type="text" name="host_subscription_url" value="{{ host.subscription_url or '' }}" placeholder="https://sub.example.com" class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-3 py-2 text-xs text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-sky-400/30" />
-                                <button type="submit" class="flex w-full items-center justify-center gap-1.5 rounded-lg border border-emerald-400/20 bg-emerald-400/[0.08] px-3 py-2 text-[11px] font-medium text-emerald-300 transition duration-150 hover:bg-emerald-400/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/60">
+                                <button type="submit" class="flex w-full items-center justify-center gap-1.5 rounded-lg border border-zinc-400/20 bg-zinc-400/[0.08] px-3 py-2 text-[11px] font-medium text-zinc-300 transition duration-150 hover:bg-zinc-400/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-300/60">
                                     <i data-lucide="save" class="h-3.5 w-3.5" aria-hidden="true"></i>
                                     Сохранить
                                 </button>
@@ -333,7 +333,7 @@
                                         <span id="strategy_label_{{ host.host_name }}">{{ strategy_labels[current_strategy] }}</span>
                                         <i data-lucide="chevron-down" class="h-4 w-4 text-white/30" aria-hidden="true"></i>
                                     </div>
-                                    <div class="absolute bottom-full left-0 right-0 z-50 mb-1 hidden overflow-hidden rounded-xl border border-white/10 bg-[#0b0f0e]/95 shadow-2xl backdrop-blur-xl group-focus-within/select:block">
+                                    <div class="absolute bottom-full left-0 right-0 z-50 mb-1 hidden overflow-hidden rounded-xl border border-white/10 bg-[#19191c]/95 shadow-2xl backdrop-blur-xl group-focus-within/select:block">
                                         <div class="p-1">
                                             {% for key, lbl in strategy_labels.items() %}
                                             <div onclick="selectTrafficStrategy('{{ host.host_name }}', '{{ key }}', '{{ lbl }}')" class="cursor-pointer rounded-lg px-3 py-2 text-xs text-white/60 transition-colors hover:bg-white/[0.06] hover:text-white">
@@ -343,7 +343,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <button type="submit" class="flex w-full items-center justify-center gap-1.5 rounded-lg border border-emerald-400/20 bg-emerald-400/[0.08] px-3 py-2 text-[11px] font-medium text-emerald-300 transition duration-150 hover:bg-emerald-400/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/60">
+                                <button type="submit" class="flex w-full items-center justify-center gap-1.5 rounded-lg border border-zinc-400/20 bg-zinc-400/[0.08] px-3 py-2 text-[11px] font-medium text-zinc-300 transition duration-150 hover:bg-zinc-400/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-300/60">
                                     <i data-lucide="save" class="h-3.5 w-3.5" aria-hidden="true"></i>
                                     Применить
                                 </button>
@@ -382,7 +382,7 @@
                                     </div>
                                 </div>
                                 <div class="mt-auto flex justify-end pt-1">
-                                    <button type="submit" class="inline-flex items-center justify-center gap-1.5 rounded-lg border border-emerald-400/20 bg-emerald-400/[0.08] px-3 py-2 text-[11px] font-medium text-emerald-300 transition duration-150 hover:bg-emerald-400/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/60">
+                                    <button type="submit" class="inline-flex items-center justify-center gap-1.5 rounded-lg border border-zinc-400/20 bg-zinc-400/[0.08] px-3 py-2 text-[11px] font-medium text-zinc-300 transition duration-150 hover:bg-zinc-400/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-300/60">
                                         <i data-lucide="save" class="h-3.5 w-3.5" aria-hidden="true"></i>
                                         Сохранить
                                     </button>
@@ -401,7 +401,7 @@
                                 </div>
                                 <span class="relative inline-flex shrink-0 items-center">
                                     <input type="checkbox" id="toggle-description-{{ host.host_name }}" onchange="toggleDescriptionForm('{{ host.host_name }}')" class="peer sr-only" {% if host.description %}checked{% endif %} />
-                                    <span class="block h-5 w-9 rounded-full bg-white/[0.08] transition-all after:absolute after:left-[2px] after:top-[2px] after:h-4 after:w-4 after:rounded-full after:bg-white after:transition-all after:content-[''] peer-checked:bg-emerald-500 peer-checked:after:translate-x-full peer-focus-visible:ring-2 peer-focus-visible:ring-emerald-300/60"></span>
+                                    <span class="block h-5 w-9 rounded-full bg-white/[0.08] transition-all after:absolute after:left-[2px] after:top-[2px] after:h-4 after:w-4 after:rounded-full after:bg-white after:transition-all after:content-[''] peer-checked:bg-zinc-500 peer-checked:after:translate-x-full peer-focus-visible:ring-2 peer-focus-visible:ring-zinc-300/60"></span>
                                 </span>
                             </label>
                             <div id="description-form-{{ host.host_name }}" class="{% if not host.description %}hidden{% endif %} mt-2 flex flex-1 flex-col border-t border-white/[0.06] pt-2">
@@ -410,7 +410,7 @@
                                     <input type="hidden" name="host_name" value="{{ host.host_name }}" />
                                     <textarea name="host_description" rows="4" placeholder="Введите HTML-описание для этого хоста..." class="w-full flex-1 resize-none rounded-lg border border-white/[0.08] bg-black/30 px-3 py-2 font-mono text-[11px] text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-violet-400/30">{{ host.description or '' }}</textarea>
                                     <div class="flex justify-end">
-                                        <button type="submit" class="inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/20 bg-emerald-400/[0.08] px-3 py-2 text-[11px] font-medium text-emerald-300 transition duration-150 hover:bg-emerald-400/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/60">
+                                        <button type="submit" class="inline-flex items-center gap-1.5 rounded-lg border border-zinc-400/20 bg-zinc-400/[0.08] px-3 py-2 text-[11px] font-medium text-zinc-300 transition duration-150 hover:bg-zinc-400/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-300/60">
                                             <i data-lucide="save" class="h-3.5 w-3.5" aria-hidden="true"></i>
                                             Сохранить
                                         </button>
@@ -451,7 +451,7 @@
                                 <div id="base-tier-edit-{{ host.host_name }}" class="hidden items-center gap-2 rounded-lg border border-sky-400/30 bg-black/30 px-3 py-1.5">
                                     <input type="number" id="base-tier-input-{{ host.host_name }}" value="{{ basen }}" min="1" class="w-12 border-b border-sky-400/30 bg-transparent px-1 text-center font-mono text-xs font-semibold text-sky-300 outline-none focus:border-sky-300" onkeydown="if(event.key === 'Enter') saveBaseTier('{{ host.host_name }}')" />
                                     <span class="whitespace-nowrap text-[10px] text-white/40">устр. — базовое</span>
-                                    <button type="button" onclick="saveBaseTier('{{ host.host_name }}')" class="ml-1 flex h-5 w-5 items-center justify-center rounded-md text-emerald-300 transition-colors hover:bg-emerald-400/10"><i data-lucide="check" class="h-3 w-3" aria-hidden="true"></i></button>
+                                    <button type="button" onclick="saveBaseTier('{{ host.host_name }}')" class="ml-1 flex h-5 w-5 items-center justify-center rounded-md text-zinc-300 transition-colors hover:bg-zinc-400/10"><i data-lucide="check" class="h-3 w-3" aria-hidden="true"></i></button>
                                 </div>
                                 {% for tier in host.device_tiers %}
                                 <div class="group flex cursor-pointer items-center gap-2 rounded-lg border border-white/[0.08] bg-black/20 px-3 py-2 transition duration-150" id="tier-display-{{ tier.tier_id }}" onclick="editExtraTier('{{ tier.tier_id }}')">
@@ -468,7 +468,7 @@
                                     <span class="text-[10px] text-white/30">—</span>
                                     <input type="number" id="tier-input-price-{{ tier.tier_id }}" value="{{ '%.0f'|format(tier.price) }}" min="0" class="w-10 border-b border-sky-400/30 bg-transparent px-1 text-center font-mono text-xs font-semibold text-white outline-none focus:border-sky-300" />
                                     <span class="whitespace-nowrap text-[10px] text-white/40">₽/шт</span>
-                                    <button type="button" onclick="saveExtraTier('{{ tier.tier_id }}')" class="ml-1 flex h-5 w-5 items-center justify-center rounded-md text-emerald-300 transition-colors hover:bg-emerald-400/10"><i data-lucide="check" class="h-3 w-3" aria-hidden="true"></i></button>
+                                    <button type="button" onclick="saveExtraTier('{{ tier.tier_id }}')" class="ml-1 flex h-5 w-5 items-center justify-center rounded-md text-zinc-300 transition-colors hover:bg-zinc-400/10"><i data-lucide="check" class="h-3 w-3" aria-hidden="true"></i></button>
                                 </div>
                                 {% endfor %}
                             </div>
@@ -502,7 +502,7 @@
                     <div class="rounded-xl border border-white/[0.08] bg-white/[0.03] p-3 transition duration-150">
                         <div class="flex flex-wrap items-center justify-between gap-3">
                             <div class="flex min-w-0 items-center gap-2">
-                                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-400/[0.08] text-emerald-300"><i data-lucide="database" class="h-4 w-4" aria-hidden="true"></i></span>
+                                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-400/[0.08] text-zinc-300"><i data-lucide="database" class="h-4 w-4" aria-hidden="true"></i></span>
                                 <div class="min-w-0">
                                     <h5 class="text-sm font-semibold tracking-tight text-white">Режим докупки трафика</h5>
                                     <p class="text-xs text-white/60">Дополнительные пакеты гигабайтов</p>
@@ -514,7 +514,7 @@
                                 </span>
                                 <label class="relative inline-flex cursor-pointer items-center">
                                     <input type="checkbox" class="peer sr-only" {% if host.traffic_mode == 'tiers' %}checked{% endif %} onchange="toggleTrafficMode('{{ host.host_name }}', this.checked)" />
-                                    <span class="block h-5 w-9 rounded-full bg-white/[0.08] transition-all after:absolute after:left-[2px] after:top-[2px] after:h-4 after:w-4 after:rounded-full after:bg-white after:transition-all after:content-[''] peer-checked:bg-emerald-500 peer-checked:after:translate-x-full peer-focus-visible:ring-2 peer-focus-visible:ring-emerald-300/60"></span>
+                                    <span class="block h-5 w-9 rounded-full bg-white/[0.08] transition-all after:absolute after:left-[2px] after:top-[2px] after:h-4 after:w-4 after:rounded-full after:bg-white after:transition-all after:content-[''] peer-checked:bg-zinc-500 peer-checked:after:translate-x-full peer-focus-visible:ring-2 peer-focus-visible:ring-zinc-300/60"></span>
                                 </label>
                             </div>
                         </div>
@@ -522,7 +522,7 @@
                             <div id="traffic-tiers-list-{{ host.host_name }}" class="mb-3 flex flex-wrap gap-2">
                                 {% for ttier in host.traffic_tiers %}
                                 <div class="group flex cursor-pointer items-center gap-2 rounded-lg border border-white/[0.08] bg-black/20 px-3 py-2 transition duration-150" id="traffic-tier-display-{{ ttier.tier_id }}" onclick="editTrafficTier('{{ ttier.tier_id }}')">
-                                    <span class="font-mono text-xs font-semibold tabular-nums text-emerald-300" id="traffic-tier-display-gb-{{ ttier.tier_id }}">+{{ ttier.traffic_gb }} ГБ</span>
+                                    <span class="font-mono text-xs font-semibold tabular-nums text-zinc-300" id="traffic-tier-display-gb-{{ ttier.tier_id }}">+{{ ttier.traffic_gb }} ГБ</span>
                                     <span class="text-[10px] text-white/30">—</span>
                                     <span class="font-mono text-xs font-semibold tabular-nums text-white" id="traffic-tier-display-price-{{ ttier.tier_id }}">{{ '%.0f'|format(ttier.price) }}₽/мес</span>
                                     <i data-lucide="pencil" class="ml-1 h-3 w-3 text-white/30 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true"></i>
@@ -530,26 +530,26 @@
                                         <i data-lucide="x" class="h-3 w-3" aria-hidden="true"></i>
                                     </button>
                                 </div>
-                                <div id="traffic-tier-edit-{{ ttier.tier_id }}" class="hidden items-center gap-2 rounded-lg border border-emerald-400/30 bg-black/30 px-3 py-1.5">
+                                <div id="traffic-tier-edit-{{ ttier.tier_id }}" class="hidden items-center gap-2 rounded-lg border border-zinc-400/30 bg-black/30 px-3 py-1.5">
                                     <span class="text-[10px] text-white/40">+</span>
-                                    <input type="number" id="traffic-tier-input-gb-{{ ttier.tier_id }}" value="{{ ttier.traffic_gb }}" min="1" class="w-12 border-b border-emerald-400/30 bg-transparent px-1 text-center font-mono text-xs font-semibold text-emerald-300 outline-none focus:border-emerald-300" />
+                                    <input type="number" id="traffic-tier-input-gb-{{ ttier.tier_id }}" value="{{ ttier.traffic_gb }}" min="1" class="w-12 border-b border-zinc-400/30 bg-transparent px-1 text-center font-mono text-xs font-semibold text-zinc-300 outline-none focus:border-zinc-300" />
                                     <span class="text-[10px] text-white/30">ГБ —</span>
-                                    <input type="number" id="traffic-tier-input-price-{{ ttier.tier_id }}" value="{{ '%.0f'|format(ttier.price) }}" min="0" class="w-12 border-b border-emerald-400/30 bg-transparent px-1 text-center font-mono text-xs font-semibold text-white outline-none focus:border-emerald-300" />
+                                    <input type="number" id="traffic-tier-input-price-{{ ttier.tier_id }}" value="{{ '%.0f'|format(ttier.price) }}" min="0" class="w-12 border-b border-zinc-400/30 bg-transparent px-1 text-center font-mono text-xs font-semibold text-white outline-none focus:border-zinc-300" />
                                     <span class="whitespace-nowrap text-[10px] text-white/40">₽/мес</span>
-                                    <button type="button" onclick="saveTrafficTier('{{ ttier.tier_id }}')" class="ml-1 flex h-5 w-5 items-center justify-center rounded-md text-emerald-300 transition-colors hover:bg-emerald-400/10"><i data-lucide="check" class="h-3 w-3" aria-hidden="true"></i></button>
+                                    <button type="button" onclick="saveTrafficTier('{{ ttier.tier_id }}')" class="ml-1 flex h-5 w-5 items-center justify-center rounded-md text-zinc-300 transition-colors hover:bg-zinc-400/10"><i data-lucide="check" class="h-3 w-3" aria-hidden="true"></i></button>
                                 </div>
                                 {% endfor %}
                             </div>
                             <div class="flex flex-col gap-2 sm:flex-row sm:items-end">
                                 <div class="min-w-0 flex-1 space-y-1">
                                     <label class="block text-[9px] font-semibold uppercase tracking-[0.12em] text-white/40">Пакет ГБ</label>
-                                    <input type="number" min="1" id="traffic-tier-gb-{{ host.host_name }}" placeholder="50" class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-2.5 py-1.5 text-[11px] text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-emerald-400/30" />
+                                    <input type="number" min="1" id="traffic-tier-gb-{{ host.host_name }}" placeholder="50" class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-2.5 py-1.5 text-[11px] text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-zinc-400/30" />
                                 </div>
                                 <div class="min-w-0 flex-1 space-y-1">
                                     <label class="block text-[9px] font-semibold uppercase tracking-[0.12em] text-white/40">Цена (₽/мес)</label>
-                                    <input type="number" min="0" step="1" id="traffic-tier-price-{{ host.host_name }}" placeholder="50" class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-2.5 py-1.5 text-[11px] text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-emerald-400/30" />
+                                    <input type="number" min="0" step="1" id="traffic-tier-price-{{ host.host_name }}" placeholder="50" class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-2.5 py-1.5 text-[11px] text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-zinc-400/30" />
                                 </div>
-                                <button type="button" onclick="addTrafficTier('{{ host.host_name }}')" class="inline-flex items-center justify-center gap-1.5 rounded-lg border border-emerald-400/20 bg-emerald-400/[0.08] px-3 py-2 text-[11px] font-medium text-emerald-300 transition duration-150 hover:bg-emerald-400/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/60">
+                                <button type="button" onclick="addTrafficTier('{{ host.host_name }}')" class="inline-flex items-center justify-center gap-1.5 rounded-lg border border-zinc-400/20 bg-zinc-400/[0.08] px-3 py-2 text-[11px] font-medium text-zinc-300 transition duration-150 hover:bg-zinc-400/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-300/60">
                                     <i data-lucide="plus" class="h-3.5 w-3.5" aria-hidden="true"></i>
                                     Добавить
                                 </button>
@@ -562,7 +562,7 @@
                                     </div>
                                     <label class="relative inline-flex shrink-0 cursor-pointer items-center">
                                         <input type="checkbox" id="traffic-no-choice-buy-{{ host.host_name }}" class="peer sr-only" {% if host.traffic_no_choice_buy %}checked{% endif %} onchange="toggleTrafficNoChoice('{{ host.host_name }}')" />
-                                        <span class="block h-5 w-9 rounded-full bg-white/[0.08] transition-all after:absolute after:left-[2px] after:top-[2px] after:h-4 after:w-4 after:rounded-full after:bg-white after:transition-all after:content-[''] peer-checked:bg-emerald-500 peer-checked:after:translate-x-full peer-focus-visible:ring-2 peer-focus-visible:ring-emerald-300/60"></span>
+                                        <span class="block h-5 w-9 rounded-full bg-white/[0.08] transition-all after:absolute after:left-[2px] after:top-[2px] after:h-4 after:w-4 after:rounded-full after:bg-white after:transition-all after:content-[''] peer-checked:bg-zinc-500 peer-checked:after:translate-x-full peer-focus-visible:ring-2 peer-focus-visible:ring-zinc-300/60"></span>
                                     </label>
                                 </div>
                                 <div class="flex items-center justify-between gap-3 border-t border-white/[0.06] pt-2">
@@ -572,7 +572,7 @@
                                     </div>
                                     <label class="relative inline-flex shrink-0 cursor-pointer items-center">
                                         <input type="checkbox" id="traffic-no-choice-renew-{{ host.host_name }}" class="peer sr-only" {% if host.traffic_no_choice_renew %}checked{% endif %} onchange="toggleTrafficNoChoice('{{ host.host_name }}')" />
-                                        <span class="block h-5 w-9 rounded-full bg-white/[0.08] transition-all after:absolute after:left-[2px] after:top-[2px] after:h-4 after:w-4 after:rounded-full after:bg-white after:transition-all after:content-[''] peer-checked:bg-emerald-500 peer-checked:after:translate-x-full peer-focus-visible:ring-2 peer-focus-visible:ring-emerald-300/60"></span>
+                                        <span class="block h-5 w-9 rounded-full bg-white/[0.08] transition-all after:absolute after:left-[2px] after:top-[2px] after:h-4 after:w-4 after:rounded-full after:bg-white after:transition-all after:content-[''] peer-checked:bg-zinc-500 peer-checked:after:translate-x-full peer-focus-visible:ring-2 peer-focus-visible:ring-zinc-300/60"></span>
                                     </label>
                                 </div>
                             </div>
@@ -580,9 +580,9 @@
                     </div>
 
                     <div class="plans-shell relative overflow-hidden rounded-xl border border-white/[0.08] bg-white/[0.03] p-3 transition duration-150 sm:p-4">
-                        <div class="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-emerald-400/[0.08] blur-3xl"></div>
+                        <div class="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-zinc-400/[0.08] blur-3xl"></div>
                         <div class="relative mb-3 flex flex-wrap items-center gap-2">
-                            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-400/[0.08] text-emerald-300"><i data-lucide="credit-card" class="h-4 w-4" aria-hidden="true"></i></span>
+                            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-400/[0.08] text-zinc-300"><i data-lucide="credit-card" class="h-4 w-4" aria-hidden="true"></i></span>
                             <div class="min-w-0">
                                 <h5 class="text-sm font-semibold tracking-tight text-white">Тарифы хоста</h5>
                                 <p class="text-xs text-white/60">{{ plans_count }} {{ 'тариф' if plans_count % 10 == 1 and plans_count % 100 != 11 else ('тарифа' if plans_count % 10 in [2, 3, 4] and plans_count % 100 not in [12, 13, 14] else 'тарифов') }}</p>
@@ -593,7 +593,7 @@
                         <div id="plans-grid-{{ host.host_name }}" class="relative grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
                             {% for plan in host.plans %}
                             <div id="plan-card-{{ plan.plan_id }}" data-plan-name="{{ plan.plan_name }}" class="plan-card group/plan relative flex flex-col overflow-hidden rounded-xl border border-white/[0.08] bg-black/20 p-2.5 transition duration-150">
-                                <div class="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-emerald-400/[0.08] blur-2xl"></div>
+                                <div class="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-zinc-400/[0.08] blur-2xl"></div>
                                 <div id="view-plan-{{ plan.plan_id }}" class="relative flex flex-1 flex-col">
                                     <div class="min-w-0">
                                         <h6 class="truncate text-xs font-semibold tracking-tight text-white" title="{{ plan.plan_name }}">{{ plan.plan_name }}</h6>
@@ -632,27 +632,27 @@
                                 <div id="edit-plan-{{ plan.plan_id }}" class="relative hidden flex-1 flex-col">
                                     <form action="{{ url_for('update_plan_route', plan_id=plan.plan_id) }}" method="post" class="flex flex-1 flex-col gap-2">
                                         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
-                                        <input type="text" name="plan_name" value="{{ plan.plan_name }}" placeholder="Название" required class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-2 py-1.5 text-[11px] text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-emerald-400/30" />
+                                        <input type="text" name="plan_name" value="{{ plan.plan_name }}" placeholder="Название" required class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-2 py-1.5 text-[11px] text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-zinc-400/30" />
                                         <div class="grid grid-cols-2 gap-1.5">
-                                            <input type="number" name="months" value="{{ plan.months }}" placeholder="Мес." required class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-2 py-1.5 text-[11px] text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-emerald-400/30" />
-                                            <input type="number" name="price" value="{{ plan.price }}" placeholder="Цена" required class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-2 py-1.5 text-[11px] text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-emerald-400/30" />
+                                            <input type="number" name="months" value="{{ plan.months }}" placeholder="Мес." required class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-2 py-1.5 text-[11px] text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-zinc-400/30" />
+                                            <input type="number" name="price" value="{{ plan.price }}" placeholder="Цена" required class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-2 py-1.5 text-[11px] text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-zinc-400/30" />
                                         </div>
                                         <div class="grid grid-cols-2 gap-1.5">
-                                            <input type="number" name="traffic_limit_gb" value="{{ plan.traffic_limit_gb if plan.traffic_limit_gb is not none else '' }}" placeholder="ГБ (0=∞)" class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-2 py-1.5 text-[11px] text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-emerald-400/30" />
-                                            <input type="number" name="hwid_limit" value="{{ plan.hwid_limit if plan.hwid_limit is not none else '' }}" placeholder="HWID" class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-2 py-1.5 text-[11px] text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-emerald-400/30" />
+                                            <input type="number" name="traffic_limit_gb" value="{{ plan.traffic_limit_gb if plan.traffic_limit_gb is not none else '' }}" placeholder="ГБ (0=∞)" class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-2 py-1.5 text-[11px] text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-zinc-400/30" />
+                                            <input type="number" name="hwid_limit" value="{{ plan.hwid_limit if plan.hwid_limit is not none else '' }}" placeholder="HWID" class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-2 py-1.5 text-[11px] text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-zinc-400/30" />
                                         </div>
                                         <div class="flex flex-wrap items-center gap-1.5">
                                             {% set p_style = plan.button_style or '' %}
                                             {% for val, lbl, cls in [('', '—', 'swatch-default'), ('danger', '🔴', 'swatch-danger'), ('success', '🟢', 'swatch-success'), ('primary', '🔵', 'swatch-primary')] %}
                                             <label class="cursor-pointer">
                                                 <input type="radio" name="button_style" value="{{ val }}" class="peer sr-only" {% if p_style == val %}checked{% endif %} />
-                                                <span class="inline-flex h-5 w-5 items-center justify-center rounded border border-white/10 text-[9px] font-bold transition duration-150 peer-checked:border-emerald-400/60 peer-checked:ring-1 peer-checked:ring-emerald-400/60 peer-focus-visible:ring-2 peer-focus-visible:ring-emerald-300/60 {{ cls }}">{{ lbl }}</span>
+                                                <span class="inline-flex h-5 w-5 items-center justify-center rounded border border-white/10 text-[9px] font-bold transition duration-150 peer-checked:border-zinc-400/60 peer-checked:ring-1 peer-checked:ring-zinc-400/60 peer-focus-visible:ring-2 peer-focus-visible:ring-zinc-300/60 {{ cls }}">{{ lbl }}</span>
                                             </label>
                                             {% endfor %}
                                         </div>
-                                        <input type="text" name="icon_emoji_id" value="{{ plan.icon_emoji_id or '' }}" placeholder="Emoji ID (опц.)" class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-2 py-1.5 text-[10px] text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-emerald-400/30" />
+                                        <input type="text" name="icon_emoji_id" value="{{ plan.icon_emoji_id or '' }}" placeholder="Emoji ID (опц.)" class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-2 py-1.5 text-[10px] text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-zinc-400/30" />
                                         <div class="mt-auto grid grid-cols-2 gap-1.5 pt-1">
-                                            <button type="submit" class="flex items-center justify-center rounded-lg border border-emerald-400/20 bg-emerald-400/[0.08] px-2 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-300 transition duration-150 hover:bg-emerald-400/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/60">ОК</button>
+                                            <button type="submit" class="flex items-center justify-center rounded-lg border border-zinc-400/20 bg-zinc-400/[0.08] px-2 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-300 transition duration-150 hover:bg-zinc-400/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-300/60">ОК</button>
                                             <button type="button" onclick="document.getElementById('edit-plan-{{ plan.plan_id }}').classList.add('hidden'); document.getElementById('view-plan-{{ plan.plan_id }}').classList.remove('hidden')" class="flex items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03] px-2 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-white/60 transition duration-150 hover:bg-white/[0.06] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60">Отмена</button>
                                         </div>
                                     </form>
@@ -673,23 +673,23 @@
                                 <input type="hidden" name="host_name" value="{{ host.host_name }}" />
                                 <div class="space-y-1 sm:col-span-2 xl:col-span-2">
                                     <label class="block text-[9px] font-semibold uppercase tracking-[0.12em] text-white/40">Название</label>
-                                    <input type="text" name="plan_name" placeholder="Pro Plan" required class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-3 py-2 text-xs text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-emerald-400/30" />
+                                    <input type="text" name="plan_name" placeholder="Pro Plan" required class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-3 py-2 text-xs text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-zinc-400/30" />
                                 </div>
                                 <div class="space-y-1">
                                     <label class="block text-[9px] font-semibold uppercase tracking-[0.12em] text-white/40">Месяцев</label>
-                                    <input type="number" name="months" placeholder="12" required class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-3 py-2 text-xs text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-emerald-400/30" />
+                                    <input type="number" name="months" placeholder="12" required class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-3 py-2 text-xs text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-zinc-400/30" />
                                 </div>
                                 <div class="space-y-1">
                                     <label class="block text-[9px] font-semibold uppercase tracking-[0.12em] text-white/40">Цена (₽)</label>
-                                    <input type="number" name="price" placeholder="500" required class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-3 py-2 text-xs text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-emerald-400/30" />
+                                    <input type="number" name="price" placeholder="500" required class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-3 py-2 text-xs text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-zinc-400/30" />
                                 </div>
                                 <div class="space-y-1">
                                     <label class="block text-[9px] font-semibold uppercase tracking-[0.12em] text-white/40">Трафик (ГБ)</label>
-                                    <input type="number" name="traffic_limit_gb" placeholder="100" class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-3 py-2 text-xs text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-emerald-400/30" />
+                                    <input type="number" name="traffic_limit_gb" placeholder="100" class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-3 py-2 text-xs text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-zinc-400/30" />
                                 </div>
                                 <div class="space-y-1">
                                     <label class="block text-[9px] font-semibold uppercase tracking-[0.12em] text-white/40">HWID</label>
-                                    <input type="number" name="hwid_limit" placeholder="1" class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-3 py-2 text-xs text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-emerald-400/30" />
+                                    <input type="number" name="hwid_limit" placeholder="1" class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-3 py-2 text-xs text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-zinc-400/30" />
                                 </div>
                                 <div class="space-y-1">
                                     <label class="block text-[9px] font-semibold uppercase tracking-[0.12em] text-white/40">Стиль</label>
@@ -697,16 +697,16 @@
                                         {% for val, lbl, cls in [('', '—', 'swatch-default'), ('danger', '🔴', 'swatch-danger'), ('success', '🟢', 'swatch-success'), ('primary', '🔵', 'swatch-primary')] %}
                                         <label class="cursor-pointer">
                                             <input type="radio" name="button_style" value="{{ val }}" class="peer sr-only" {% if val == '' %}checked{% endif %} />
-                                            <span class="inline-flex h-6 w-6 items-center justify-center rounded-md border border-white/10 text-[10px] font-bold transition duration-150 peer-checked:border-emerald-400/60 peer-checked:ring-1 peer-checked:ring-emerald-400/60 peer-focus-visible:ring-2 peer-focus-visible:ring-emerald-300/60 {{ cls }}">{{ lbl }}</span>
+                                            <span class="inline-flex h-6 w-6 items-center justify-center rounded-md border border-white/10 text-[10px] font-bold transition duration-150 peer-checked:border-zinc-400/60 peer-checked:ring-1 peer-checked:ring-zinc-400/60 peer-focus-visible:ring-2 peer-focus-visible:ring-zinc-300/60 {{ cls }}">{{ lbl }}</span>
                                         </label>
                                         {% endfor %}
                                     </div>
                                 </div>
                                 <div class="space-y-1">
                                     <label class="block text-[9px] font-semibold uppercase tracking-[0.12em] text-white/40">Emoji ID</label>
-                                    <input type="text" name="icon_emoji_id" placeholder="Emoji ID" class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-3 py-2 text-xs text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-emerald-400/30" />
+                                    <input type="text" name="icon_emoji_id" placeholder="Emoji ID" class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-3 py-2 text-xs text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-zinc-400/30" />
                                 </div>
-                                <button type="submit" class="flex w-full items-center justify-center gap-1.5 rounded-lg border border-emerald-400/20 bg-emerald-400/[0.08] px-4 py-2 text-[11px] font-medium text-emerald-300 transition duration-150 hover:bg-emerald-400/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/60 sm:col-span-2 lg:col-span-1">
+                                <button type="submit" class="flex w-full items-center justify-center gap-1.5 rounded-lg border border-zinc-400/20 bg-zinc-400/[0.08] px-4 py-2 text-[11px] font-medium text-zinc-300 transition duration-150 hover:bg-zinc-400/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-300/60 sm:col-span-2 lg:col-span-1">
                                     <i data-lucide="plus" class="h-3.5 w-3.5" aria-hidden="true"></i>
                                     Добавить
                                 </button>
@@ -768,7 +768,7 @@
                             hiddenInput.value = newVal;
 
                             if (newVal === '1') {
-                                btn.className = "inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/20 bg-emerald-400/[0.08] px-2.5 py-1.5 text-[11px] font-medium text-emerald-300 transition duration-150 hover:bg-emerald-400/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/60";
+                                btn.className = "inline-flex items-center gap-1.5 rounded-lg border border-zinc-400/20 bg-zinc-400/[0.08] px-2.5 py-1.5 text-[11px] font-medium text-zinc-300 transition duration-150 hover:bg-zinc-400/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-300/60";
                                 btn.innerHTML = '<i data-lucide="eye" class="h-3.5 w-3.5" aria-hidden="true"></i>Показать';
                             } else {
                                 btn.className = "inline-flex items-center gap-1.5 rounded-lg border border-amber-400/20 bg-amber-400/[0.08] px-2.5 py-1.5 text-[11px] font-medium text-amber-300 transition duration-150 hover:bg-amber-400/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/60";
@@ -1102,11 +1102,11 @@
         const style = escapeAttr(plan.button_style || '');
         const emoji = escapeAttr(plan.icon_emoji_id || '');
         const swatches = [['', '—', 'swatch-default'], ['danger', '🔴', 'swatch-danger'], ['success', '🟢', 'swatch-success'], ['primary', '🔵', 'swatch-primary']]
-            .map(([val, lbl, cls]) => `<label class="cursor-pointer"><input type="radio" name="button_style" value="${val}" class="peer sr-only" ${style === val ? 'checked' : ''} /><span class="inline-flex h-5 w-5 items-center justify-center rounded border border-white/10 text-[9px] font-bold transition duration-150 peer-checked:border-emerald-400/60 peer-checked:ring-1 peer-checked:ring-emerald-400/60 peer-focus-visible:ring-2 peer-focus-visible:ring-emerald-300/60 ${cls}">${lbl}</span></label>`)
+            .map(([val, lbl, cls]) => `<label class="cursor-pointer"><input type="radio" name="button_style" value="${val}" class="peer sr-only" ${style === val ? 'checked' : ''} /><span class="inline-flex h-5 w-5 items-center justify-center rounded border border-white/10 text-[9px] font-bold transition duration-150 peer-checked:border-zinc-400/60 peer-checked:ring-1 peer-checked:ring-zinc-400/60 peer-focus-visible:ring-2 peer-focus-visible:ring-zinc-300/60 ${cls}">${lbl}</span></label>`)
             .join('');
         return `
         <div id="plan-card-${plan.plan_id}" data-plan-name="${planName}" class="plan-card group/plan relative flex flex-col overflow-hidden rounded-xl border border-white/[0.08] bg-black/20 p-2.5 transition duration-150">
-            <div class="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-emerald-400/[0.08] blur-2xl"></div>
+            <div class="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-zinc-400/[0.08] blur-2xl"></div>
             <div id="view-plan-${plan.plan_id}" class="relative flex flex-1 flex-col">
                 <div class="min-w-0">
                     <h6 class="truncate text-xs font-semibold tracking-tight text-white" title="${planName}">${planName}</h6>
@@ -1145,19 +1145,19 @@
             <div id="edit-plan-${plan.plan_id}" class="relative hidden flex-1 flex-col">
                 <form action="/update-plan/${plan.plan_id}" method="post" class="flex flex-1 flex-col gap-2">
                     <input type="hidden" name="csrf_token" value="${csrfToken}" />
-                    <input type="text" name="plan_name" value="${planName}" placeholder="Название" required class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-2 py-1.5 text-[11px] text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-emerald-400/30" />
+                    <input type="text" name="plan_name" value="${planName}" placeholder="Название" required class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-2 py-1.5 text-[11px] text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-zinc-400/30" />
                     <div class="grid grid-cols-2 gap-1.5">
-                        <input type="number" name="months" value="${plan.months}" placeholder="Мес." required class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-2 py-1.5 text-[11px] text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-emerald-400/30" />
-                        <input type="number" name="price" value="${price}" placeholder="Цена" required class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-2 py-1.5 text-[11px] text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-emerald-400/30" />
+                        <input type="number" name="months" value="${plan.months}" placeholder="Мес." required class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-2 py-1.5 text-[11px] text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-zinc-400/30" />
+                        <input type="number" name="price" value="${price}" placeholder="Цена" required class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-2 py-1.5 text-[11px] text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-zinc-400/30" />
                     </div>
                     <div class="grid grid-cols-2 gap-1.5">
-                        <input type="number" name="traffic_limit_gb" value="${plan.traffic_limit_gb ?? ''}" placeholder="ГБ (0=∞)" class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-2 py-1.5 text-[11px] text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-emerald-400/30" />
-                        <input type="number" name="hwid_limit" value="${plan.hwid_limit ?? ''}" placeholder="HWID" class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-2 py-1.5 text-[11px] text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-emerald-400/30" />
+                        <input type="number" name="traffic_limit_gb" value="${plan.traffic_limit_gb ?? ''}" placeholder="ГБ (0=∞)" class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-2 py-1.5 text-[11px] text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-zinc-400/30" />
+                        <input type="number" name="hwid_limit" value="${plan.hwid_limit ?? ''}" placeholder="HWID" class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-2 py-1.5 text-[11px] text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-zinc-400/30" />
                     </div>
                     <div class="flex flex-wrap items-center gap-1.5">${swatches}</div>
-                    <input type="text" name="icon_emoji_id" value="${emoji}" placeholder="Emoji ID (опц.)" class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-2 py-1.5 text-[10px] text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-emerald-400/30" />
+                    <input type="text" name="icon_emoji_id" value="${emoji}" placeholder="Emoji ID (опц.)" class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-2 py-1.5 text-[10px] text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-zinc-400/30" />
                     <div class="mt-auto grid grid-cols-2 gap-1.5 pt-1">
-                        <button type="submit" class="flex items-center justify-center rounded-lg border border-emerald-400/20 bg-emerald-400/[0.08] px-2 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-300 transition duration-150 hover:bg-emerald-400/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/60">ОК</button>
+                        <button type="submit" class="flex items-center justify-center rounded-lg border border-zinc-400/20 bg-zinc-400/[0.08] px-2 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-300 transition duration-150 hover:bg-zinc-400/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-300/60">ОК</button>
                         <button type="button" onclick="document.getElementById('edit-plan-${plan.plan_id}').classList.add('hidden'); document.getElementById('view-plan-${plan.plan_id}').classList.remove('hidden')" class="flex items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03] px-2 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-white/60 transition duration-150 hover:bg-white/[0.06] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60">Отмена</button>
                     </div>
                 </form>
@@ -1236,7 +1236,7 @@
         const roundedPrice = Math.round(price);
         list.insertAdjacentHTML('beforeend', `
             <div class="group flex cursor-pointer items-center gap-2 rounded-lg border border-white/[0.08] bg-black/20 px-3 py-2 transition duration-150" id="traffic-tier-display-${tierId}">
-                <span class="font-mono text-xs font-semibold tabular-nums text-emerald-300" id="traffic-tier-display-gb-${tierId}">+${gb} ГБ</span>
+                <span class="font-mono text-xs font-semibold tabular-nums text-zinc-300" id="traffic-tier-display-gb-${tierId}">+${gb} ГБ</span>
                 <span class="text-[10px] text-white/30">—</span>
                 <span class="font-mono text-xs font-semibold tabular-nums text-white" id="traffic-tier-display-price-${tierId}">${roundedPrice}₽/мес</span>
                 <i data-lucide="pencil" class="ml-1 h-3 w-3 text-white/30 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true"></i>
@@ -1244,13 +1244,13 @@
                     <i data-lucide="x" class="h-3 w-3" aria-hidden="true"></i>
                 </button>
             </div>
-            <div id="traffic-tier-edit-${tierId}" class="hidden items-center gap-2 rounded-lg border border-emerald-400/30 bg-black/30 px-3 py-1.5">
+            <div id="traffic-tier-edit-${tierId}" class="hidden items-center gap-2 rounded-lg border border-zinc-400/30 bg-black/30 px-3 py-1.5">
                 <span class="text-[10px] text-white/40">+</span>
-                <input type="number" id="traffic-tier-input-gb-${tierId}" value="${gb}" min="1" class="w-12 border-b border-emerald-400/30 bg-transparent px-1 text-center font-mono text-xs font-semibold text-emerald-300 outline-none focus:border-emerald-300" />
+                <input type="number" id="traffic-tier-input-gb-${tierId}" value="${gb}" min="1" class="w-12 border-b border-zinc-400/30 bg-transparent px-1 text-center font-mono text-xs font-semibold text-zinc-300 outline-none focus:border-zinc-300" />
                 <span class="text-[10px] text-white/30">ГБ —</span>
-                <input type="number" id="traffic-tier-input-price-${tierId}" value="${roundedPrice}" min="0" class="w-12 border-b border-emerald-400/30 bg-transparent px-1 text-center font-mono text-xs font-semibold text-white outline-none focus:border-emerald-300" />
+                <input type="number" id="traffic-tier-input-price-${tierId}" value="${roundedPrice}" min="0" class="w-12 border-b border-zinc-400/30 bg-transparent px-1 text-center font-mono text-xs font-semibold text-white outline-none focus:border-zinc-300" />
                 <span class="whitespace-nowrap text-[10px] text-white/40">₽/мес</span>
-                <button type="button" class="ml-1 flex h-5 w-5 items-center justify-center rounded-md text-emerald-300 transition-colors hover:bg-emerald-400/10" data-tier-save>
+                <button type="button" class="ml-1 flex h-5 w-5 items-center justify-center rounded-md text-zinc-300 transition-colors hover:bg-zinc-400/10" data-tier-save>
                     <i data-lucide="check" class="h-3 w-3" aria-hidden="true"></i>
                 </button>
             </div>`);
@@ -1418,7 +1418,7 @@
                 <span class="text-[10px] text-white/30">—</span>
                 <input type="number" id="tier-input-price-${tierId}" value="${roundedPrice}" min="0" class="w-10 border-b border-sky-400/30 bg-transparent px-1 text-center font-mono text-xs font-semibold text-white outline-none focus:border-sky-300" />
                 <span class="whitespace-nowrap text-[10px] text-white/40">₽/шт</span>
-                <button type="button" class="ml-1 flex h-5 w-5 items-center justify-center rounded-md text-emerald-300 transition-colors hover:bg-emerald-400/10" data-tier-save>
+                <button type="button" class="ml-1 flex h-5 w-5 items-center justify-center rounded-md text-zinc-300 transition-colors hover:bg-zinc-400/10" data-tier-save>
                     <i data-lucide="check" class="h-3 w-3" aria-hidden="true"></i>
                 </button>
             </div>`);

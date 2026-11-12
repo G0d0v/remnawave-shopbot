@@ -1,7 +1,7 @@
 from typing import Any
 from fastapi import FastAPI, Request
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import HTMLResponse, FileResponse
+from fastapi.responses import HTMLResponse, FileResponse, JSONResponse
 import aiohttp
 from shop_bot.data_manager.remnawave_repository import get_setting, get_user_keys, get_msk_time, get_webapp_settings, get_user, get_referral_count, get_all_hosts, list_squads, get_plans_for_host
 import os
@@ -186,6 +186,9 @@ def _build_yoomoney_link(receiver: str, amount_rub: Decimal, label: str, descrip
     return base + "?" + urlencode(params)
 
 app = FastAPI()
+
+from shop_bot.design import public as visual_design
+visual_design.install(app)
 
 country_flags_font = os.path.join(os.path.dirname(__file__), "module", "TwemojiCountryFlags.woff2")
 
@@ -1272,6 +1275,10 @@ async def _apply_live_key_stats(keys: list[dict], now: datetime) -> list:
 
 async def _render_main_page(user_id: int):
     webapp_settings = get_webapp_settings()
+    if webapp_settings.get("webapp_theme") == "onyx":
+        if not webapp_settings.get("webapp_enable"):
+            return HTMLResponse(content="WebApp отключён", status_code=403)
+        return await visual_design.main_response(user_id)
     
     # 1. Check if Webapp is enabled
     if not webapp_settings.get("webapp_enable"):
@@ -1388,6 +1395,13 @@ async def _render_main_page(user_id: int):
 @app.get("/", response_class=HTMLResponse)
 async def index(request: Request, user_id: int | None = None, token: str | None = None):
     try:
+        if visual_design.enabled():
+            from shop_bot.data_manager import database
+            token = token or visual_design.session_token(request)
+            authenticated = database.get_user_by_auth_token(token) if token else None
+            if authenticated and not authenticated.get("is_banned"):
+                return await visual_design.main_response(authenticated["telegram_id"])
+            return visual_design.login_response()
         # 1. Authorize by Token (query param)
         if token:
             from shop_bot.data_manager import database
@@ -1613,9 +1627,18 @@ async def api_create_token(req: TokenRequest):
 
     user_id = user_data.get("id")
     from shop_bot.data_manager import database
+    if type(user_id) is not int or user_id <= 0:
+        return {"ok": False, "error": "Invalid Telegram user"}
     
     # Check ban status
     user = get_user(user_id)
+    if not user:
+        # A verified Telegram Mini App may be opened before the first /start.
+        database.register_user_if_not_exists(
+            user_id, user_data.get('username'), None,
+            first_name=user_data.get('first_name'),
+        )
+        user = get_user(user_id)
     if user and user.get('is_banned'):
         return {"ok": False, "error": "Access denied"}
     
@@ -1896,7 +1919,7 @@ async def api_get_payment_methods(req: PaymentMethodsRequest):
 
 
 @app.post("/api/create-payment")
-async def api_create_payment(req: CreatePaymentRequest):
+async def api_create_payment(req: CreatePaymentRequest, request: Request):
     try:
         user_id = req.user_id
         plan_id = req.plan_id
@@ -1923,8 +1946,28 @@ async def api_create_payment(req: CreatePaymentRequest):
         tier_device_count = req.tier_device_count
         tier_price_per_month = req.tier_price or 0
         traffic_price_per_month = req.traffic_price or 0
+
+        if method_id=='pay_rollypay':
+            from shop_bot.data_manager import database as price_db
+            if req.action not in {'new','extend'} or (plan.get('host_name') and plan['host_name']!=req.host_name):
+                return {'ok':False,'error':'Тариф не соответствует выбранному серверу'}
+            if req.action=='extend':
+                owned_key=get_key_by_id(req.key_id) if req.key_id else None
+                if not owned_key or owned_key.get('user_id')!=user_id or owned_key.get('host_name')!=req.host_name:
+                    return {'ok':False,'error':'Ключ не найден'}
+            # The browser selects IDs/counts; it never determines the surcharge.
+            tier_price_per_month=0.0;traffic_price_per_month=0.0
+            if tier_device_count is not None:
+                selected=next((r for r in get_device_tiers(req.host_name) if r['device_count']==tier_device_count),None)
+                if not selected:return {'ok':False,'error':'Лимит устройств недоступен'}
+                base=int(price_db.get_setting('base_device_'+str(req.host_name)) or 1)
+                tier_price_per_month=max(0,tier_device_count-base)*float(selected['price'])
+            if req.traffic_tier_id:
+                selected=price_db.get_traffic_tier_by_id(req.traffic_tier_id)
+                if not selected or selected.get('host_name')!=req.host_name:return {'ok':False,'error':'Пакет трафика недоступен'}
+                traffic_price_per_month=float(selected['price'])
         
-        if tier_price_per_month == 0:
+        if tier_price_per_month == 0 and method_id!='pay_rollypay':
             tier_device_count = None
         
         if req.action == 'extend' and req.key_id:
@@ -2004,6 +2047,23 @@ async def api_create_payment(req: CreatePaymentRequest):
         
         action_name = req.action
         
+        # --- RollyPay ---
+        if method_id == 'pay_rollypay':
+            from shop_bot.data_manager import database as auth_db
+            identity=getattr(request.state,'design_user',None) or auth_db.get_user_by_auth_token(visual_design.session_token(request))
+            if not identity or identity.get('is_banned') or identity['telegram_id']!=user_id:return JSONResponse({'ok':False,'error':'Нет доступа'},status_code=403)
+            from shop_bot.modules.rollypay import create_payment as create_rollypay_payment, RollyPayError
+            pid=str(uuid.uuid4())
+            meta={'user_id':user_id,'months':months,'price':float(final_price),'action':action_name,
+                  'key_id':req.key_id,'host_name':req.host_name,'plan_id':plan_id,
+                  'payment_method':'RollyPay','payment_id':pid,'tier_device_count':tier_device_count,
+                  'traffic_tier_id':req.traffic_tier_id,'promo_code':req.promo_code}
+            try:
+                create_payload_pending(pid,user_id,float(final_price),meta)
+                url=await create_rollypay_payment(pid,user_id,round(final_price,2),meta)
+                return {'ok':True,'payment_url':url,'payment_id':pid,'message':'Счёт RollyPay создан'}
+            except (RollyPayError,ValueError):return {'ok':False,'error':'Не удалось создать счёт RollyPay. Попробуйте позже.'}
+
         # --- YooKassa ---
         if method_id == "pay_yookassa":
             shop_id, secret = get_setting("yookassa_shop_id"), get_setting("yookassa_secret_key")
@@ -2355,8 +2415,16 @@ class CheckPaymentRequest(BaseModel):
     payment_id: str
 
 @app.post("/api/check-payment")
-async def api_check_payment(req: CheckPaymentRequest):
+async def api_check_payment(req: CheckPaymentRequest, request: Request):
     try:
+        from shop_bot.modules.rollypay import order_for as rollypay_order,check_payment as check_rollypay_payment,RollyPayError
+        order=rollypay_order(req.payment_id)
+        if order:
+            from shop_bot.data_manager import database as auth_db
+            identity=getattr(request.state,'design_user',None) or auth_db.get_user_by_auth_token(visual_design.session_token(request))
+            if not identity or identity.get('is_banned') or identity['telegram_id']!=order['user_id']:return JSONResponse({'ok':False,'error':'Нет доступа'},status_code=403)
+            try:return await check_rollypay_payment(req.payment_id,order['user_id'])
+            except RollyPayError:return {'ok':False,'error':'Не удалось проверить RollyPay. Попробуйте позже.'}
         if not req.payment_id or req.payment_id == "undefined" or req.payment_id == "null":
             return {"ok": False, "error": "Invalid payment_id"}
             
@@ -2732,6 +2800,8 @@ async def dynamic_route(request: Request, path_param: str):
                     return _render_banned_page(webapp_settings)
                 return await _render_main_page(user['telegram_id'])
             else:
+                if visual_design.enabled():
+                    return visual_design.login_response()
                 # Token not valid or expired -> Render Login Page
                 p = get_webapp_template_path("login.html")
                 if p is not None:

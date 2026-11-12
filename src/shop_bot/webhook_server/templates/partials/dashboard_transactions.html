@@ -1,5 +1,5 @@
 {% macro user_cell(username, user_id, color='emerald') %}
-    {% if color == 'sky' %}{% set avatar = 'bg-sky-400/[0.08] text-sky-300' %}{% elif color == 'amber' %}{% set avatar = 'bg-amber-400/[0.08] text-amber-300' %}{% elif color == 'indigo' %}{% set avatar = 'bg-indigo-400/[0.08] text-indigo-300' %}{% else %}{% set avatar = 'bg-emerald-400/[0.08] text-emerald-300' %}{% endif %}
+    {% if color == 'sky' %}{% set avatar = 'bg-sky-400/[0.08] text-sky-300' %}{% elif color == 'amber' %}{% set avatar = 'bg-amber-400/[0.08] text-amber-300' %}{% elif color == 'indigo' %}{% set avatar = 'bg-indigo-400/[0.08] text-indigo-300' %}{% else %}{% set avatar = 'bg-zinc-400/[0.08] text-zinc-300' %}{% endif %}
     <div class="flex min-w-0 items-center gap-2">
         <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full {{ avatar }} text-xs font-medium uppercase">{{ (username or 'U')[0]|upper }}</span>
         <span class="min-w-0"><span class="block truncate text-sm text-white/80 demo-blur-username">{% if username %}@{{ username }}{% else %}User {{ user_id }}{% endif %}</span>{% if username %}<span class="block truncate font-mono text-xs text-white/60">{{ user_id }}</span>{% endif %}</span>
@@ -12,8 +12,8 @@
     {% elif method == 'platega' %}{% set badge = 'bg-slate-400/10 text-slate-300' %}
     {% elif method in ['stars', 'telegram stars', 'telegramstars'] %}{% set badge = 'bg-amber-400/10 text-amber-300' %}
     {% elif method == 'cryptobot' %}{% set badge = 'bg-violet-400/10 text-violet-300' %}
-    {% elif method == 'heleket' %}{% set badge = 'bg-emerald-400/10 text-emerald-300' %}
-    {% elif method in ['balance', 'баланс'] %}{% set badge = 'bg-emerald-400/10 text-emerald-300' %}
+    {% elif method == 'heleket' %}{% set badge = 'bg-zinc-400/10 text-zinc-300' %}
+    {% elif method in ['balance', 'баланс'] %}{% set badge = 'bg-zinc-400/10 text-zinc-300' %}
     {% elif method in ['referral', 'реферал'] %}{% set badge = 'bg-white/[0.06] text-white/60' %}
     {% elif method in ['ton', 'ton connect', 'tonconnect'] %}{% set badge = 'bg-white/[0.06] text-white/60' %}
     {% else %}{% set badge = 'bg-white/[0.06] text-white/60' %}{% endif %}

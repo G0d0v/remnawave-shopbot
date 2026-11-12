@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.db
+*.db-*
+*.sqlite*
+*.log
+.env*
+.venv/
+venv/
+logs/
+.shopbot-updates/
+src/shop_bot/.dev/
+HANDOFF-*

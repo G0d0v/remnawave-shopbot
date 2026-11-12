@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}WebApp · Конструктор{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="/design-static/editor.css?v={{ design_version }}">
+<script id="design-editor-data" type="application/json">{{ {'document':design_document,'presets':design_presets,'blocks':design_blocks,'icons':design_icons,'slots':design_slots}|tojson }}</script>
+<script src="/design-static/editor.js?v={{ design_version }}" defer></script>
+{% endblock %}
+{% block content %}
+<div class="de-heading"><div><div class="de-eyebrow">КОНСТРУКТОР / WEBAPP</div><h1>WebApp</h1><p>Ваш стиль, ваши правила. Настройте каждый экран приложения.</p></div><div class="de-toolbar"><span id="de-status" role="status">Все изменения сохранены</span><button type="button" class="de-btn" id="de-save-draft">Сохранить черновик</button><button type="button" class="de-btn de-btn-primary" id="de-publish">Сохранить</button></div></div>
+<div id="de-error" class="de-error" role="alert" hidden></div>
+<div class="de-layout">
+  <section class="de-editor" aria-label="Настройки оформления">
+    <nav class="de-tabs" role="tablist" aria-label="Разделы конструктора">
+    {% for key,label,icon in [('settings','Параметры','settings'),('theme','Тема','settings'),('background','Фон','layers'),('blocks','Блоки','grid'),('texts','Тексты','text'),('apps','Приложения','devices'),('headings','Заголовки','text'),('icons','Иконки','rocket'),('motion','Анимации','refresh')] %}
+      <button type="button" role="tab" aria-selected="{{ 'true' if loop.first else 'false' }}" aria-controls="de-fields" id="de-tab-{{ key }}" data-tab="{{ key }}"><i data-sb-icon="{{ icon }}"></i>{{ label }}</button>
+    {% endfor %}
+    </nav>
+    <div id="de-fields" class="de-fields" role="tabpanel" aria-labelledby="de-tab-theme"></div>
+    <footer class="de-editor-footer"><button type="button" class="de-btn" id="de-export"><i data-sb-icon="download"></i>Экспорт</button><label class="de-btn de-file-button"><i data-sb-icon="layers"></i>Импорт<input id="de-import" type="file" accept="application/json,.json" hidden></label><button type="button" class="de-btn" id="de-revert">Сбросить черновик</button><select class="de-select" id="de-history" aria-label="История публикаций"><option value="">История публикаций</option></select></footer>
+  </section>
+  <aside class="de-preview" aria-label="Живой предпросмотр">
+    <div class="de-preview-toolbar"><span><i class="de-live-dot"></i>Живое превью</span><div class="de-view-switch"><button type="button" class="active" data-view="phone" aria-label="Мобильный вид"><i data-sb-icon="devices"></i></button><button type="button" data-view="desktop" aria-label="Настольный вид"><i data-sb-icon="image"></i></button></div></div>
+    <div class="de-phone" id="de-phone"><div class="de-notch" aria-hidden="true"></div><iframe id="de-preview-frame" src="{{ url_for('design_preview') }}" title="Предпросмотр WebApp с демонстрационными данными" referrerpolicy="same-origin"></iframe></div>
+    <select id="de-screen" class="de-select de-preview-screen" aria-label="Экран предпросмотра"><option value="home">Главная</option><option value="keys">Ключи</option><option value="plans">Тарифы</option><option value="help">Помощь</option><option value="profile">Профиль</option><option value="login">Вход</option></select>
+    <p class="de-preview-note">Демонстрационные данные. Изменения видны здесь сразу, пользователям — после «Сохранить».</p>
+  </aside>
+</div>
+{% endblock %}

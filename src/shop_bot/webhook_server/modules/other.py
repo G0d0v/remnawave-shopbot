@@ -440,6 +440,8 @@ def register_other_routes(flask_app, login_required, get_common_template_data):
     @flask_app.route('/other')
     @login_required
     def other_page():
+        if request.args.get('tab')=='webapp':
+            return redirect(url_for('design_editor',section='settings'))
         common_data = get_common_template_data()
         webapp = rw_repo.get_webapp_settings()
         available_webapp_themes = get_available_webapp_themes()
@@ -460,6 +462,8 @@ def register_other_routes(flask_app, login_required, get_common_template_data):
             theme = request.form.get('theme', '').strip()
             logo = request.form.get('logo', '').strip()
             icon = request.form.get('icon', '').strip()
+            from shop_bot.design.store import sync_legacy_brand
+            sync_legacy_brand(title,logo,icon,runtime={'enabled':enable,'domain':domen,'fullscreen':tg_fullscreen})
             available_themes = get_available_webapp_themes()
             theme = theme if theme in available_themes else (available_themes[0] if available_themes else '')
             
@@ -473,6 +477,8 @@ def register_other_routes(flask_app, login_required, get_common_template_data):
                 tg_fullscreen=1 if tg_fullscreen else 0
             )
             return jsonify({'ok': True, 'message': 'Настройки Webapp сохранены'})
+        except ValueError as e:
+            return jsonify({'ok': False, 'error': str(e)}), 422
         except Exception as e:
             logger.error(f"Ошибка сохранения настроек Webapp: {e}")
             return jsonify({'ok': False, 'error': str(e)}), 500

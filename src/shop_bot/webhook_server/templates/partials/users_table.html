@@ -21,9 +21,9 @@
     </td>
     <td class="px-3 py-3">
         <div class="flex flex-wrap items-center gap-2">
-            <div class="flex items-center gap-1.5 rounded-full border border-emerald-400/15 bg-emerald-400/[0.06] px-2 py-0.5">
-                <i data-lucide="wallet" class="h-3 w-3 text-emerald-300"></i>
-                <span class="text-xs font-semibold tabular-nums text-emerald-300">{{ '%.2f'|format(user.balance or 0) }} ₽</span>
+            <div class="flex items-center gap-1.5 rounded-full border border-zinc-400/15 bg-zinc-400/[0.06] px-2 py-0.5">
+                <i data-lucide="wallet" class="h-3 w-3 text-zinc-300"></i>
+                <span class="text-xs font-semibold tabular-nums text-zinc-300">{{ '%.2f'|format(user.balance or 0) }} ₽</span>
             </div>
             <div class="flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.03] px-2 py-0.5">
                 <i data-lucide="trending-up" class="h-3 w-3 text-white/40"></i>
@@ -37,7 +37,7 @@
         {% set item_count = 1 + (1 if has_months else 0) + (1 if has_refs else 0) %}
         <div class="grid grid-cols-2 items-center gap-1.5">
             {% if (user.keys_count or 0) > 0 %}
-            <span class="inline-flex items-center justify-center gap-1.5 rounded-lg border border-emerald-400/15 bg-emerald-400/[0.06] px-2 py-1 text-[10px] font-semibold text-emerald-300 {{ 'col-span-2' if item_count == 1 else '' }}">
+            <span class="inline-flex items-center justify-center gap-1.5 rounded-lg border border-zinc-400/15 bg-zinc-400/[0.06] px-2 py-1 text-[10px] font-semibold text-zinc-300 {{ 'col-span-2' if item_count == 1 else '' }}">
                 <i data-lucide="key-round" class="h-3 w-3"></i>
                 {{ user.keys_count }} ключ{{ 'ей' if user.keys_count > 4 or user.keys_count == 0 else ('а' if user.keys_count > 1 else '') }}
             </span>
@@ -64,7 +64,7 @@
     <td class="px-3 py-3">
         <div class="flex items-center justify-end gap-1.5 flex-nowrap">
             <button type="button"
-                class="btn-user-balance-sign inline-flex h-8 w-8 items-center justify-center rounded-xl border border-emerald-400/15 bg-emerald-400/[0.06] text-emerald-300 transition-all hover:bg-emerald-400/15"
+                class="btn-user-balance-sign inline-flex h-8 w-8 items-center justify-center rounded-xl border border-zinc-400/15 bg-zinc-400/[0.06] text-zinc-300 transition-all hover:bg-zinc-400/15"
                 data-uid="{{ user.telegram_id }}" data-username="{{ user.username or 'N/A' }}"
                 data-balance="{{ '%.2f'|format(user.balance or 0) }}" data-sign="+" title="Начислить баланс">
                 <i data-lucide="plus" class="h-4 w-4"></i>
@@ -91,7 +91,7 @@
                 class="inline ajax-form" data-refresh="users-tbody" data-success-msg="Пользователь разбанен">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
                 <button type="submit"
-                    class="inline-flex items-center justify-center w-8 h-8 rounded-xl border border-emerald-400/15 bg-emerald-400/[0.06] text-emerald-300 hover:bg-emerald-400/15 transition-all"
+                    class="inline-flex items-center justify-center w-8 h-8 rounded-xl border border-zinc-400/15 bg-zinc-400/[0.06] text-zinc-300 hover:bg-zinc-400/15 transition-all"
                     title="Разбанить">
                     <i data-lucide="user-check" class="h-4 w-4"></i>
                 </button>

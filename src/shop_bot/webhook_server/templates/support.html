@@ -96,10 +96,10 @@
 <div id="closeTicketModal" class="modal-overlay" onclick="if(event.target===this)closeCloseTicketModal()">
     <div class="w-full max-w-md transform overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0a0f0d] p-0 opacity-0 scale-95 transition-all duration-300" id="closeTicketModalContent">
         <div class="flex items-center justify-between border-b border-white/[0.08] p-5">
-            <div class="flex items-center gap-3"><span class="flex h-9 w-9 items-center justify-center rounded-xl border border-emerald-400/20 bg-emerald-400/10 text-emerald-300"><i data-lucide="circle-check" class="h-4 w-4" aria-hidden="true"></i></span><div><h3 class="text-sm font-semibold text-white">Закрыть обращение</h3><p class="mt-0.5 text-[11px] text-white/50">Завершение тикета <span id="close-ticket-number">#—</span></p></div></div>
+            <div class="flex items-center gap-3"><span class="flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-400/20 bg-zinc-400/10 text-zinc-300"><i data-lucide="circle-check" class="h-4 w-4" aria-hidden="true"></i></span><div><h3 class="text-sm font-semibold text-white">Закрыть обращение</h3><p class="mt-0.5 text-[11px] text-white/50">Завершение тикета <span id="close-ticket-number">#—</span></p></div></div>
             <button onclick="closeCloseTicketModal()" class="flex h-8 w-8 items-center justify-center rounded-lg text-white/45 transition hover:bg-white/[0.06] hover:text-white" aria-label="Закрыть окно"><i data-lucide="x" class="h-4 w-4" aria-hidden="true"></i></button>
         </div>
-        <div class="space-y-5 p-5"><p class="text-sm leading-relaxed text-white/70">Вы уверены, что хотите завершить диалог с пользователем?</p><div class="flex gap-2"><button onclick="closeCloseTicketModal()" type="button" class="flex-1 rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-2.5 text-xs font-semibold text-white/70 transition duration-150 hover:bg-white/[0.07] hover:text-white">Отмена</button><button onclick="confirmCloseTicket()" type="button" class="flex-1 rounded-xl border border-emerald-400/25 bg-emerald-400/10 px-4 py-2.5 text-xs font-semibold text-emerald-300 transition duration-150 hover:bg-emerald-400/20">Закрыть обращение</button></div></div>
+        <div class="space-y-5 p-5"><p class="text-sm leading-relaxed text-white/70">Вы уверены, что хотите завершить диалог с пользователем?</p><div class="flex gap-2"><button onclick="closeCloseTicketModal()" type="button" class="flex-1 rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-2.5 text-xs font-semibold text-white/70 transition duration-150 hover:bg-white/[0.07] hover:text-white">Отмена</button><button onclick="confirmCloseTicket()" type="button" class="flex-1 rounded-xl border border-zinc-400/25 bg-zinc-400/10 px-4 py-2.5 text-xs font-semibold text-zinc-300 transition duration-150 hover:bg-zinc-400/20">Закрыть обращение</button></div></div>
     </div>
 </div>
 
@@ -846,7 +846,7 @@
                             <p class="truncate text-sm font-semibold text-white">${_esc(s.host_name)} · ключ #${_esc(s.key_id)}</p>
                             <p class="mt-0.5 font-mono text-[10px] text-white/50">${_esc(s.plan)}</p>
                         </div>
-                        <span class="shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-semibold ${s.is_expired ? 'border-red-400/20 bg-red-400/10 text-red-300' : 'border-emerald-400/20 bg-emerald-400/10 text-emerald-300'}">${s.is_expired ? 'Истёк' : 'Активен'}</span>
+                        <span class="shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-semibold ${s.is_expired ? 'border-red-400/20 bg-red-400/10 text-red-300' : 'border-zinc-400/20 bg-zinc-400/10 text-zinc-300'}">${s.is_expired ? 'Истёк' : 'Активен'}</span>
                     </div>
                     <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-white/60">
                         <span>До: <span class="text-white/80">${_esc(s.expire_date)}</span></span>
@@ -881,7 +881,7 @@
                         <p class="truncate text-xs font-medium text-white/80">${_esc(p.type || p.action_label || 'Платёж')}</p>
                         <p class="font-mono text-[10px] text-white/40">${_esc(p.date || '')}</p>
                     </div>
-                    <span class="shrink-0 font-mono text-xs font-semibold text-emerald-300">${_formatMoney(p.amount)}</span>
+                    <span class="shrink-0 font-mono text-xs font-semibold text-zinc-300">${_formatMoney(p.amount)}</span>
                 </div>`).join('');
         }
 
@@ -890,7 +890,7 @@
             : '';
 
         body.innerHTML = `
-            <a id="user-profile-link" href="/users?q=" class="flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-400/20 bg-emerald-400/10 py-2.5 text-xs font-semibold text-emerald-300 transition duration-150 hover:bg-emerald-400/20"><i data-lucide="external-link" class="h-4 w-4" aria-hidden="true"></i>Перейти в профиль</a>
+            <a id="user-profile-link" href="/users?q=" class="flex w-full items-center justify-center gap-2 rounded-xl border border-zinc-400/20 bg-zinc-400/10 py-2.5 text-xs font-semibold text-zinc-300 transition duration-150 hover:bg-zinc-400/20"><i data-lucide="external-link" class="h-4 w-4" aria-hidden="true"></i>Перейти в профиль</a>
             <div class="flex items-center gap-3">
                 <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-violet-400 to-violet-600 text-lg font-bold text-white">${_esc((displayName || 'U').replace('@', '').charAt(0).toUpperCase())}</div>
                 <div class="min-w-0">
@@ -899,7 +899,7 @@
                 </div>
             </div>
             <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                ${statCard('Баланс', _formatMoney(u.balance), 'text-emerald-300')}
+                ${statCard('Баланс', _formatMoney(u.balance), 'text-zinc-300')}
                 ${statCard('Активных', stats.active || 0)}
                 ${statCard('Истёкших', stats.expired || 0)}
                 ${statCard('Потрачено', _formatMoney(u.total_spent), 'text-sky-300')}

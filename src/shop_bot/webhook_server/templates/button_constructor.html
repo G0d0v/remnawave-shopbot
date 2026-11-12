@@ -98,9 +98,9 @@
                         <label class="flex cursor-pointer items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.03] px-2.5 py-2 transition duration-150 hover:border-white/20" title="Показать или скрыть сообщение текущего меню">
                             <span class="text-[11px] font-medium text-white/60">Сообщение</span>
                             <input type="checkbox" id="menu-message-toggle" class="peer sr-only" aria-label="Показать сообщение меню" aria-controls="menu-message-panel" aria-expanded="false" />
-                            <span class="relative block h-4 w-7 rounded-full bg-white/10 transition-colors duration-150 after:absolute after:left-0.5 after:top-0.5 after:h-3 after:w-3 after:rounded-full after:bg-white/60 after:transition-transform after:content-[''] peer-checked:bg-emerald-400/40 peer-checked:after:translate-x-3 peer-checked:after:bg-emerald-300 peer-focus-visible:ring-2 peer-focus-visible:ring-emerald-300/60"></span>
+                            <span class="relative block h-4 w-7 rounded-full bg-white/10 transition-colors duration-150 after:absolute after:left-0.5 after:top-0.5 after:h-3 after:w-3 after:rounded-full after:bg-white/60 after:transition-transform after:content-[''] peer-checked:bg-zinc-400/40 peer-checked:after:translate-x-3 peer-checked:after:bg-zinc-300 peer-focus-visible:ring-2 peer-focus-visible:ring-zinc-300/60"></span>
                         </label>
-                        <button type="button" id="add-button-btn" class="flex items-center gap-1.5 rounded-xl border border-emerald-400/20 bg-emerald-400/[0.08] px-3 py-2 text-xs font-medium text-emerald-300 transition duration-150 hover:border-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/60 whitespace-nowrap">
+                        <button type="button" id="add-button-btn" class="flex items-center gap-1.5 rounded-xl border border-zinc-400/20 bg-zinc-400/[0.08] px-3 py-2 text-xs font-medium text-zinc-300 transition duration-150 hover:border-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-300/60 whitespace-nowrap">
                             <i data-lucide="plus" class="h-4 w-4" aria-hidden="true"></i>
                             Добавить
                         </button>
@@ -132,7 +132,7 @@
                         <div class="flex items-center justify-between gap-2">
                             <label for="menu-message-input" class="text-xs font-medium text-white/70">Сообщение меню</label>
                             <label class="flex cursor-pointer items-center gap-2 text-[11px] font-medium text-white/60" title="Переключить между визуальным редактором и текстом с тегами">
-                                <input type="checkbox" id="menu-message-preview-toggle" checked class="h-3.5 w-3.5 rounded border-white/20 bg-white/10 text-emerald-400 focus:ring-emerald-300/40" />
+                                <input type="checkbox" id="menu-message-preview-toggle" checked class="h-3.5 w-3.5 rounded border-white/20 bg-white/10 text-zinc-400 focus:ring-zinc-300/40" />
                                 <span>Предпросмотр</span>
                             </label>
                         </div>
@@ -158,7 +158,7 @@
                                 <div id="menu-message-visual-editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Визуальный редактор сообщения" class="max-h-[320px] min-h-[96px] w-full overflow-y-auto whitespace-pre-wrap break-words px-3 py-2.5 text-xs leading-relaxed text-white outline-none focus:outline-none focus:ring-0"></div>
                             </div>
                             <div class="mt-3 flex justify-end">
-                                <button type="button" id="menu-message-save-btn" class="flex items-center gap-1.5 rounded-xl border border-emerald-400/20 bg-emerald-400/[0.08] px-3 py-1.5 text-xs font-semibold text-emerald-300 transition duration-150 hover:border-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/60 disabled:cursor-not-allowed disabled:opacity-50">
+                                <button type="button" id="menu-message-save-btn" class="flex items-center gap-1.5 rounded-xl border border-zinc-400/20 bg-zinc-400/[0.08] px-3 py-1.5 text-xs font-semibold text-zinc-300 transition duration-150 hover:border-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-300/60 disabled:cursor-not-allowed disabled:opacity-50">
                                     <i data-lucide="save" class="h-3.5 w-3.5" aria-hidden="true"></i>
                                     Сохранить
                                 </button>
@@ -292,7 +292,7 @@
                         <span class="text-xs font-medium text-white/70">Активна</span>
                     </label>
                     <div class="space-y-2 pt-2">
-                        <button type="submit" class="flex w-full items-center justify-center gap-1.5 rounded-xl border border-emerald-400/20 bg-emerald-400/[0.08] px-4 py-2.5 text-xs font-semibold text-emerald-300 transition-all hover:border-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/60">
+                        <button type="submit" class="flex w-full items-center justify-center gap-1.5 rounded-xl border border-zinc-400/20 bg-zinc-400/[0.08] px-4 py-2.5 text-xs font-semibold text-zinc-300 transition-all hover:border-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-300/60">
                             <i data-lucide="save" class="h-4 w-4" aria-hidden="true"></i>
                             Сохранить изменения
                         </button>
@@ -339,10 +339,10 @@
     <div class="grid grid-cols-1 items-start gap-3 xl:grid-cols-12">
         <div class="space-y-3 xl:col-span-7">
             <div class="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.03]">
-                <div class="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-emerald-400/[0.08] blur-3xl"></div>
+                <div class="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-zinc-400/[0.08] blur-3xl"></div>
                 <div class="relative flex min-h-[52px] items-center justify-between gap-3 border-b border-white/[0.08] p-3 sm:p-4">
                     <div class="flex min-w-0 items-center gap-2">
-                        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-400/[0.08] text-emerald-300"><i data-lucide="pencil" class="h-4 w-4" aria-hidden="true"></i></span>
+                        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-400/[0.08] text-zinc-300"><i data-lucide="pencil" class="h-4 w-4" aria-hidden="true"></i></span>
                         <div class="min-w-0">
                             <h3 class="text-sm font-semibold tracking-tight text-white">Редактор сообщения</h3>
                             <p class="text-xs text-white/60" id="message-editor-subtitle">Выберите сообщение справа</p>
@@ -361,14 +361,14 @@
                         <div class="mb-3 flex items-center justify-between gap-2">
                             <div class="flex items-center gap-2 min-w-0">
                                 <span class="text-[10px] font-bold uppercase tracking-widest text-white/40 shrink-0">Ключ:</span>
-                                <code id="message-key-display" class="truncate rounded-lg border border-white/[0.08] bg-black/50 px-2 py-1 font-mono text-[11px] text-emerald-300"></code>
+                                <code id="message-key-display" class="truncate rounded-lg border border-white/[0.08] bg-black/50 px-2 py-1 font-mono text-[11px] text-zinc-300"></code>
                             </div>
                             <div class="flex shrink-0 items-center gap-1.5">
                                 <button type="button" id="msg-reset-btn" class="flex items-center gap-1.5 rounded-xl border border-amber-400/20 bg-amber-400/[0.08] px-3 py-1.5 text-xs font-semibold text-amber-300 transition-all hover:border-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/60">
                                     <i data-lucide="rotate-ccw" class="h-3.5 w-3.5" aria-hidden="true"></i>
                                     Сброс
                                 </button>
-                                <button type="submit" class="flex items-center gap-1.5 rounded-xl border border-emerald-400/20 bg-emerald-400/[0.08] px-3 py-1.5 text-xs font-semibold text-emerald-300 transition-all hover:border-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/60">
+                                <button type="submit" class="flex items-center gap-1.5 rounded-xl border border-zinc-400/20 bg-zinc-400/[0.08] px-3 py-1.5 text-xs font-semibold text-zinc-300 transition-all hover:border-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-300/60">
                                     <i data-lucide="save" class="h-3.5 w-3.5" aria-hidden="true"></i>
                                     Сохранить
                                 </button>
@@ -377,7 +377,7 @@
 
                         <div class="mb-2 flex justify-end">
                             <label class="flex cursor-pointer items-center gap-2 text-[11px] font-medium text-white/60" title="Переключить между визуальным редактором и текстом с тегами">
-                                <input type="checkbox" id="message-preview-toggle" checked class="h-3.5 w-3.5 rounded border-white/20 bg-white/10 text-emerald-400 focus:ring-emerald-300/40" />
+                                <input type="checkbox" id="message-preview-toggle" checked class="h-3.5 w-3.5 rounded border-white/20 bg-white/10 text-zinc-400 focus:ring-zinc-300/40" />
                                 <span>Предпросмотр</span>
                             </label>
                         </div>
@@ -596,7 +596,7 @@
 </div>
 
 <div id="msgLinkModal" class="modal-overlay">
-    <div class="modal-content overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0b0f0e]/95 shadow-2xl shadow-black/40">
+    <div class="modal-content overflow-hidden rounded-2xl border border-white/[0.08] bg-[#19191c]/95 shadow-2xl shadow-black/40">
         <div class="border-b border-white/[0.08] bg-white/[0.03]">
             <div class="flex items-center justify-between p-3 sm:p-4">
                 <div class="flex items-center gap-3">
@@ -617,14 +617,14 @@
             </div>
             <div class="flex justify-end gap-2">
                 <button type="button" onclick="closeModal('msgLinkModal')" class="rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-2 text-xs font-medium text-white/60 transition hover:border-white/20">Отмена</button>
-                <button type="button" id="msg-btn-insert-link" class="rounded-xl border border-emerald-400/20 bg-emerald-400/[0.08] px-4 py-2 text-xs font-semibold text-emerald-300 transition hover:border-white/20">Вставить</button>
+                <button type="button" id="msg-btn-insert-link" class="rounded-xl border border-zinc-400/20 bg-zinc-400/[0.08] px-4 py-2 text-xs font-semibold text-zinc-300 transition hover:border-white/20">Вставить</button>
             </div>
         </div>
     </div>
 </div>
 
 <div id="msgEmojiModal" class="modal-overlay">
-    <div class="modal-content overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0b0f0e]/95 shadow-2xl shadow-black/40">
+    <div class="modal-content overflow-hidden rounded-2xl border border-white/[0.08] bg-[#19191c]/95 shadow-2xl shadow-black/40">
         <div class="border-b border-white/[0.08] bg-white/[0.03]">
             <div class="flex items-center justify-between p-3 sm:p-4">
                 <div class="flex items-center gap-3">
@@ -645,18 +645,18 @@
             </div>
             <div class="flex justify-end gap-2">
                 <button type="button" onclick="closeModal('msgEmojiModal')" class="rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-2 text-xs font-medium text-white/60 transition hover:border-white/20">Отмена</button>
-                <button type="button" id="msg-btn-insert-emoji" class="rounded-xl border border-emerald-400/20 bg-emerald-400/[0.08] px-4 py-2 text-xs font-semibold text-emerald-300 transition hover:border-white/20">Вставить</button>
+                <button type="button" id="msg-btn-insert-emoji" class="rounded-xl border border-zinc-400/20 bg-zinc-400/[0.08] px-4 py-2 text-xs font-semibold text-zinc-300 transition hover:border-white/20">Вставить</button>
             </div>
         </div>
     </div>
 </div>
 
 <div id="addButtonModal" class="modal-overlay">
-    <div class="modal-content overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0b0f0e]/95 shadow-2xl shadow-black/40">
+    <div class="modal-content overflow-hidden rounded-2xl border border-white/[0.08] bg-[#19191c]/95 shadow-2xl shadow-black/40">
         <div class="border-b border-white/[0.08] bg-white/[0.03]">
             <div class="flex items-center justify-between p-3 sm:p-4">
                 <div class="flex items-center gap-3">
-                    <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-400/[0.08] text-emerald-300">
+                    <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-400/[0.08] text-zinc-300">
                         <i data-lucide="plus-circle" class="h-4 w-4" aria-hidden="true"></i>
                     </div>
                     <h5 class="text-sm font-semibold tracking-tight text-white">Добавить новую кнопку</h5>
@@ -731,7 +731,7 @@
         </div>
         <div class="flex justify-end gap-2 border-t border-white/[0.08] p-3 sm:p-4">
             <button onclick="closeModal('addButtonModal')" class="rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-2 text-xs font-medium text-white transition duration-150 hover:border-white/20 hover:bg-white/[0.06]">Отмена</button>
-            <button id="confirm-add-button" class="flex items-center gap-1.5 rounded-xl border border-emerald-400/20 bg-emerald-400/[0.08] px-4 py-2 text-xs font-semibold text-emerald-300 transition-all hover:border-white/20">
+            <button id="confirm-add-button" class="flex items-center gap-1.5 rounded-xl border border-zinc-400/20 bg-zinc-400/[0.08] px-4 py-2 text-xs font-semibold text-zinc-300 transition-all hover:border-white/20">
                 <i data-lucide="check" class="h-4 w-4" aria-hidden="true"></i>
                 Добавить
             </button>
@@ -740,7 +740,7 @@
 </div>
 
 <div id="buttonHelpModal" class="modal-overlay modal-xl">
-    <div class="modal-content overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0b0f0e]/95 shadow-2xl shadow-black/40">
+    <div class="modal-content overflow-hidden rounded-2xl border border-white/[0.08] bg-[#19191c]/95 shadow-2xl shadow-black/40">
         <div class="border-b border-white/[0.08] bg-white/[0.03]">
             <div class="flex items-center justify-between p-3 sm:p-4">
                 <div class="flex items-center gap-3">
@@ -800,7 +800,7 @@
         cursor: move;
         transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
         background: rgba(255, 255, 255, 0.03);
-        border: 1px solid rgba(255, 255, 255, 0.08);
+        border: 1px solid var(--admin-border);
         position: relative;
         display: flex;
         flex-direction: column;
@@ -814,7 +814,7 @@
         font-size: 0.75rem;
         line-height: 1.3;
         font-weight: 600;
-        color: rgba(255, 255, 255, 0.9);
+        color: var(--admin-text);
     }
 
     .button-item .button-id {
@@ -833,7 +833,7 @@
     }
 
     .button-item:hover {
-        border-color: rgba(255, 255, 255, 0.2);
+        border-color: var(--admin-border);
         transform: translateY(-1px);
         background: rgba(255, 255, 255, 0.06);
     }
@@ -871,12 +871,12 @@
         border-radius: 0.375rem;
         background: rgba(0, 0, 0, 0.6);
         backdrop-filter: blur(8px);
-        border: 1px solid rgba(255, 255, 255, 0.08);
+        border: 1px solid var(--admin-border);
         transition: all 150ms;
     }
 
     .button-item .button-actions button:hover {
-        border-color: rgba(255, 255, 255, 0.2);
+        border-color: var(--admin-border);
         background: rgba(0, 0, 0, 0.8);
     }
 
@@ -932,7 +932,7 @@
         font-size: 14px;
         line-height: 1.25;
         font-weight: 600;
-        color: rgba(255, 255, 255, 0.9);
+        color: var(--admin-text);
         text-align: center;
         white-space: nowrap;
         overflow: hidden;
@@ -1014,7 +1014,7 @@
         align-items: center;
         padding: 0.25rem 0.5rem;
         border-radius: 0.5rem;
-        border: 1px solid rgba(255, 255, 255, 0.08);
+        border: 1px solid var(--admin-border);
         background: rgba(255, 255, 255, 0.03);
         font-size: 0.6875rem;
         font-family: 'Courier New', monospace;
@@ -1024,8 +1024,8 @@
     }
 
     .var-chip:hover {
-        border-color: rgba(110, 231, 183, 0.3);
-        background: rgba(110, 231, 183, 0.08);
+        border-color: rgba(156, 163, 175,0.3);
+        background: rgba(156, 163, 175,0.08);
     }
 
     .var-chip:active {
@@ -1039,7 +1039,7 @@
         width: 100%;
         padding: 0.3rem 0.5rem;
         border-radius: 0.5rem;
-        border: 1px solid rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--admin-border);
         background: rgba(255, 255, 255, 0.02);
         font-size: 0.6875rem;
         color: rgb(110, 231, 183);
@@ -1049,8 +1049,8 @@
     }
 
     .var-chip-row:hover {
-        border-color: rgba(110, 231, 183, 0.3);
-        background: rgba(110, 231, 183, 0.06);
+        border-color: rgba(156, 163, 175,0.3);
+        background: rgba(156, 163, 175,0.06);
     }
 
     .var-chip-row:active {
@@ -1066,7 +1066,7 @@
     }
 
     .var-desc {
-        color: rgba(255, 255, 255, 0.45);
+        color: var(--admin-muted);
         font-size: 0.6875rem;
         line-height: 1.3;
     }
@@ -1251,8 +1251,8 @@
     .preview-loading .spinner {
         width: 24px;
         height: 24px;
-        border: 2px solid rgba(255, 255, 255, 0.1);
-        border-top-color: rgb(19, 236, 128);
+        border: 2px solid var(--admin-border);
+        border-top-color: var(--admin-text);
         border-radius: 50%;
         animation: spin 0.8s linear infinite;
         margin: 0 auto 0.625rem;
@@ -1268,24 +1268,24 @@
         width: 28px;
         height: 28px;
         border-radius: 0.375rem;
-        border: 2px solid rgba(255, 255, 255, 0.15);
+        border: 2px solid var(--admin-border);
         cursor: pointer;
         transition: all 150ms;
         display: flex;
         align-items: center;
         justify-content: center;
         background: rgba(255, 255, 255, 0.08);
-        color: rgba(255, 255, 255, 0.4);
+        color: var(--admin-muted);
     }
 
     .color-swatch:hover {
-        border-color: rgba(255, 255, 255, 0.4);
+        border-color: var(--admin-border);
         transform: scale(1.1);
     }
 
     .color-swatch.active {
-        border-color: rgb(19, 236, 128);
-        box-shadow: 0 0 8px rgba(19, 236, 128, 0.4);
+        border-color: var(--admin-text);
+        box-shadow: 0 0 8px rgba(156, 163, 175, 0.4);
         transform: scale(1.1);
     }
 </style>
@@ -1368,14 +1368,14 @@
                         menuName.toLowerCase().includes(q);
                 })
                 .map(b => `
-                    <tr ${b.id === highlightId ? 'data-added="1"' : ''} class="transition-colors leading-tight hover:bg-white/[0.03]${b.id === highlightId ? ' bg-emerald-400/[0.08]' : ''}">
+                    <tr ${b.id === highlightId ? 'data-added="1"' : ''} class="transition-colors leading-tight hover:bg-white/[0.03]${b.id === highlightId ? ' bg-zinc-400/[0.08]' : ''}">
                         <td class="px-2 py-1 text-[10px] font-medium text-white/40 whitespace-nowrap">${MENU_NAME_MAP[b.m] || b.m}</td>
                         <td class="px-2 py-1 text-[10px] font-bold font-mono text-primary/80">${b.id}</td>
                         <td class="px-2 py-1 text-[11px] font-medium text-white">${b.t}</td>
                         <td class="px-2 py-1 text-[10px] font-mono text-amber-300/70 break-all max-w-[120px]">${b.c || '-'}</td>
                         <td class="px-2 py-1 text-[10px] font-mono text-sky-300/70 break-all max-w-[120px]">${b.u || '-'}</td>
                         <td class="px-2 py-1 text-right">
-                            <button type="button" class="help-row-add inline-flex items-center gap-1 rounded-lg border border-emerald-400/20 bg-emerald-400/[0.08] px-2 py-1 text-[10px] font-medium text-emerald-300 transition duration-150 hover:border-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/60 disabled:cursor-not-allowed disabled:opacity-40" data-menu="${esc(b.m)}" data-id="${esc(b.id)}" data-text="${esc(b.t)}" data-callback="${esc(b.c)}" data-url="${esc(b.u)}" title="Добавить в текущее меню">
+                            <button type="button" class="help-row-add inline-flex items-center gap-1 rounded-lg border border-zinc-400/20 bg-zinc-400/[0.08] px-2 py-1 text-[10px] font-medium text-zinc-300 transition duration-150 hover:border-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-300/60 disabled:cursor-not-allowed disabled:opacity-40" data-menu="${esc(b.m)}" data-id="${esc(b.id)}" data-text="${esc(b.t)}" data-callback="${esc(b.c)}" data-url="${esc(b.u)}" title="Добавить в текущее меню">
                                 <i data-lucide="plus" class="h-3 w-3" aria-hidden="true"></i>
                                 Add
                             </button>
