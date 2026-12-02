@@ -1,12 +1,12 @@
-# Remnawave SHOP — 2.0.6 (godovwwq)
+# Remnawave SHOP — 2.1.0 (godovwwq)
 
 Форк [CyberERROR/remnawave-shopbot](https://github.com/CyberERROR/remnawave-shopbot)
 с новым оформлением админки, WebApp, визуальным конструктором и RollyPay.
 
-Обновить уже работающую стандартную установку одной командой на сервере:
+Обновить работающую установку на базе upstream **2.0.6** или предыдущей версии нашего форка одной командой. Установка поверх upstream **2.0.7+** блокируется до объединения новых функций:
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/G0d0v/remnawave-shopbot/v2.0.6/src/shop_bot/updater/install.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/G0d0v/remnawave-shopbot/v2.1.0/src/shop_bot/updater/install.sh)
 ```
 
 Для нестандартного имени контейнера добавьте `--container ИМЯ`.
@@ -17,7 +17,7 @@ bash <(curl -fsSL https://raw.githubusercontent.com/G0d0v/remnawave-shopbot/v2.0
 без writable bind mount исходников требует ручного переноса.
 
 Подробное описание всех изменений, ограничений и процедуры обновления:
-[RELEASE-2.0.6.md](RELEASE-2.0.6.md).
+[RELEASE-2.1.0.md](RELEASE-2.1.0.md).
 
 Нужны Linux, доступ к Docker, bash, curl, Python 3.8+ на хосте и Python 3.11+
 с зависимостями upstream в работающем контейнере. Первая установка выполняется

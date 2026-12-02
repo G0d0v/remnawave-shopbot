@@ -14,6 +14,14 @@ from shop_bot.updater import update as updater
 
 
 class UpdateTests(unittest.TestCase):
+    def test_newer_upstream_is_not_silently_overwritten(self):
+        metadata=self.root/'webhook_server/modules/os.json'
+        metadata.parent.mkdir(parents=True)
+        for project,allowed in [({'version':'2.0.6'},True),({'version':'2.0.7'},False),({'version':'2.1.0','edition':'godovwwq'},True),({'version':'2.2.0','edition':'godovwwq'},False)]:
+            metadata.write_text(json.dumps({'project':project}),encoding='utf-8')
+            if allowed:updater.check_source_compatibility(self.root)
+            else:
+                with self.assertRaises(ValueError):updater.check_source_compatibility(self.root)
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parents[2] / '.dev')
         self.root = Path(self.temp.name).resolve()
@@ -22,8 +30,8 @@ class UpdateTests(unittest.TestCase):
     def archive(self, extras=None):
         archive = self.root / 'release.zip'
         data = {'shop_bot/__init__.py': '', 'shop_bot/__main__.py': '# new main',
-                'shop_bot/webapp/handlers.py': '# new handlers', 'shop_bot/design/__init__.py': 'VERSION="2.0.6"',
-                'shop_bot/webhook_server/modules/os.json': json.dumps({'project': {'version': '2.0.6', 'edition': 'godovwwq'}})}
+                'shop_bot/webapp/handlers.py': '# new handlers', 'shop_bot/design/__init__.py': 'VERSION="2.1.0"',
+                'shop_bot/webhook_server/modules/os.json': json.dumps({'project': {'version': '2.1.0', 'edition': 'godovwwq'}})}
         data.update(extras or {})
         with zipfile.ZipFile(archive, 'w') as z:
             for key, value in data.items():
@@ -32,7 +40,7 @@ class UpdateTests(unittest.TestCase):
                 z.writestr(entry, value)
         digest = hashlib.sha256(archive.read_bytes()).hexdigest()
         manifest = self.root / 'manifest.json'
-        manifest.write_text(json.dumps({'version': '2.0.6', 'sha256': digest}), encoding='utf-8')
+        manifest.write_text(json.dumps({'version': '2.1.0', 'sha256': digest}), encoding='utf-8')
         return archive, manifest, digest
 
     def test_archive_rejects_traversal_and_private_files(self):

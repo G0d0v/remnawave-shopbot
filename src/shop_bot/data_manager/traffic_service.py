@@ -33,13 +33,13 @@ def get_traffic_tier_price(tier_id: int) -> dict | None:
     return repo.get_traffic_tier_by_id(tier_id)
 
 
-def calculate_traffic_package_price(tier_id: int, months: int = 1) -> float:
+def calculate_traffic_package_price(tier_id: int, months: int = 1, duration_days: int | None = None) -> float:
     """Calculates total price for a traffic package given duration in months."""
     tier = get_traffic_tier_price(tier_id)
     if not tier:
         return 0.0
     price_per_month = float(tier.get("price") or 0.0)
-    effective_months = max(1, months)
+    effective_months = duration_days / 30 if duration_days is not None else max(1, months)
     return price_per_month * effective_months
 
 
@@ -50,6 +50,7 @@ async def process_traffic_purchase(
     payment_id: str | None = None,
     expires_at: str | None = None,
     price_override: float | None = None,
+    duration_days: int | None = None,
 ) -> dict[str, Any]:
     """
     Processes a confirmed traffic top-up purchase:
@@ -69,10 +70,12 @@ async def process_traffic_purchase(
         return {"success": False, "error": "Traffic tier does not belong to key host"}
 
     traffic_gb = int(tier.get("traffic_gb") or 0)
-    price = price_override if price_override is not None else calculate_traffic_package_price(tier_id, months)
-    effective_months = max(1, months)
+    if duration_days is not None and duration_days < 1:
+        return {"success": False, "error": "Invalid subscription duration"}
+    price = price_override if price_override is not None else calculate_traffic_package_price(tier_id, months, duration_days)
+    days = duration_days if duration_days is not None else 30 * max(1, months)
 
-    expires_dt = datetime.now(timezone.utc) + timedelta(days=30 * effective_months)
+    expires_dt = datetime.now(timezone.utc) + timedelta(days=days)
     expires_at_str = expires_at or expires_dt.strftime("%Y-%m-%d %H:%M:%S")
 
     if payment_id:

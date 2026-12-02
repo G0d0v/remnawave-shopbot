@@ -40,6 +40,8 @@ from urllib.parse import urlencode
 from shop_bot.webapp.themes import get_webapp_template_path
 
 
+from shop_bot.modules.plan_duration import plan_days, period_label
+
 logger = logging.getLogger(__name__)
 
 KEY_COMMENT_MAX_LENGTH = 20
@@ -60,7 +62,7 @@ TEMP_AUTH_TOKENS = {}
 TEMP_AUTH_TOKEN_CREATED = {}
 TEMP_AUTH_TOKEN_TTL_SECONDS = 600
 # ===== Utility Functions =====
-def get_transaction_comment(user_data: dict, action_type: str, value: any, host_name: str = None) -> str:
+def get_transaction_comment(user_data: dict, action_type: str, value: any, host_name: str = None, duration_days: int = None) -> str:
     from shop_bot.bot.handlers import get_transaction_comment as bot_get_comment
     from aiogram.types import User
     
@@ -71,7 +73,7 @@ def get_transaction_comment(user_data: dict, action_type: str, value: any, host_
         first_name=user_data.get('first_name', 'User'),
         username=user_data.get('username')
     )
-    return bot_get_comment(tg_user, action_type, value, host_name)
+    return bot_get_comment(tg_user, action_type, value, host_name, duration_days)
 
 def calculate_webapp_price(price: float, user_id: int) -> float:
     try:
@@ -908,8 +910,8 @@ def _build_plans_grid_html(host_name: str, user_id: int | None, container_id: st
             try:
                 raw_price = float(plan.get('price', 0))
                 final_price = int(calculate_webapp_price(raw_price, user_id))
-                months = int(plan.get('months') or 1)
-                duration_days = int(plan.get('duration_days') or 0) or (months * 30)
+                months = int(plan.get('months') or 0)
+                duration_days = plan_days(plan)
                 month_factor = round(duration_days / 30.0, 4)
             except (ValueError, TypeError):
                 continue
@@ -944,12 +946,12 @@ def _build_plans_grid_html(host_name: str, user_id: int | None, container_id: st
             <button
                 class="plan-btn fire-plan-tile group{span_class}"
                 data-host="{host_name}" data-plan-id="{plan['plan_id']}" data-price="{final_price}" data-plan-name="{plan.get('plan_name', '')}"
-                data-months="{months}" data-month-factor="{month_factor}"
+                data-months="{months}" data-duration-days="{duration_days}" data-month-factor="{month_factor}"
                 onclick="selectPlan(this)">
                 <span class="fire-plan-check material-icons-round">check</span>
                 <span class="fire-plan-head">
                     <span class="fire-plan-icon material-icons-round">{plan_icon}</span>
-                    <span class="plan-label fire-plan-duration">{months} {month_label}</span>
+                    <span class="plan-label fire-plan-duration">{period_label(plan)}</span>
                 </span>
                 <div class="fire-plan-price-row">
                     <span class="plan-price fire-plan-price">{final_price}</span>
@@ -1939,8 +1941,8 @@ async def api_create_payment(req: CreatePaymentRequest, request: Request):
         
         final_price = calculate_webapp_price(float(plan['price']), user_id) 
         
-        months = int(plan.get('months') or 1)
-        duration_days = int(plan.get('duration_days') or 0) or (months * 30)
+        months = int(plan.get('months') or 0)
+        duration_days = plan_days(plan)
         month_factor = duration_days / 30.0
         
         tier_device_count = req.tier_device_count
@@ -2054,7 +2056,7 @@ async def api_create_payment(req: CreatePaymentRequest, request: Request):
             if not identity or identity.get('is_banned') or identity['telegram_id']!=user_id:return JSONResponse({'ok':False,'error':'Нет доступа'},status_code=403)
             from shop_bot.modules.rollypay import create_payment as create_rollypay_payment, RollyPayError
             pid=str(uuid.uuid4())
-            meta={'user_id':user_id,'months':months,'price':float(final_price),'action':action_name,
+            meta={'user_id':user_id,'months':months,'duration_days':duration_days,'price':float(final_price),'action':action_name,
                   'key_id':req.key_id,'host_name':req.host_name,'plan_id':plan_id,
                   'payment_method':'RollyPay','payment_id':pid,'tier_device_count':tier_device_count,
                   'traffic_tier_id':req.traffic_tier_id,'promo_code':req.promo_code}
@@ -2070,13 +2072,13 @@ async def api_create_payment(req: CreatePaymentRequest, request: Request):
             if not shop_id or not secret: return {"ok": False, "error": "YooKassa не настроена"}
             pid = str(uuid.uuid4())
             meta = {
-                "user_id": user_id, "months": months, "price": float(final_price),
+                "user_id": user_id, "months": months, "duration_days": duration_days, "price": float(final_price),
                 "action": action_name, "key_id": req.key_id, "host_name": req.host_name,
                 "plan_id": plan_id, "payment_method": "YooKassa", "payment_id": pid,
                 "tier_device_count": tier_device_count, "traffic_tier_id": req.traffic_tier_id
             }
             create_payload_pending(pid, user_id, float(final_price), meta)
-            comment = get_transaction_comment({"id": user_id, "username": user.get("username")}, action_name, months, req.host_name)
+            comment = get_transaction_comment({"id": user_id, "username": user.get("username")}, action_name, months, req.host_name, plan.get('duration_days'))
             payload = {
                 "amount": {"value": f"{final_price:.2f}", "currency": "RUB"},
                 "confirmation": {"type": "redirect", "return_url": f"https://t.me/{get_setting('telegram_bot_username')}"},
@@ -2103,7 +2105,7 @@ async def api_create_payment(req: CreatePaymentRequest, request: Request):
             if not mid or not key: return {"ok": False, "error": "Platega не настроена"}
             pid = str(uuid.uuid4())
             meta = {
-                "user_id": user_id, "months": months, "price": float(final_price),
+                "user_id": user_id, "months": months, "duration_days": duration_days, "price": float(final_price),
                 "action": action_name, "key_id": req.key_id, "host_name": req.host_name,
                 "plan_id": plan_id, "payment_method": "Platega Payform", "payment_id": pid,
                 "tier_device_count": tier_device_count, "traffic_tier_id": req.traffic_tier_id
@@ -2127,7 +2129,7 @@ async def api_create_payment(req: CreatePaymentRequest, request: Request):
             if not mid or not key: return {"ok": False, "error": "Platega не настроена"}
             pid = str(uuid.uuid4())
             meta = {
-                "user_id": user_id, "months": months, "price": float(final_price),
+                "user_id": user_id, "months": months, "duration_days": duration_days, "price": float(final_price),
                 "action": action_name, "key_id": req.key_id, "host_name": req.host_name,
                 "plan_id": plan_id, "payment_method": "Platega", "payment_id": pid,
                 "tier_device_count": tier_device_count, "traffic_tier_id": req.traffic_tier_id
@@ -2151,7 +2153,7 @@ async def api_create_payment(req: CreatePaymentRequest, request: Request):
             if not mid or not key: return {"ok": False, "error": "Platega не настроена"}
             pid = str(uuid.uuid4())
             meta = {
-                "user_id": user_id, "months": months, "price": float(final_price),
+                "user_id": user_id, "months": months, "duration_days": duration_days, "price": float(final_price),
                 "action": action_name, "key_id": req.key_id, "host_name": req.host_name,
                 "plan_id": plan_id, "payment_method": "Platega Crypto", "payment_id": pid,
                 "tier_device_count": tier_device_count, "traffic_tier_id": req.traffic_tier_id
@@ -2173,7 +2175,7 @@ async def api_create_payment(req: CreatePaymentRequest, request: Request):
         elif method_id == "pay_cryptobot":
              pid = str(uuid.uuid4())
              meta = {
-                "user_id": user_id, "months": months, "price": float(final_price),
+                "user_id": user_id, "months": months, "duration_days": duration_days, "price": float(final_price),
                 "action": action_name, "key_id": req.key_id, "host_name": req.host_name,
                 "plan_id": plan_id, "payment_method": "CryptoBot", "payment_id": pid,
                 "tier_device_count": tier_device_count, "traffic_tier_id": req.traffic_tier_id
@@ -2201,7 +2203,7 @@ async def api_create_payment(req: CreatePaymentRequest, request: Request):
         elif method_id == "pay_heleket":
             pid = str(uuid.uuid4())
             meta = {
-                "user_id": user_id, "months": months, "price": float(final_price),
+                "user_id": user_id, "months": months, "duration_days": duration_days, "price": float(final_price),
                 "action": action_name, "key_id": req.key_id, "host_name": req.host_name,
                 "plan_id": plan_id, "payment_method": "Heleket", "payment_id": pid,
                 "tier_device_count": tier_device_count, "traffic_tier_id": req.traffic_tier_id
@@ -2236,14 +2238,14 @@ async def api_create_payment(req: CreatePaymentRequest, request: Request):
              if not receiver: return {"ok": False, "error": "YooMoney не настроен"}
              pid = str(uuid.uuid4())
              meta = {
-                "user_id": user_id, "months": months, "price": float(final_price),
+                "user_id": user_id, "months": months, "duration_days": duration_days, "price": float(final_price),
                 "action": action_name, "key_id": req.key_id, "host_name": req.host_name,
                 "plan_id": plan_id, "payment_method": "YooMoney", "payment_id": pid,
                 "tier_device_count": tier_device_count, "traffic_tier_id": req.traffic_tier_id
             }
              create_payload_pending(pid, user_id, float(final_price), meta)
              label = pid
-             desc = get_transaction_comment({"id": user_id, "username": user.get("username")}, action_name, months, req.host_name)
+             desc = get_transaction_comment({"id": user_id, "username": user.get("username")}, action_name, months, req.host_name, plan.get('duration_days'))
              link = _build_yoomoney_link(receiver, Decimal(str(final_price)), label, desc)
              
              kb = create_yoomoney_payment_keyboard(link, pid)
@@ -2264,14 +2266,14 @@ async def api_create_payment(req: CreatePaymentRequest, request: Request):
              stars_amount = max(1, int((final_price * stars_ratio)))
              pid = str(uuid.uuid4())
              meta = {
-                "user_id": user_id, "months": months, "price": float(final_price),
+                "user_id": user_id, "months": months, "duration_days": duration_days, "price": float(final_price),
                 "action": action_name, "key_id": req.key_id, "host_name": req.host_name,
                 "plan_id": plan_id, "payment_method": "Telegram Stars", "payment_id": pid,
                 "tier_device_count": tier_device_count, "traffic_tier_id": req.traffic_tier_id
             }
              create_payload_pending(pid, user_id, float(final_price), meta)
-             title = f"{'Подписка' if action_name == 'new' else 'Продление'} на {months} мес."
-             desc = get_transaction_comment({"id": user_id, "username": user.get("username")}, action_name, months, req.host_name)
+             title = f"{'Подписка' if action_name == 'new' else 'Продление'} на {period_label(plan)}"
+             desc = get_transaction_comment({"id": user_id, "username": user.get("username")}, action_name, months, req.host_name, plan.get('duration_days'))
              await _send_invoice_stars(user_id, title, desc, pid, stars_amount)
              bot_username = get_setting('telegram_bot_username')
              logger.info(f"[WEBAPP] - Успешно отправлен счет Stars для {user_id} на {stars_amount} звезд")
@@ -2284,7 +2286,7 @@ async def api_create_payment(req: CreatePaymentRequest, request: Request):
                 
             p_log_id = str(uuid.uuid4())
             meta = {
-                "user_id": user_id, "months": months, "price": float(final_price),
+                "user_id": user_id, "months": months, "duration_days": duration_days, "price": float(final_price),
                 "action": action_name, "key_id": req.key_id, "host_name": req.host_name,
                 "plan_id": plan_id, "payment_method": "Balance", "promo_code": "", "promo_discount": 0,
                 "tier_device_count": tier_device_count, "traffic_tier_id": req.traffic_tier_id,
@@ -2325,7 +2327,7 @@ async def api_create_payment(req: CreatePaymentRequest, request: Request):
                 return {"ok": False, "error": "Ошибка обработки платежа"}
                 
             logger.info(f"[WEBAPP] - Успешная оплата с баланса: User={user_id}, Sum={final_price}")
-            return {"ok": True, "message": "Оплачено с баланса!", "paid": True}
+            return {"ok": True, "message": "Оплачено с баланса!", "paid": True, "amount": float(final_price), "payment_id": p_log_id}
 
         return {"ok": False, "error": "Метод не поддерживается"}
     except Exception as e:
@@ -2428,14 +2430,23 @@ async def api_check_payment(req: CheckPaymentRequest, request: Request):
         if not req.payment_id or req.payment_id == "undefined" or req.payment_id == "null":
             return {"ok": False, "error": "Invalid payment_id"}
             
-        exists = check_transaction_exists(req.payment_id)
+        from shop_bot.data_manager import database as transaction_db
+        transaction = transaction_db.get_transaction(req.payment_id)
+        if visual_design.enabled():
+            identity = getattr(request.state, 'design_user', None)
+            if not identity:
+                return JSONResponse({'ok':False,'error':'Требуется вход'},status_code=401)
+            if transaction and transaction['user_id'] != identity['telegram_id']:
+                return JSONResponse({'ok':False,'error':'Нет доступа'},status_code=403)
+        exists = bool(transaction and str(transaction.get('status', '')).lower() in {'paid', 'completed', 'success'})
         if not exists:
             return {"ok": True, "paid": False}
         
         return {
             "ok": True, 
             "paid": True,
-            "message": "Оплата успешно подтверждена"
+            "message": "Оплата успешно подтверждена",
+            **({'amount': float(transaction['amount_rub'])} if transaction and transaction.get('amount_rub') is not None else {})
         }
     except Exception as e:
         logger.error(f"[WEBAPP] - Ошибка проверки платежа {req.payment_id}: {e}")
@@ -2483,15 +2494,14 @@ async def api_key_devices(req: KeyActionRequest):
         if not uuid_val:
             return {"ok": False, "error": "Ключ не имеет привязки к серверу"}
             
-        host = req.host_name or key.get("host_name")
+        host = key.get("host_name")
         devices_data = await remnawave_api.get_connected_devices_count(uuid_val, host_name=host)
-        if devices_data and "devices" in devices_data:
-            return {"ok": True, "devices": devices_data["devices"]}
-            
-        return {"ok": True, "devices": []}
+        if devices_data is None:
+            return {"ok": False, "error": "Не удалось найти пользователя на сервере. Обновите список или обратитесь в поддержку."}
+        return {"ok": True, **remnawave_api.normalize_device_response(devices_data)}
     except Exception as e:
         logger.error(f"[WEBAPP] - Ошибка получения устройств для ключа {req.key_id}: {e}")
-        return {"ok": False, "error": str(e)}
+        return {"ok": False, "error": "Не удалось загрузить устройства. Попробуйте ещё раз."}
 
 @app.post("/api/key/pin")
 async def api_key_pin(req: KeyPinRequest):
@@ -2538,9 +2548,10 @@ async def api_key_device_delete(req: DeleteDeviceRequest):
         if not uuid_val:
             return {"ok": False, "error": "Ключ не имеет привязки"}
             
-        host = req.host_name or key.get("host_name")
+        host = key.get("host_name")
         success = await remnawave_api.delete_user_device(uuid_val, req.device_id, host_name=host)
         if success:
+            visual_design._stats.pop(req.user_id, None)
             return {"ok": True}
         return {"ok": False, "error": "Не удалось удалить устройство"}
     except Exception as e:

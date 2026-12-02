@@ -1,7 +1,7 @@
 {
     "_comment": "Конфигурация проекта.",
     "project": {
-        "version": "2.0.6",
+        "version": "2.1.0",
         "edition": "godovwwq",
         "name": "Remnawave Shopbot",
         "links": {

@@ -405,11 +405,16 @@ async def get_connected_devices_count(user_id: int | str, *, host_name: str | No
     if response.status_code == 404:
         return None
         
-    payload = response.json()
-    if isinstance(payload, dict):
-        # API returns: {"response": {"total": 2, "devices": [...]}}
-        return payload.get("response")
-    return None
+    return normalize_device_response(response.json())
+
+
+def normalize_device_response(payload: Any) -> dict[str, Any]:
+    """Keep empty device lists distinct from an invalid/upstream error response."""
+    body = payload.get("response", payload) if isinstance(payload, dict) else payload
+    devices = body.get("devices") if isinstance(body, dict) else body
+    if not isinstance(devices, list) or any(not isinstance(d, dict) for d in devices):
+        raise ValueError("Invalid HWID devices response")
+    return {"total": len(devices), "devices": devices}
 
 
 async def get_subscription_info(user_id: int | str, *, host_name: str | None = None) -> dict[str, Any] | None:

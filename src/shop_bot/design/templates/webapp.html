@@ -13,9 +13,12 @@
   <script id="sb-bootstrap" type="application/json">{{ bootstrap|safe }}</script>
   <script src="/design-static/icons.js?v={{ version }}" defer></script>
   <script src="/design-static/webapp.js?v={{ version }}" defer></script>
+<link rel="stylesheet" href="/design-static/premium.css?v={{ version }}">
+<link rel="stylesheet" href="/design-static/ui/shop-ui.css?v={{ version }}">
+<script type="module" src="/design-static/ui/shop-ui.js?v={{ version }}"></script>
 </head>
 <body>
-  <div class="sb-backdrop" aria-hidden="true"><div class="sb-wallpaper"></div><div class="sb-grid"></div><i class="sb-sphere sb-sphere-top"></i><i class="sb-sphere sb-sphere-bottom"></i><div class="sb-particles"></div></div>
+  <div class="sb-backdrop" aria-hidden="true"><div class="sb-wallpaper"></div><div id="rw-topo" class="rw-ui rw-topo" hidden></div><div class="sb-grid"></div><i class="sb-sphere sb-sphere-top"></i><i class="sb-sphere sb-sphere-bottom"></i><div class="sb-particles"></div></div>
   <main id="sb-app" class="sb-app" aria-live="polite"></main>
   <nav id="sb-nav" class="sb-nav" aria-label="Основная навигация"></nav>
   <div id="sb-modal-root"></div>

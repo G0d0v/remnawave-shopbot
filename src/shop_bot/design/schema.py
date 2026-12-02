@@ -1,6 +1,7 @@
 """Versioned, validated design documents; no executable user CSS or JavaScript."""
 
 from copy import deepcopy
+from pathlib import Path
 import json
 import math
 import re
@@ -89,6 +90,8 @@ TEXTS = {
 }
 TEXTS.update({'server_count': 'серверов', 'server_details': 'Посмотреть доступные локации', 'until': 'до', 'device_short': 'устр.', 'external_support': 'Написать в Telegram', 'terms': 'Условия', 'privacy': 'Конфиденциальность', 'close': 'Закрыть', 'recommended': 'Рекомендуем', 'no_apps': 'Для этой платформы приложения пока не добавлены.', 'rename': 'Название ключа', 'unpin': 'Открепить', 'pin': 'Закрепить', 'base_tier': 'Базовый лимит', 'no_payments': 'Способы оплаты пока не настроены. Обратитесь в поддержку.', 'payment_success': 'Оплата подтверждена', 'invoice_created': 'Счёт создан. Завершите оплату и вернитесь сюда.', 'delete': 'Удалить', 'ticket_open': 'Открытое обращение', 'close_ticket': 'Закрыть обращение', 'email_label': 'Email', 'password': 'Пароль', 'forgot_password': 'Забыли пароль?', 'no_link': 'Ссылка пока недоступна', 'telegram_confirm': 'Подтвердите вход в Telegram-боте, затем вернитесь в приложение.', 'open_telegram': 'Открыть Telegram', 'auth_timeout': 'Время ожидания истекло. Повторите вход.', 'preview_action': 'Предпросмотр: действие доступно в опубликованном WebApp', 'renew_unavailable': 'Тариф для продления пока недоступен. Обратитесь в поддержку.', 'promo_applied': 'Промокод применён', 'payment_pending': 'Оплата ещё не поступила', 'ticket_subject': 'Тема обращения', 'server_available': 'Локация в списке подключений', 'servers_empty': 'Локации пока не добавлены', 'servers_empty_description': 'Список появится после настройки серверов.', 'topup_bot_description': 'Пополните баланс через меню Telegram-бота. Средства появятся здесь после подтверждения платежа.', 'reset_password': 'Восстановление пароля', 'request_code': 'Получить код', 'reset_instructions': 'Введите полученный код и новый пароль.', 'confirmation_code': 'Код подтверждения', 'new_password': 'Новый пароль', 'password_updated': 'Пароль обновлён. Теперь можно войти.', 'day_short': 'д.'})
 
+TEXTS.update(json.loads(Path(__file__).with_name('ui_texts.json').read_text(encoding='utf-8')))
+
 BLOCKS = [
     ("brand", "Логотип и приветствие"), ("balance", "Баланс"), ("keys", "Сводка ключей"),
     ("connect", "Подключение устройства"), ("offer", "Промопредложение"), ("servers", "Статус серверов"),
@@ -153,7 +156,7 @@ def validate_config(value):
     for key,color in result['colors'].items():
         if not re.fullmatch(r'#[0-9a-fA-F]{6}',color): raise ValueError(f'colors.{key}: используйте цвет #RRGGBB')
     bg=result['background']
-    if bg['type'] not in {'solid','spheres','gradient','image'}: raise ValueError('Неизвестный тип фона')
+    if bg['type'] not in {'solid','spheres','gradient','image','topo'}: raise ValueError('Неизвестный тип фона')
     if not re.fullmatch(r'#[0-9a-fA-F]{6}',bg['color']): raise ValueError('Неверный цвет фона')
     _url(bg['image'],'Фон',asset=True)
     for key in ['logo','icon']: _url(result['brand'][key],key,asset=True)

@@ -2898,7 +2898,7 @@
             if (planId && kId) openPaymentModal(planId, host, 'extend', kId, price, name, td.deviceCount, td.tierPrice, months);
         };
 
-        function getSubscriptionEndDate(months, isExtend = false) {
+        function getSubscriptionEndDate(months, isExtend = false, days = Number(months) * 30) {
             let d = new Date();
             if (isExtend) {
                 const dispEl = document.getElementById('display-selected-key');
@@ -2924,7 +2924,7 @@
                     }
                 }
             }
-            d.setMonth(d.getMonth() + parseInt(months || 1));
+            d.setDate(d.getDate() + days);
             const monthNames = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
             return d.getDate() + ' ' + monthNames[d.getMonth()] + ' ' + d.getFullYear();
         }
@@ -2969,10 +2969,12 @@
 
             const months = planMonths || "1";
             const isExtend = action === 'extend';
-            const endDate = getSubscriptionEndDate(months, isExtend);
+            const selectedPlan = [...document.querySelectorAll('[data-plan-id]')].find(el => String(el.dataset.planId) === String(planId) && el.dataset.host === hostName);
+            const durationDays = Number(selectedPlan?.dataset.durationDays) || Number(months) * 30;
+            const endDate = getSubscriptionEndDate(months, isExtend, durationDays);
 
             if (elName) elName.textContent = 'Подписка до ' + endDate;
-            if (elDetails) elDetails.textContent = 'Количество дней: ' + (parseInt(months) * 30) + ', ' + months + ' мес.';
+            if (elDetails) elDetails.textContent = 'Количество дней: ' + durationDays;
             if (elIcon) { elIcon.textContent = 'add_card'; elIcon.classList.remove('text-primary'); elIcon.classList.add('text-gray-500'); }
             if (elMethodName) { elMethodName.textContent = 'Выбрать...'; elMethodName.classList.remove('text-white'); elMethodName.classList.add('text-gray-300'); }
 

@@ -18,6 +18,7 @@ from functools import wraps
 from io import BytesIO
 from datetime import datetime, timedelta, timezone
 from aiosend import CryptoPay, TESTNET
+from shop_bot.modules.plan_duration import plan_days, period_label
 from decimal import Decimal, ROUND_HALF_UP
 from typing import Dict
 
@@ -166,7 +167,7 @@ def get_device_emoji(user_agent: str = "", platform: str = "", device_model: str
 
 # ===== ГЕНЕРАЦИЯ КОММЕНТАРИЯ ТРАНЗАКЦИИ =====
 # Создает стандартизированное описание для транзакции на основе данных пользователя и типа действия
-def get_transaction_comment(user: types.User, action_type: str, value: any, host_name: str = None) -> str:
+def get_transaction_comment(user: types.User, action_type: str, value: any, host_name: str = None, duration_days: int = None) -> str:
     pay_info_json = get_setting('pay_info_comment')
     try: pay_info = json.loads(pay_info_json) if pay_info_json else {}
     except (ValueError, TypeError): pay_info = {}
@@ -185,12 +186,14 @@ def get_transaction_comment(user: types.User, action_type: str, value: any, host
     user_info = ", ".join(user_info_parts)
     info_suffix = f" ({user_info})" if user_info else ""
     
+    from shop_bot.modules.plan_duration import period_label
+    period = period_label({'months': value, 'duration_days': duration_days}) if action_type in {'new', 'extend'} else ''
     if action_type == 'new': 
         logger.info(f"Транзакция: Создание новой подписки на {value} мес. для пользователя {user_id}")
-        return f"Подписка на {value} мес.{info_suffix}"
+        return f"Подписка на {period}{info_suffix}"
     elif action_type == 'extend': 
         logger.info(f"Транзакция: Продление подписки на {value} мес. для пользователя {user_id}")
-        return f"Продление на {value} мес.{info_suffix}"
+        return f"Продление на {period}{info_suffix}"
     elif action_type == 'topup': 
         logger.info(f"Транзакция: Пополнение баланса на {value} RUB для пользователя {user_id}")
         return f"Пополнение баланса на {value} RUB{info_suffix}"
@@ -351,6 +354,9 @@ async def create_pending_payment(user_id: int, amount: float, payment_method: st
     if plan_id:
         plan = get_plan_by_id(plan_id)
         user_data = get_user(user_id)
+        if plan:
+            from shop_bot.modules.plan_duration import plan_days
+            metadata["duration_days"] = plan_days(plan)
         if plan and user_data:
             metadata.update(get_order_discount_breakdown(plan, user_data, metadata.get("promo_code"), metadata.get("promo_discount", 0)))
     create_payload_pending(payment_id, user_id, float(amount), metadata)
@@ -366,7 +372,7 @@ async def create_yookassa_payment_async(payload: dict, idempotence_key: str, sho
     if isinstance(api_payload.get("metadata"), dict):
         meta = api_payload["metadata"]
         meta_keys = (
-            "user_id", "months", "price", "action", "key_id", "host_name",
+            "user_id", "months", "duration_days", "price", "action", "key_id", "host_name",
             "plan_id", "customer_email", "payment_method", "payment_id",
             "promo_code", "promo_discount", "tier_device_count", "traffic_tier_id",
         )
@@ -1435,8 +1441,8 @@ def get_user_router() -> Router:
         try:
             payment_id, _ = await create_pending_payment(user_id=user_id, amount=float(price_rub), payment_method="Telegram Stars", action=data.get('action'), metadata_source=data, plan_id=data.get('plan_id'), months=months)
             logger.info(f"Оплата (Stars): пользователь {user_id}, план {data.get('plan_id')}, сумма {price_rub} RUB")
-            description_str = get_transaction_comment(callback.from_user, 'new' if data.get('action') == 'new' else 'extend', months, data.get('host_name'))
-            title = f"{'Подписка' if data.get('action') == 'new' else 'Продление'} на {months} мес."
+            description_str = get_transaction_comment(callback.from_user, 'new' if data.get('action') == 'new' else 'extend', months, data.get('host_name'), plan.get('duration_days'))
+            title = f"{'Подписка' if data.get('action') == 'new' else 'Продление'} на {period_label(plan)}"
             
             await callback.message.answer_invoice(title=title, description=description_str, prices=[LabeledPrice(label=title, amount=stars_amount)], payload=payment_id, currency="XTR")
             logger.info(f"Stars: Инвойс на подписку для пользователя {user_id} отправлен (сумма в Stars: {stars_amount})")
@@ -1593,7 +1599,7 @@ def get_user_router() -> Router:
             
         user_id, months = callback.from_user.id, int(plan['months'])
         payment_id, _ = await create_pending_payment(user_id=user_id, amount=float(price_rub), payment_method="YooMoney", action=data.get('action'), metadata_source=data, plan_id=plan_id, months=months)
-        description_str = get_transaction_comment(callback.from_user, 'new' if data.get('action') == 'new' else 'extend', months, data.get('host_name'))
+        description_str = get_transaction_comment(callback.from_user, 'new' if data.get('action') == 'new' else 'extend', months, data.get('host_name'), plan.get('duration_days'))
         pay_url = _build_yoomoney_link(wallet, price_rub, payment_id, description_str)
         payment_image = get_setting("payment_image")
         
@@ -1806,7 +1812,7 @@ def get_user_router() -> Router:
         try:
             payment_id, metadata = await create_pending_payment(user_id=user_id, amount=float(price_rub), payment_method="Platega Payform", action=data.get('action'), metadata_source=data, plan_id=plan_id, months=months)
             platega = PlategaAPI(merchant_id, api_key)
-            description_str = get_transaction_comment(callback.from_user, 'new' if data.get('action') == 'new' else 'extend', months, data.get('host_name'))
+            description_str = get_transaction_comment(callback.from_user, 'new' if data.get('action') == 'new' else 'extend', months, data.get('host_name'), plan.get('duration_days'))
 
             _, payment_url = await platega.create_payment_payform(amount=float(price_rub), description=description_str, payment_id=payment_id, return_url=f"https://t.me/{TELEGRAM_BOT_USERNAME}", failed_url=f"https://t.me/{TELEGRAM_BOT_USERNAME}")
             
@@ -1859,7 +1865,7 @@ def get_user_router() -> Router:
         try:
             payment_id, metadata = await create_pending_payment(user_id=user_id, amount=float(price_rub), payment_method="Platega", action=data.get('action'), metadata_source=data, plan_id=plan_id, months=months)
             platega = PlategaAPI(merchant_id, api_key)
-            description_str = get_transaction_comment(callback.from_user, 'new' if data.get('action') == 'new' else 'extend', months, data.get('host_name'))
+            description_str = get_transaction_comment(callback.from_user, 'new' if data.get('action') == 'new' else 'extend', months, data.get('host_name'), plan.get('duration_days'))
 
             _, payment_url = await platega.create_payment(amount=float(price_rub), description=description_str, payment_id=payment_id, return_url=f"https://t.me/{TELEGRAM_BOT_USERNAME}", failed_url=f"https://t.me/{TELEGRAM_BOT_USERNAME}", payment_method=2)
             
@@ -1911,7 +1917,7 @@ def get_user_router() -> Router:
         try:
             payment_id, metadata = await create_pending_payment(user_id=user_id, amount=float(price_rub), payment_method="Platega Crypto", action=data.get('action'), metadata_source=data, plan_id=plan_id, months=months)
             platega = PlategaAPI(merchant_id, api_key)
-            description_str = get_transaction_comment(callback.from_user, 'new' if data.get('action') == 'new' else 'extend', months, data.get('host_name'))
+            description_str = get_transaction_comment(callback.from_user, 'new' if data.get('action') == 'new' else 'extend', months, data.get('host_name'), plan.get('duration_days'))
 
             _, payment_url = await platega.create_payment(amount=float(price_rub), description=description_str, payment_id=payment_id, return_url=f"https://t.me/{TELEGRAM_BOT_USERNAME}", failed_url=f"https://t.me/{TELEGRAM_BOT_USERNAME}", payment_method=13)
             
@@ -3129,9 +3135,7 @@ def get_user_router() -> Router:
                             preset_found = True
                             break
                 if not preset_found:
-                    from shop_bot.data_manager.database import get_plan_by_id, get_setting
-                    plan = get_plan_by_id(data.get('plan_id')) if data.get('plan_id') else None
-                    months = int(plan.get('months') or 1) if plan else 1
+                    from shop_bot.data_manager.database import get_setting
                     base_devices = int(get_setting(f"base_device_{host_name}") or "1")
                     await state.update_data(
                         tier_device_count=base_devices, tier_price=0.0, selected_tier_id=0,
@@ -3386,7 +3390,7 @@ def get_user_router() -> Router:
         
         price = calculate_order_price(plan, user, data.get('promo_code'), data.get('promo_discount', 0))
         months = int(plan.get('months') or 1)
-        duration_days = int(plan.get('duration_days') or 0) or (months * 30)
+        duration_days = plan_days(plan)
         month_factor = Decimal(str(duration_days)) / Decimal('30')
         price += Decimal(str(data.get('tier_price') or 0)) * month_factor
         price += Decimal(str(data.get('traffic_price') or 0)) * month_factor
@@ -3563,7 +3567,7 @@ def get_user_router() -> Router:
         try:
             pid, meta = await create_pending_payment(user_id=callback.from_user.id, amount=float(price), payment_method="YooKassa", action=data['action'], metadata_source=data, plan_id=plan['plan_id'], months=plan['months'])
             logger.info(f"Оплата (YooKassa): пользователь {callback.from_user.id}, план {plan['plan_id']}, сумма {price} RUB")
-            comment = get_transaction_comment(callback.from_user, data['action'], plan['months'], data.get('host_name'))
+            comment = get_transaction_comment(callback.from_user, data['action'], plan['months'], data.get('host_name'), plan.get('duration_days'))
             
             payload = {"amount": {"value": f"{price:.2f}", "currency": "RUB"}, "confirmation": {"type": "redirect", "return_url": f"https://t.me/{TELEGRAM_BOT_USERNAME}"}, "capture": True, "description": comment, "metadata": meta}
             if email and is_valid_email(email): payload['receipt'] = {"customer": {"email": email}, "items": [{"description": comment, "quantity": "1.00", "amount": {"value": f"{price:.2f}", "currency": "RUB"}, "vat_code": "1", "payment_subject": "service", "payment_mode": "full_payment"}]}
@@ -3588,7 +3592,7 @@ def get_user_router() -> Router:
             pid, meta = await create_pending_payment(user_id=callback.from_user.id, amount=float(price), payment_method="CryptoBot", action=data['action'], metadata_source=data, plan_id=plan['plan_id'], months=plan['months'])
             logger.info(f"Оплата (CryptoBot): пользователь {callback.from_user.id}, план {plan['plan_id']}, сумма {price} RUB")
             
-            payload = ":".join([str(callback.from_user.id), str(plan['months']), f"{price:.2f}", str(data['action']), str(data.get('key_id') or "None"), str(data.get('host_name') or ""), str(plan['plan_id']), str(data.get('customer_email') or "None"), "CryptoBot", str(data.get('promo_code') or "None"), f"{data.get('promo_discount', 0):.2f}", str(data.get('tier_device_count') or 'None'), str(data.get('traffic_tier_id') or 'None')])
+            payload = ":".join([str(callback.from_user.id), str(plan['months']), f"{price:.2f}", str(data['action']), str(data.get('key_id') or "None"), str(data.get('host_name') or ""), str(plan['plan_id']), str(data.get('customer_email') or "None"), "CryptoBot", str(data.get('promo_code') or "None"), f"{data.get('promo_discount', 0):.2f}", str(data.get('tier_device_count') or 'None'), str(data.get('traffic_tier_id') or 'None'), str(plan_days(plan))])
             res = await create_cryptobot_api_invoice(amount=float(price), payload_str=payload)
             
             if res:
@@ -3628,6 +3632,8 @@ def get_user_router() -> Router:
 
             stable_payment_id = f"cryptobot_{inv_id}"
             metadata = {"user_id": p[0], "months": p[1], "price": p[2], "action": p[3], "key_id": p[4], "host_name": p[5], "plan_id": p[6], "customer_email": (p[7] if p[7] != 'None' else None), "payment_method": p[8], "transaction_id": str(inv_id), "payment_id": stable_payment_id}
+            if len(p) > 13:
+                metadata["duration_days"] = int(p[13])
             if len(p) >= 12:
                 metadata["tier_device_count"] = p[11] if p[11] != 'None' else None
             if len(p) >= 13:
@@ -3702,7 +3708,7 @@ def get_user_router() -> Router:
         logger.info(f"Оплата (Баланс): пользователь {callback.from_user.id}, план {plan['plan_id']}, сумма {price} RUB")
         if not deduct_from_balance(callback.from_user.id, price): return await callback.answer("⚖️ Недостаточно средств на балансе.", show_alert=True)
 
-        meta = {"user_id": callback.from_user.id, "months": int(plan['months']), "price": price, "action": data.get('action'), "key_id": data.get('key_id'), "host_name": data.get('host_name'), "plan_id": data.get('plan_id'), "customer_email": data.get('customer_email'), "payment_method": "Balance", "chat_id": callback.message.chat.id, "message_id": callback.message.message_id, "promo_code": (data.get('promo_code') or '').strip(), "promo_discount": float(data.get('promo_discount', 0)), "tier_device_count": data.get('tier_device_count'), "tier_price": data.get('tier_price', 0), "traffic_tier_id": data.get('traffic_tier_id'), "traffic_price": data.get('traffic_price', 0)}
+        meta = {"user_id": callback.from_user.id, "months": int(plan['months']), "duration_days": plan_days(plan), "price": price, "action": data.get('action'), "key_id": data.get('key_id'), "host_name": data.get('host_name'), "plan_id": data.get('plan_id'), "customer_email": data.get('customer_email'), "payment_method": "Balance", "chat_id": callback.message.chat.id, "message_id": callback.message.message_id, "promo_code": (data.get('promo_code') or '').strip(), "promo_discount": float(data.get('promo_discount', 0)), "tier_device_count": data.get('tier_device_count'), "tier_price": data.get('tier_price', 0), "traffic_tier_id": data.get('traffic_tier_id'), "traffic_price": data.get('traffic_price', 0)}
         meta.update(get_order_discount_breakdown(plan, get_user(callback.from_user.id), meta.get('promo_code'), meta.get('promo_discount', 0)))
         logger.info(f"Оплата Баланс: Успешное списание {price} RUB с баланса пользователя {callback.from_user.id}")
         await state.clear(); await process_successful_payment(bot, meta)
@@ -4015,7 +4021,7 @@ async def notify_admin_of_purchase(bot: Bot, metadata: dict):
             f"👤 Пользователь: <code>{user_id}</code>\n"
             f"💌 Username: {username_str}\n"
             f"🌍 Локация: <b>{host}</b>\n"
-            f"📦 Тариф: {plan_name} ({months} мес.)\n"
+            f"📦 Тариф: {plan_name} ({period_label(metadata) if metadata.get('duration_days') or months else 'срок не указан'})\n"
             f"💳 Метод: {method}\n"
             f"💰 Сумма: {float(price):.2f} RUB\n"
             f"⚙️ Тип: {'Новый ключ ➕' if action == 'new' else 'Продление ♻️'}\n\n"
@@ -4251,7 +4257,7 @@ async def process_successful_payment(bot: Bot | None, metadata: dict) -> bool:
                     return False
                 c_email = key['key_email']
 
-            hw_lim, tr_lim_gb, days = None, None, int(months * 30)
+            hw_lim, tr_lim_gb, days = None, None, int(metadata.get("duration_days") or months * 30)
             tier_dc = metadata.get('tier_device_count')
             if tier_dc:
                 hw_lim = int(tier_dc)
@@ -4261,7 +4267,9 @@ async def process_successful_payment(bot: Bot | None, metadata: dict) -> bool:
                     if not tier_dc:
                         hw_lim = int(plan.get('hwid_limit', 0))
                     tr_lim_gb = int(plan.get('traffic_limit_gb', 0))
-                    if plan.get('duration_days'): days = int(plan['duration_days'])
+                    if not metadata.get('duration_days'):
+                        from shop_bot.modules.plan_duration import plan_days
+                        days = plan_days(plan)
 
             # Получаем внешний сквад для seller (если пользователь - seller)
             external_squad = get_seller_external_squad(uid)
@@ -4304,13 +4312,15 @@ async def process_successful_payment(bot: Bot | None, metadata: dict) -> bool:
                     key_id=kid,
                     tier_id=int(traffic_tier_id),
                     months=int(months),
+                    duration_days=days,
+                    expires_at=datetime.fromtimestamp(res["expiry_timestamp_ms"] / 1000, tz=timezone.utc).strftime("%Y-%m-%d %H:%M:%S"),
                     payment_id=p_log_id,
                 )
             else:
                 if action == "extend":
                     active_purchases = rw_repo.get_active_key_traffic_purchases(kid)
                     if active_purchases:
-                        expires_dt = datetime.now(timezone.utc) + timedelta(days=30 * max(1, int(months)))
+                        expires_dt = datetime.now(timezone.utc) + timedelta(days=days)
                         expires_at_str = expires_dt.strftime("%Y-%m-%d %H:%M:%S")
                         for pur in active_purchases:
                             rw_repo.add_key_traffic_purchase(

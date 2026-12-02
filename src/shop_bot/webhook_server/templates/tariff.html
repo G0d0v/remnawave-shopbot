@@ -598,7 +598,7 @@
                                     <div class="min-w-0">
                                         <h6 class="truncate text-xs font-semibold tracking-tight text-white" title="{{ plan.plan_name }}">{{ plan.plan_name }}</h6>
                                         <div class="mt-1 flex flex-wrap items-center gap-1">
-                                            <span class="rounded-full border border-white/[0.08] bg-white/[0.03] px-1.5 py-0.5 text-[10px] font-medium tabular-nums text-white/60">{{ plan.months }} мес</span>
+                                            <span class="rounded-full border border-white/[0.08] bg-white/[0.03] px-1.5 py-0.5 text-[10px] font-medium tabular-nums text-white/60">{% if plan.duration_days %}{{ plan.duration_days }} дн.{% else %}{{ plan.months }} мес.{% endif %}</span>
                                             <span class="rounded-full border border-sky-400/20 bg-sky-400/[0.08] px-1.5 py-0.5 text-[10px] font-medium text-sky-300">{{ host.host_name }}</span>
                                         </div>
                                     </div>
@@ -634,7 +634,10 @@
                                         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
                                         <input type="text" name="plan_name" value="{{ plan.plan_name }}" placeholder="Название" required class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-2 py-1.5 text-[11px] text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-zinc-400/30" />
                                         <div class="grid grid-cols-2 gap-1.5">
-                                            <input type="number" name="months" value="{{ plan.months }}" placeholder="Мес." required class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-2 py-1.5 text-[11px] text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-zinc-400/30" />
+                                            <div class="flex flex-col gap-1">
+        <input type="number" name="duration_value" value="{{ plan.duration_days or plan.months }}" min="1" step="1" aria-label="Срок тарифа" required class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-2 py-1.5 text-[11px] text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-zinc-400/30" />
+        <select name="duration_unit" aria-label="Единица срока тарифа" class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-2 py-1.5 text-[11px] text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-zinc-400/30"><option value="months" {% if not plan.duration_days %}selected{% endif %}>Месяцы</option><option value="days" {% if plan.duration_days %}selected{% endif %}>Дни</option></select>
+    </div>
                                             <input type="number" name="price" value="{{ plan.price }}" placeholder="Цена" required class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-2 py-1.5 text-[11px] text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-zinc-400/30" />
                                         </div>
                                         <div class="grid grid-cols-2 gap-1.5">
@@ -676,8 +679,11 @@
                                     <input type="text" name="plan_name" placeholder="Pro Plan" required class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-3 py-2 text-xs text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-zinc-400/30" />
                                 </div>
                                 <div class="space-y-1">
-                                    <label class="block text-[9px] font-semibold uppercase tracking-[0.12em] text-white/40">Месяцев</label>
-                                    <input type="number" name="months" placeholder="12" required class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-3 py-2 text-xs text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-zinc-400/30" />
+                                    <label class="block text-[9px] font-semibold uppercase tracking-[0.12em] text-white/40">Срок</label>
+                                    <div class="flex flex-col gap-1">
+        <input type="number" name="duration_value" value="1" min="1" step="1" aria-label="Срок тарифа" required class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-3 py-2 text-xs text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-zinc-400/30" />
+        <select name="duration_unit" aria-label="Единица срока тарифа" class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-3 py-2 text-xs text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-zinc-400/30"><option value="months" selected>Месяцы</option><option value="days" >Дни</option></select>
+    </div>
                                 </div>
                                 <div class="space-y-1">
                                     <label class="block text-[9px] font-semibold uppercase tracking-[0.12em] text-white/40">Цена (₽)</label>
@@ -1111,7 +1117,7 @@
                 <div class="min-w-0">
                     <h6 class="truncate text-xs font-semibold tracking-tight text-white" title="${planName}">${planName}</h6>
                     <div class="mt-1 flex flex-wrap items-center gap-1">
-                        <span class="rounded-full border border-white/[0.08] bg-white/[0.03] px-1.5 py-0.5 text-[10px] font-medium tabular-nums text-white/60">${plan.months} мес</span>
+                        <span class="rounded-full border border-white/[0.08] bg-white/[0.03] px-1.5 py-0.5 text-[10px] font-medium tabular-nums text-white/60">${plan.duration_days ? Number(plan.duration_days) + ' дн.' : Number(plan.months) + ' мес.'}</span>
                         <span class="rounded-full border border-sky-400/20 bg-sky-400/[0.08] px-1.5 py-0.5 text-[10px] font-medium text-sky-300">${hostLabel}</span>
                     </div>
                 </div>
@@ -1147,7 +1153,10 @@
                     <input type="hidden" name="csrf_token" value="${csrfToken}" />
                     <input type="text" name="plan_name" value="${planName}" placeholder="Название" required class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-2 py-1.5 text-[11px] text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-zinc-400/30" />
                     <div class="grid grid-cols-2 gap-1.5">
-                        <input type="number" name="months" value="${plan.months}" placeholder="Мес." required class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-2 py-1.5 text-[11px] text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-zinc-400/30" />
+                        <div class="flex flex-col gap-1">
+        <input type="number" name="duration_value" value="${Number(plan.duration_days || plan.months) || 1}" min="1" step="1" aria-label="Срок тарифа" required class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-2 py-1.5 text-[11px] text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-zinc-400/30" />
+        <select name="duration_unit" aria-label="Единица срока тарифа" class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-2 py-1.5 text-[11px] text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-zinc-400/30"><option value="months" ${!plan.duration_days ? 'selected' : ''}>Месяцы</option><option value="days" ${plan.duration_days ? 'selected' : ''}>Дни</option></select>
+    </div>
                         <input type="number" name="price" value="${price}" placeholder="Цена" required class="w-full rounded-lg border border-white/[0.08] bg-black/30 px-2 py-1.5 text-[11px] text-white placeholder:text-white/30 outline-none transition duration-150 focus:border-white/20 focus:ring-1 focus:ring-zinc-400/30" />
                     </div>
                     <div class="grid grid-cols-2 gap-1.5">

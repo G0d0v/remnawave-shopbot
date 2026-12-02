@@ -111,6 +111,16 @@ class RollyPayTests(unittest.TestCase):
             result=self.web.post('/api/create-payment',json=dict(payload,host_name='Other'),headers=headers).json()
             self.assertFalse(result['ok'])
 
+    def test_week_plan_prorates_addons_and_keeps_paid_days(self):
+        plan={'plan_id':7,'host_name':'Local','price':70,'months':0,'duration_days':7}
+        headers={'X-WebApp-Token':'rolly-local-token'}
+        with patch('shop_bot.webapp.handlers.get_plan_by_id',return_value=plan),patch('shop_bot.webapp.handlers.calculate_webapp_price',return_value=70),patch('shop_bot.webapp.handlers.get_device_tiers',return_value=[{'device_count':2,'price':30}]),patch.object(rollypay,'api_request',new=AsyncMock(return_value={'payment_id':'pay_week','pay_url':'https://pay.rollypay.io/pay/week'})):
+            result=self.web.post('/api/create-payment',json={'user_id':123456,'plan_id':7,'payment_method':'pay_rollypay','action':'new','host_name':'Local','tier_device_count':2},headers=headers).json()
+        self.assertTrue(result['ok'],result)
+        order=rollypay.order_for(result['payment_id'])
+        self.assertEqual(order['amount'],'77.00')
+        self.assertEqual(json.loads(order['metadata'])['duration_days'],7)
+
     def test_invalid_unsigned_expired_and_changed_amount_events_rejected(self):
         self.create_order()
         self.assertEqual(self.webhook(self.event(),False).status_code,403)

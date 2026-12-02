@@ -2154,6 +2154,7 @@ def create_webhook_app(bot_controller_instance):
                     "plan_id": p.get('plan_id'),
                     "plan_name": p.get('plan_name'),
                     "months": p.get('months'),
+                    "duration_days": p.get('duration_days'),
                     "price": p.get('price'),
                     "hwid_limit": p.get('hwid_limit'),
                     "traffic_limit_gb": p.get('traffic_limit_gb'),
@@ -2270,10 +2271,10 @@ def create_webhook_app(bot_controller_instance):
             plan = get_plan_by_id(plan_id)
             if plan:
                 try:
-                    months = int(plan.get('months') or 0)
-                except Exception:
-                    months = 0
-                days_total += months * 30
+                    from shop_bot.modules.plan_duration import plan_days
+                    days_total += plan_days(plan)
+                except (TypeError, ValueError):
+                    return jsonify({'ok': False, 'error': 'Некорректный срок тарифа'}), 400
                 try:
                     hwid_val = plan.get('hwid_limit')
                     if hwid_val is not None:
@@ -4194,14 +4195,17 @@ def create_webhook_app(bot_controller_instance):
         try:
             host_name = request.form.get('host_name')
             plan_name = request.form.get('plan_name')
-            months = int(request.form.get('months'))
+            from shop_bot.modules.plan_duration import period_from_form
+            months, duration_days = period_from_form(request.form)
             price = float(request.form.get('price'))
             hwid_limit = int(request.form.get('hwid_limit') or 0)
             traffic_limit_gb = int(request.form.get('traffic_limit_gb') or 0)
             
             button_style = (request.form.get('button_style') or '').strip()
             icon_emoji_id = (request.form.get('icon_emoji_id') or '').strip()
-            new_plan_id = create_plan(host_name=host_name, plan_name=plan_name, months=months, price=price, hwid_limit=hwid_limit, traffic_limit_gb=traffic_limit_gb, button_style=button_style, icon_emoji_id=icon_emoji_id)
+            new_plan_id = create_plan(host_name=host_name, plan_name=plan_name, months=months, price=price, hwid_limit=hwid_limit, traffic_limit_gb=traffic_limit_gb, button_style=button_style, icon_emoji_id=icon_emoji_id, duration_days=duration_days)
+            if not new_plan_id:
+                raise ValueError("Не удалось сохранить тариф")
             
             wants_json = 'application/json' in (request.headers.get('Accept') or '') or request.headers.get('X-Requested-With') == 'XMLHttpRequest'
             if wants_json:
@@ -4240,7 +4244,8 @@ def create_webhook_app(bot_controller_instance):
         wants_json = 'application/json' in (request.headers.get('Accept') or '') or request.headers.get('X-Requested-With') == 'XMLHttpRequest'
         try:
             plan_name = (request.form.get('plan_name') or '').strip()
-            months = int(request.form.get('months'))
+            from shop_bot.modules.plan_duration import period_from_form
+            months, duration_days = period_from_form(request.form)
             price = float(request.form.get('price'))
             hwid_limit = int(request.form.get('hwid_limit') or 0)
             traffic_limit_gb = int(request.form.get('traffic_limit_gb') or 0)
@@ -4253,7 +4258,7 @@ def create_webhook_app(bot_controller_instance):
 
             button_style = (request.form.get('button_style') or '').strip() or None
             icon_emoji_id = (request.form.get('icon_emoji_id') or '').strip() or None
-            ok = update_plan(plan_id, plan_name, months, price, hwid_limit=hwid_limit, traffic_limit_gb=traffic_limit_gb, button_style=button_style, icon_emoji_id=icon_emoji_id)
+            ok = update_plan(plan_id, plan_name, months, price, hwid_limit=hwid_limit, traffic_limit_gb=traffic_limit_gb, button_style=button_style, icon_emoji_id=icon_emoji_id, duration_days=duration_days)
             if ok:
                 if wants_json:
                     plan = get_plan_by_id(plan_id)
@@ -4542,6 +4547,8 @@ def create_webhook_app(bot_controller_instance):
                     "payment_method": parts[8]
                 }
 
+                if len(parts) > 13:
+                    metadata["duration_days"] = int(parts[13])
                 if len(parts) >= 10:
                     metadata["promo_code"] = (parts[9] if parts[9] != 'None' else None)
                 if len(parts) >= 11:

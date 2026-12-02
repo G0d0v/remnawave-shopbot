@@ -62,16 +62,10 @@
                         <p class="text-2xl font-semibold leading-none tracking-tight tabular-nums {% if value == 0 %}text-white/40{% else %}text-white{% endif %}">{{ '{:,.0f}'.format(value).replace(',', ' ') }}{% if is_currency %} ₽{% endif %}</p>
                     {% endif %}
                 </div>
-                {% if title == 'Заработано' %}
-                    <svg class="h-7 w-16 shrink-0 {{ accent }}" viewBox="0 0 64 28" fill="none" aria-label="Динамика дохода"><path d="M1 23C9 22 10 16 17 18C24 20 25 9 33 13C40 17 44 5 51 8C56 10 59 5 63 3" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
-                {% elif title == 'Пользователей' %}
-                    <svg class="h-7 w-16 shrink-0 {{ accent }}" viewBox="0 0 64 28" fill="none" aria-label="Рост аудитории"><path d="M1 22C9 20 11 23 18 17C25 11 29 16 36 12C43 8 48 13 54 7C58 4 60 5 63 3" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
-                {% elif title == 'Ключей' %}
-                    <svg class="h-7 w-16 shrink-0 {{ accent }}" viewBox="0 0 64 28" fill="none" aria-label="Динамика выдачи ключей"><path d="M1 24C8 22 12 17 18 20C24 23 29 9 36 13C43 17 47 6 53 9C58 11 60 6 63 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+                {% if title in ['Заработано','Пользователей','Ключей'] %}
+                    <span class="rw-ui db-kpi-spark" data-rw-chart="{{ {'Заработано':'incomeChart','Пользователей':'newUsersChart','Ключей':'newKeysChart'}[title] }}" aria-label="Реальная динамика за выбранный период"></span>
                 {% elif title == 'Серверов' %}
-                    <svg class="h-7 w-16 shrink-0 {{ accent }}" viewBox="0 0 64 28" fill="none" aria-label="Доступность серверов"><path d="M1 14H12L17 7L24 21L31 10L37 17L43 12H52L57 5L63 14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                {% elif title == 'Тикеты' %}
-                    <svg class="h-7 w-16 shrink-0 {{ accent }}" viewBox="0 0 64 28" fill="none" aria-label="Динамика обращений"><path d="M1 7C8 9 11 5 17 9C23 13 27 10 33 16C39 22 45 14 50 18C55 22 59 16 63 20" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+                    <span class="text-white/40" aria-hidden="true"><i data-lucide="server" class="h-5 w-5"></i></span>
                 {% elif is_group %}
                     <button type="button" onclick="openUserGroupModal('{{ {'Не купили': 'no_purchases', 'Нет активных': 'inactive_buyers', 'На триале': 'trials', 'Купили ключ': 'active_buyers', 'Активные ключи': 'active_keys'}[title] }}', '{{ title }}')" class="{{ accent }} rounded-md p-1 transition hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60" title="Открыть список пользователей"><i data-lucide="arrow-up-right" class="h-4 w-4" aria-hidden="true"></i><span class="sr-only">Открыть {{ title }}</span></button>
                 {% endif %}

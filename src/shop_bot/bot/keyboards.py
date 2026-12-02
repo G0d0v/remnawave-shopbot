@@ -434,7 +434,8 @@ def create_plans_keyboard(plans: list[dict], action: str, host_name: str, key_id
             extra['style'] = style
         if emoji_id:
             extra['icon_custom_emoji_id'] = emoji_id
-        rows.append([InlineKeyboardButton(text=f"{plan['plan_name']} - {plan['price']:.0f} RUB", callback_data=callback_data, **extra)])
+        from shop_bot.modules.plan_duration import period_label
+        rows.append([InlineKeyboardButton(text=f"{plan['plan_name']} · {period_label(plan)} - {plan['price']:.0f} RUB", callback_data=callback_data, **extra)])
     
     if action == "extend":
         back_callback = "manage_keys"
@@ -450,7 +451,8 @@ def create_plans_keyboard(plans: list[dict], action: str, host_name: str, key_id
 def create_device_tiers_keyboard(tiers: list[dict], host_name: str, plan_id: int, action: str, key_id: int = 0, selected_tier_id: int = None) -> InlineKeyboardMarkup:
     from shop_bot.data_manager.database import get_plan_by_id, get_setting
     plan = get_plan_by_id(plan_id) if plan_id else None
-    months = int(plan.get('months') or 1) if plan else 1
+    from shop_bot.modules.plan_duration import plan_days
+    month_factor = plan_days(plan) / 30 if plan else 1
     base_devices = int(get_setting(f"base_device_{host_name}") or "1")
     base_label = str(base_devices)
 
@@ -463,7 +465,7 @@ def create_device_tiers_keyboard(tiers: list[dict], host_name: str, plan_id: int
         icon = "🟢" if is_selected else "⚪️"
         diff = t['device_count'] - base_devices
         if diff < 0: diff = 0
-        total_price = diff * t['price'] * months
+        total_price = diff * t['price'] * month_factor
         label = f"{icon} {t['device_count']} устр. (+{total_price:.0f}₽)"
         builder.button(text=label, callback_data=f"select_tier_{t['tier_id']}")
         total_btns += 1
@@ -487,7 +489,8 @@ def create_device_tiers_keyboard(tiers: list[dict], host_name: str, plan_id: int
 def create_traffic_tiers_keyboard(tiers: list[dict], host_name: str, plan_id: int, action: str, key_id: int = 0, selected_traffic_tier_id: int = None) -> InlineKeyboardMarkup:
     from shop_bot.data_manager.database import get_plan_by_id
     plan = get_plan_by_id(plan_id) if plan_id else None
-    months = int(plan.get('months') or 1) if plan else 1
+    from shop_bot.modules.plan_duration import plan_days
+    month_factor = plan_days(plan) / 30 if plan else 1
     base_traffic_gb = int(plan.get('traffic_limit_gb') or 0) if plan else 0
     base_label = "∞" if base_traffic_gb == 0 else f"{base_traffic_gb} ГБ"
 
@@ -498,7 +501,7 @@ def create_traffic_tiers_keyboard(tiers: list[dict], host_name: str, plan_id: in
     for t in tiers:
         is_selected = (selected_traffic_tier_id == t['tier_id'])
         icon = "🟢" if is_selected else "⚪️"
-        total_price = float(t['price']) * months
+        total_price = float(t['price']) * month_factor
         label = f"{icon} +{t['traffic_gb']} ГБ (+{total_price:.0f}₽)"
         builder.button(text=label, callback_data=f"select_traffic_tier_{t['tier_id']}")
         total_btns += 1

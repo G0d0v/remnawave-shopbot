@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="276" viewBox="0 0 620 276" role="img" aria-labelledby="title desc">
+<title id="title">Устройства без потерь</title><desc id="desc">Исправлен счётчик подключений. Реальные устройства и повторная загрузка. Отключение — после подтверждения.</desc>
+<defs><linearGradient id="surface" x2="0" y2="1"><stop stop-color="#25252d"/><stop offset="1" stop-color="#15151a"/></linearGradient>
+<radialGradient id="wash" cx="0" cy="0" r="1"><stop stop-color="#84bfdc" stop-opacity=".14"/><stop offset="1" stop-color="#84bfdc" stop-opacity="0"/></radialGradient></defs>
+<rect x="1" y="1" width="618" height="274" rx="24" fill="url(#surface)" stroke="#44444e"/>
+<rect x="2" y="2" width="616" height="272" rx="23" fill="url(#wash)"/>
+<rect x="34" y="30" width="52" height="52" rx="16" fill="#84bfdc" fill-opacity=".12" stroke="#84bfdc" stroke-opacity=".25"/>
+<g transform="translate(48 44)" fill="none" stroke="#84bfdc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM10 18h4"/></g>
+<g font-family="Inter,Arial,sans-serif"><text x="34" y="126" font-size="26" font-weight="700" fill="#f0f0f6">Устройства без потерь</text><text x="34" y="169" font-size="20" fill="#a9a9b5">Исправлен счётчик подключений.</text><text x="34" y="196" font-size="20" fill="#a9a9b5">Реальные устройства и повторная загрузка.</text><text x="34" y="223" font-size="20" fill="#a9a9b5">Отключение — после подтверждения.</text></g>
+</svg>

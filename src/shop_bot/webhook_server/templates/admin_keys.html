@@ -592,7 +592,7 @@
 
                 // Рендерим опции
                 els.plan.innerHTML = '<option value="">— Не выбран —</option>' + items.map(p =>
-                    `<option value="${p.plan_id}" data-months="${p.months}" data-price="${p.price || 0}" data-hwid="${p.hwid_limit || 0}" data-traffic-gb="${p.traffic_limit_gb || 0}">${p.plan_name} (${p.months} мес.) — ${Number(p.price || 0).toFixed(0)} ₽</option>`
+                    `<option value="${p.plan_id}" data-months="${p.months}" data-days="${p.duration_days || p.months * 30}" data-price="${p.price || 0}" data-hwid="${p.hwid_limit || 0}" data-traffic-gb="${p.traffic_limit_gb || 0}">${p.plan_name} (${p.duration_days ? Number(p.duration_days) + ' дн.' : Number(p.months) + ' мес.'}) — ${Number(p.price || 0).toFixed(0)} ₽</option>`
                 ).join('');
 
                 // Восстанавливаем план
@@ -646,8 +646,8 @@
         function applyPlanDefaults() {
             const opt = els.plan.options[els.plan.selectedIndex];
             if (!opt || !opt.value) return;
-            const months = Number(opt.getAttribute('data-months') || 0);
-            if (months > 0) setExpiryDays(months * 30);
+            const days = Number(opt.getAttribute('data-days') || 0);
+            if (days > 0) setExpiryDays(days);
         }
 
         // Инициализация Хоста

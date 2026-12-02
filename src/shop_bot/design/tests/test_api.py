@@ -61,6 +61,58 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(r.status_code,302)
         self.assertIn('/login',r.location)
 
+    def test_day_plan_create_edit_sort_and_webapp(self):
+        from shop_bot.data_manager import database as db
+        from shop_bot.modules.plan_duration import plan_days
+        import asyncio
+        from shop_bot.design.public import state_for
+        host='Period-test-host'
+        db.create_host(host,'https://panel.invalid','test','',1)
+        headers={'Accept':'application/json'}
+        base={'host_name':host,'plan_name':'Неделя','price':'70','duration_value':'7','duration_unit':'days'}
+        response=self.admin.post('/add-plan',data=base,headers=headers)
+        self.assertEqual(response.status_code,200)
+        self.assertTrue(response.json['ok'])
+        plan=response.json['plan'];pid=plan['plan_id']
+        try:
+            self.assertEqual((plan['months'],plan['duration_days']),(0,7))
+            self.assertEqual(plan_days(db.get_plan_by_id(pid)),7)
+            state=asyncio.run(state_for(424242))
+            self.assertEqual(next(p for h in state['hosts'] for p in h['plans'] if p['id']==pid)['days'],7)
+            response=self.admin.post(f'/update-plan/{pid}',data=dict(base,duration_value='1',duration_unit='months'),headers=headers)
+            self.assertEqual((response.json['plan']['months'],response.json['plan']['duration_days']),(1,None))
+            response=self.admin.post(f'/update-plan/{pid}',data=dict(base,duration_value='14'),headers=headers)
+            self.assertEqual(response.json['plan']['duration_days'],14)
+            self.assertEqual(self.admin.get(f'/admin/hosts/{host}/plans').json['items'][0]['duration_days'],14)
+            # Invalid values must not destroy the saved period.
+            for value in ('0','-1','1.5','text'):
+                self.assertEqual(self.admin.post(f'/update-plan/{pid}',data=dict(base,duration_value=value),headers=headers).status_code,400)
+            self.assertEqual(db.get_plan_by_id(pid)['duration_days'],14)
+            monthly=db.create_plan(host,'Месяц',1,200)
+            short=db.create_plan(host,'День',0,10,duration_days=1)
+            try:
+                self.assertEqual([p['plan_id'] for p in db.get_plans_for_host(host)],[short,pid,monthly])
+                self.assertEqual(plan_days(db.get_plan_by_id(monthly)),30)
+            finally: db.delete_plan(short);db.delete_plan(monthly)
+        finally:
+            db.delete_plan(pid)
+            with closing(sqlite3.connect(self.path)) as conn,conn:
+                conn.execute('DELETE FROM xui_hosts WHERE host_name=?',(host,))
+
+    def test_receipt_is_only_for_the_paid_transaction_owner(self):
+        from shop_bot.data_manager import database as db
+        headers={'X-WebApp-Token':'local-user-session'}
+        with patch('shop_bot.modules.rollypay.order_for',return_value=None):
+            db.log_transaction('integration_user',None,'receipt-owner-test',424242,'paid',125,None,None,'Test','{}')
+            result=self.web.post('/api/check-payment',json={'payment_id':'receipt-owner-test'},headers=headers)
+            self.assertTrue(result.json()['paid'])
+            self.assertEqual(result.json()['amount'],125)
+            db.log_transaction('another',None,'receipt-other-test',999999,'paid',200,None,None,'Test','{}')
+            self.assertEqual(self.web.post('/api/check-payment',json={'payment_id':'receipt-other-test'},headers=headers).status_code,403)
+            db.log_transaction('integration_user',None,'receipt-refunded-test',424242,'refunded',125,None,None,'Test','{}')
+            self.assertFalse(self.web.post('/api/check-payment',json={'payment_id':'receipt-refunded-test'},headers=headers).json()['paid'])
+            self.assertFalse(self.web.post('/api/check-payment',json={'payment_id':'receipt-missing-test'},headers=headers).json()['paid'])
+
     def test_tool_navigation_has_exact_active_item_and_hides_remnawave(self):
         from html.parser import HTMLParser
         class Navigation(HTMLParser):
@@ -102,6 +154,22 @@ class ApiTests(unittest.TestCase):
         with self.admin.get('/design-static/webapp.js') as response:
             self.assertEqual(response.status_code,200)
         self.assertEqual(self.web.get('/design-static/webapp.js').status_code,200)
+
+    def test_built_ui_imports_are_present_and_do_not_reload_the_entry(self):
+        import re
+        from shop_bot.design.rendering import ROOT
+        folder=ROOT/'static/ui'
+        self.assertTrue((folder/'shop-ui.js').is_file())
+        self.assertTrue((folder/'shop-ui.css').is_file())
+        for source in folder.rglob('*.js'):
+            value=source.read_text(encoding='utf-8')
+            for name in re.findall(r'(?:from|import)\s*\(?[\"\'](\.[^\"\']+)[\"\']',value):
+                target=(source.parent/name).resolve()
+                self.assertTrue(target.is_relative_to(folder.resolve()),name)
+                self.assertTrue(target.is_file(),name)
+                # The entry has a version query in templates. Importing it back
+                # without that query used to instantiate a second React runtime.
+                self.assertNotEqual(target,folder.resolve()/'shop-ui.js')
 
     def test_static_gzip_matches_current_source(self):
         import gzip

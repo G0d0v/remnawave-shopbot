@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="560" viewBox="0 0 1600 560" role="img" aria-labelledby="title desc">
   <title id="title">Remnawave SHOP — godovwwq edition</title>
-  <desc id="desc">Админка и Telegram WebApp с визуальным конструктором. Версия 2.0.6.</desc>
+  <desc id="desc">Админка и Telegram WebApp с визуальным конструктором. Версия 2.1.0.</desc>
   <defs>
     <linearGradient id="base" x2="1" y2="1"><stop stop-color="#28282d"/><stop offset=".48" stop-color="#111114"/><stop offset="1" stop-color="#09090c"/></linearGradient>
     <radialGradient id="halo"><stop stop-color="#9196ad" stop-opacity=".22"/><stop offset=".62" stop-color="#707488" stop-opacity=".07"/><stop offset="1" stop-color="#111114" stop-opacity="0"/></radialGradient>
@@ -18,7 +18,7 @@
       <rect width="46" height="46" rx="14" fill="#ffffff" fill-opacity=".055" stroke="#fff" stroke-opacity=".2"/>
       <path d="M10 25c7-17 10 17 17 0s10 17 10 0M10 17c7-17 10 17 17 0" fill="none" stroke="#ececf2" stroke-width="2.2" stroke-linecap="round"/>
       <text x="62" y="20" fill="#f0f0f5" font-size="18" font-weight="600">godovwwq edition</text>
-      <text x="62" y="41" fill="#91919d" font-size="13">Remnawave ShopBot · 2.0.6</text>
+      <text x="62" y="41" fill="#91919d" font-size="13">Remnawave ShopBot · 2.1.0</text>
     </g>
     <text x="68" y="218" fill="#f5f5f9" font-size="80" font-weight="700" letter-spacing="-4">Remnawave SHOP</text>
     <text x="73" y="278" fill="#dddde5" font-size="34" font-weight="400" letter-spacing="-.8">Админка. WebApp. Ваш стиль.</text>

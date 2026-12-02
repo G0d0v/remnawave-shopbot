@@ -54,7 +54,7 @@ def schedule_stats(user_id,keys):
         try:
             fresh=deepcopy(keys)
             await asyncio.wait_for(_apply_live_key_stats(fresh,db.get_msk_time().replace(tzinfo=None)),timeout=5)
-            fields={'used_bytes','limit_bytes','limit_ips','email','key_email','traffic_used','used_traffic','devices_count'}
+            fields={'used_bytes','limit_bytes','limit_ips','used_ips','email','key_email','traffic_used','used_traffic','devices_count'}
             _stats[user_id]={'at':time.monotonic(),'fingerprint':fingerprint,'keys':{k['key_id']:{f:k[f] for f in fields if f in k} for k in fresh}}
             if len(_stats)>512: _stats.pop(next(iter(_stats)))
         except (Exception,asyncio.CancelledError): pass

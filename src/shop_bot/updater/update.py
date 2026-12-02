@@ -20,7 +20,7 @@ import time
 import urllib.request
 import zipfile
 
-VERSION = '2.0.6'
+VERSION = '2.1.0'
 REPOSITORY = 'G0d0v/remnawave-shopbot'
 RELEASE = 'https://github.com/' + REPOSITORY + '/releases/download/v' + VERSION
 MAX_ARCHIVE = 32 * 1024 * 1024
@@ -132,7 +132,26 @@ print(json.dumps(data))'''
     project = package.parent.parent
     if not (project / 'pyproject.toml').is_file():
         raise ValueError('Package is not located in an upstream src/shop_bot checkout')
+    check_source_compatibility(package)
     return state, info, package, database, project
+
+
+def check_source_compatibility(package):
+    """Never replace a newer upstream with this fork's older backend baseline."""
+    metadata = package / 'webhook_server/modules/os.json'
+    if not metadata.is_file():
+        return  # Historical upstream installations did not all include metadata.
+    project = json.loads(metadata.read_text(encoding='utf-8-sig')).get('project', {})
+    match = re.fullmatch(r'v?(\d+)\.(\d+)\.(\d+)', str(project.get('version', '')))
+    if not match:
+        raise ValueError('Unrecognized installed version; source was not changed')
+    version = tuple(map(int, match.groups()))
+    if project.get('edition') == 'godovwwq':
+        supported = version <= (2, 1, 0)
+    else:
+        supported = version <= (2, 0, 6)
+    if not supported:
+        raise ValueError('This update is based on upstream 2.0.6. Newer upstream/edition source must be reconciled first; nothing was changed.')
 
 
 def source_files(package):
@@ -189,7 +208,9 @@ def wait_ready(name, python, require_version=True, webapp_running=False):
             'assert urllib.request.urlopen("http://127.0.0.1:1488/login",timeout=3).status==200; ')
     if require_version:
         code += ('from shop_bot.design import VERSION; assert VERSION=="' + VERSION + '"; '
-                 'assert urllib.request.urlopen("http://127.0.0.1:1488/design-static/webapp.js",timeout=3).status==200; ')
+                 'assert urllib.request.urlopen("http://127.0.0.1:1488/design-static/webapp.js",timeout=3).status==200; '
+                 'assert urllib.request.urlopen("http://127.0.0.1:1488/design-static/ui/shop-ui.js",timeout=3).status==200; '
+                 'assert urllib.request.urlopen("http://127.0.0.1:1488/design-static/ui/shop-ui.css",timeout=3).status==200; ')
         if webapp_running:
             code += 'assert urllib.request.urlopen("http://127.0.0.1:8000/design-static/webapp.js",timeout=3).status==200'
     deadline = time.monotonic() + 100

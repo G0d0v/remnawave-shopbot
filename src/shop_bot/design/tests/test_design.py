@@ -14,6 +14,15 @@ from shop_bot.design import store
 from shop_bot.design.rendering import render_webapp
 
 class DesignTests(unittest.TestCase):
+    def test_topography_and_new_labels_are_configurable(self):
+        old=default_config()
+        del old['texts']['receipt_title']
+        old['background']['type']='topo'
+        updated=validate_config(old)
+        self.assertEqual(updated['background']['type'],'topo')
+        self.assertEqual(updated['texts']['receipt_title'],'Квитанция об операции')
+        updated['texts']['receipt_title']='Моя квитанция'
+        self.assertEqual(validate_config(updated)['texts']['receipt_title'],'Моя квитанция')
     def setUp(self):
         root=Path(__file__).resolve().parents[2]/'.dev'
         root.mkdir(exist_ok=True)
@@ -87,9 +96,13 @@ class DesignTests(unittest.TestCase):
     def test_cache_detects_publication_from_another_process(self):
         doc=store.get_document();store.get_published()
         config=deepcopy(doc['published']);config['brand']['title']='External process'
+        original_stamp=self.path.stat()
         # Simulate the separate Flask process writing while FastAPI keeps its cache.
         with closing(sqlite3.connect(self.path)) as db,db:
             db.execute("UPDATE visual_design SET published=?,revision=revision+1 WHERE scope='webapp'",(store.encode(config),))
+        # Simulate filesystems that coalesce mtime updates between quick commits.
+        import os
+        os.utime(self.path,ns=(original_stamp.st_atime_ns,original_stamp.st_mtime_ns))
         self.assertEqual(store.get_published()['brand']['title'],'External process')
 
     def test_runtime_draft_is_preserved_without_publishing(self):

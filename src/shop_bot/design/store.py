@@ -150,7 +150,12 @@ def _database_stamp():
     for candidate in [path,Path(str(path)+'-wal')]:
         try:
             info=candidate.stat()
-            stamps.append((info.st_mtime_ns,info.st_size,info.st_ino))
+            # NTFS may coalesce rapid mtime changes while SQLite rewrites pages
+            # without changing file size. The database commit counter and WAL
+            # generation salts in these headers still change on those writes.
+            with candidate.open('rb') as source:
+                header=source.read(32)
+            stamps.append((info.st_mtime_ns,info.st_size,info.st_ino,header))
         except FileNotFoundError: stamps.append(None)
     return (str(path),*stamps)
 

@@ -3093,11 +3093,13 @@ def delete_button_config(button_id: int) -> bool:
 
 
 # ===== CREATE_PLAN =====
-def create_plan(host_name: str, plan_name: str, months: int, price: float, hwid_limit: int = 0, traffic_limit_gb: int = 0, button_style: str = None, icon_emoji_id: str = None):
+def create_plan(host_name: str, plan_name: str, months: int, price: float, hwid_limit: int = 0, traffic_limit_gb: int = 0, button_style: str = None, icon_emoji_id: str = None, duration_days: int = None):
+    from shop_bot.modules.plan_duration import normalize_period
+    months, duration_days = normalize_period(months, duration_days)
     host_name = normalize_host_name(host_name)
     cursor = _exec(
-        "INSERT INTO plans (host_name, plan_name, months, price, hwid_limit, traffic_limit_gb, button_style, icon_emoji_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-        (host_name, plan_name, months, price, hwid_limit, traffic_limit_gb, button_style or None, icon_emoji_id or None),
+        "INSERT INTO plans (host_name, plan_name, months, price, hwid_limit, traffic_limit_gb, button_style, icon_emoji_id, duration_days) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        (host_name, plan_name, months, price, hwid_limit, traffic_limit_gb, button_style or None, icon_emoji_id or None, duration_days),
         f"Не удалось создать тариф для хоста '{host_name}'"
     )
     if cursor: new_id = cursor.lastrowid; logging.info(f"Created new plan '{plan_name}' for host '{host_name}' with HWID={hwid_limit}, Traffic={traffic_limit_gb}GB."); return new_id
@@ -3108,7 +3110,7 @@ def create_plan(host_name: str, plan_name: str, months: int, price: float, hwid_
 # ===== GET_PLANS_FOR_HOST =====
 def get_plans_for_host(host_name: str) -> list[dict]:
     host_name = normalize_host_name(host_name)
-    rows = _fetch_list("SELECT * FROM plans WHERE TRIM(host_name) = TRIM(?) ORDER BY months", (host_name,), f"Не удалось получить тарифы для хоста '{host_name}'")
+    rows = _fetch_list("SELECT * FROM plans WHERE TRIM(host_name) = TRIM(?) ORDER BY CASE WHEN duration_days > 0 THEN duration_days ELSE months * 30 END, plan_id", (host_name,), f"Не удалось получить тарифы для хоста '{host_name}'")
     return [dict(plan) for plan in rows]
 
 # ==============================
@@ -3130,10 +3132,12 @@ def delete_plan(plan_id: int):
 
 
 # ===== UPDATE_PLAN =====
-def update_plan(plan_id: int, plan_name: str, months: int, price: float, hwid_limit: int = 0, traffic_limit_gb: int = 0, button_style: str = None, icon_emoji_id: str = None) -> bool:
+def update_plan(plan_id: int, plan_name: str, months: int, price: float, hwid_limit: int = 0, traffic_limit_gb: int = 0, button_style: str = None, icon_emoji_id: str = None, duration_days: int = None) -> bool:
+    from shop_bot.modules.plan_duration import normalize_period
+    months, duration_days = normalize_period(months, duration_days)
     cursor = _exec(
-        "UPDATE plans SET plan_name = ?, months = ?, price = ?, hwid_limit = ?, traffic_limit_gb = ?, button_style = ?, icon_emoji_id = ? WHERE plan_id = ?",
-        (plan_name, months, price, hwid_limit, traffic_limit_gb, button_style or None, icon_emoji_id or None, plan_id),
+        "UPDATE plans SET plan_name = ?, months = ?, price = ?, hwid_limit = ?, traffic_limit_gb = ?, button_style = ?, icon_emoji_id = ?, duration_days = ? WHERE plan_id = ?",
+        (plan_name, months, price, hwid_limit, traffic_limit_gb, button_style or None, icon_emoji_id or None, duration_days, plan_id),
         f"Не удалось обновить тариф {plan_id}"
     )
     if cursor and cursor.rowcount > 0: logging.info(f"Updated plan {plan_id}: name='{plan_name}', months={months}, price={price}, hwid={hwid_limit}, traffic={traffic_limit_gb}."); return True
